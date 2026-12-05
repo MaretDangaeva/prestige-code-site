@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#24183d" />
+    <title>Prestige.code — онлайн-школа программирования для детей</title>
+    <meta
+      name="description"
+      content="От первой игры до собственного проекта. Unity, Minecraft, искусственный интеллект, игры с ИИ, Roblox и Scratch в онлайн-школе Prestige.code. Начните с бесплатного пробного урока."
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/manrope-cyrillic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Перейти к содержимому</a>
+    <header class="header wrap">
+      <a class="brand" href="#" aria-label="Prestige.code — на главную">
+        <span class="brand-symbol" aria-hidden="true">&lt;/&gt;</span
+        ><span>prestige<span class="brand-code">.code</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Главная навигация">
+        <a href="#about">О школе</a>
+        <details class="course-menu">
+          <summary>Курсы</summary>
+          <div class="course-menu-links">
+            <a href="#courses" data-course-link>Все курсы</a>
+            <a href="#course-unity" data-course-link>Unity</a>
+            <a href="#course-minecraft" data-course-link>Minecraft</a>
+            <a href="#course-ai" data-course-link>Искусственный интеллект</a>
+            <a href="#course-ai-games" data-course-link>Разработка игр с ИИ</a>
+            <a href="#course-roblox" data-course-link>Roblox Studio</a>
+            <a href="#course-scratch" data-course-link>Scratch</a>
+          </div>
+        </details>
+        <a href="#free-courses">Бесплатные курсы</a>
+        <a href="#blog">Блог</a>
+      </nav>
+      <a href="#trial" class="button button-dark header-cta">Пробный урок</a>
+      <button
+        class="menu-toggle"
+        aria-label="Открыть меню"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span></span><span></span>
+      </button>
+    </header>
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-main">
+          <h1 id="hero-title">
+            Онлайн-школа <span>программирования</span> для детей
+          </h1>
+          <p class="hero-description">
+            Создаём игры, пишем код и воплощаем свои идеи в проектах.
+          </p>
+          <a class="button button-mint hero-button" href="#trial"
+            >Попробовать бесплатно <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="hero-middle">
+          <div class="hero-age">
+            <p>Возраст учеников</p>
+            <strong>7–17 <span>лет</span></strong>
+          </div>
+          <div class="hero-skills">
+          <p>Живые уроки</p>
+            <a href="#how"
+              >Посмотреть форматы <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-photo">
+            <img
+              src="assets/hero-student.webp"
+              alt="Ребёнок занимается за ноутбуком"
+              width="880"
+              height="1100"
+              fetchpriority="high"
+            />
+          </div>
+          <a class="button button-outline" href="#courses"
+            >Выбрать курс <span aria-hidden="true">↘</span></a
+          >
+        </div>
+      </section>
+
+      <section
+        class="about wrap section"
+        id="about"
+        aria-labelledby="about-title"
+      >
+        <div class="section-heading">
+          <h2 id="about-title">
+            Почему родители выбирают<br /><span class="text-teal"
+              >Prestige.code</span
+            >
+          </h2>
+        </div>
+        <div class="benefits">
+          <article>
+            <span class="benefit-icon" aria-hidden="true">&lt;/&gt;</span>
+            <h3>Практика с первого урока</h3>
+            <p>
+              Ребёнок собирает сцену, оживляет героя или строит мир и сразу
+              видит, как работают его команды.
+            </p>
+          </article>
+          <article>
+            <span class="benefit-icon" aria-hidden="true">↗</span>
+            <h3>Курс по интересам ребёнка</h3>
+            <p>
+              На пробном занятии узнаём, что ребёнку нравится и что он уже
+              умеет. По результатам предлагаем подходящий курс.
+            </p>
+          </article>
+          <article>
+            <span class="benefit-icon" aria-hidden="true">{ }</span>
+            <h3>Поддержка преподавателя</h3>
+            <p>
+              На живом уроке можно задать вопрос, вместе найти ошибку и
+              попробовать свой способ решения.
+            </p>
+          </article>
+          <article>
+            <span class="benefit-icon" aria-hidden="true">✓</span>
+            <h3>Проекты для портфолио</h3>
+            <p>
+              Готовую игру или анимацию можно показать близким. После курса
+              ребёнок получает именной сертификат.
+            </p>
+          </article>
+          <article class="benefit-cta">
+            <h3>Поможем выбрать первый курс</h3>
+            <a href="#trial" class="button button-dark"
+              >Записаться на пробный урок <span aria-hidden="true">↗</span></a
+            >
+          </article>
+        </div>
+      </section>
+
+      <section class="courses-section" id="courses">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">6 НАПРАВЛЕНИЙ — МНОГО ВОЗМОЖНОСТЕЙ</p>
+              <h2>
+                У каждого интереса<br />есть
+                <span class="text-teal">свой курс</span>
+              </h2>
+            </div>
+            <p class="heading-description">
+              От первых алгоритмов до разработки игр.<br />Выберите то, от чего
+              загораются глаза.
+            </p>
+          </div>
+          <div
+            class="course-filters"
+            role="group"
+            aria-label="Фильтр по возрасту"
+          >
+            <button data-age="all" class="active" aria-pressed="true">
+              Все курсы</button
+            ><button data-age="7" aria-pressed="false">7–9 лет</button
+            ><button data-age="10" aria-pressed="false">10–12 лет</button
+            ><button data-age="13" aria-pressed="false">13–17 лет</button>
+          </div>
+          <p class="filter-note" id="filter-note" aria-live="polite">
+            Возраст — ориентир. Поможем выбрать курс по уровню ребёнка.
+          </p>
+          <div class="course-grid" id="course-grid"></div>
+          <div class="course-help">
+            <p>
+              <b>Пока не знаете, что выбрать?</b><br />Познакомим ребёнка с
+              программированием на пробном уроке.
+            </p>
+            <a class="button button-dark" href="#trial">Помогите выбрать</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="how wrap section" id="how">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ПО ТУ СТОРОНУ ЭКРАНА — ЖИВОЙ ИНТЕРЕС</p>
+            <h2>
+              Как проходят<br /><span class="text-coral">наши занятия</span>
+            </h2>
+          </div>
+          <div class="format-tabs" role="tablist" aria-label="Формат обучения">
+            <button
+              id="tab-individual"
+              role="tab"
+              aria-selected="true"
+              aria-controls="format-panel"
+              data-format="individual"
+            >
+              Индивидуально</button
+            ><button
+              id="tab-group"
+              role="tab"
+              aria-selected="false"
+              aria-controls="format-panel"
+              data-format="group"
+              tabindex="-1"
+            >
+              Мини-группа
+            </button>
+          </div>
+        </div>
+        <div class="lesson-layout">
+          <div class="lesson-visual">
+            <div class="editor-top">
+              <span class="editor-dots">● ● ●</span
+              ><span>my_first_game.lua</span><span>PRESTIGE.CODE</span>
+            </div>
+            <div class="editor-body">
+              <div class="line-numbers" aria-hidden="true">
+                1<br />2<br />3<br />4<br />5<br />6<br />7
+              </div>
+              <pre><span class="comment">-- Всё начинается с идеи</span>
+<span class="pink">local</span> dream = <span class="green">"Моя игра"</span>
+<span class="pink">local</span> player = game.Player
+
+<span class="pink">function</span> <span class="yellow">createWorld</span>()
+  player:Learn(<span class="green">"Lua"</span>)
+<span class="pink">end</span></pre>
+            </div>
+            <div class="lesson-bottom">
+              <span class="lesson-play" aria-hidden="true">▶</span
+              ><span
+                >Меньше «просто смотреть».<br /><b
+                  >Больше «смотри, что я сделал!»</b
+                ></span
+              >
+            </div>
+            <div class="teacher-bubble">
+              <span aria-hidden="true">✓</span> Получилось! А теперь добавим
+              твою идею.
+            </div>
+          </div>
+          <div
+            id="format-panel"
+            class="format-panel"
+            role="tabpanel"
+            aria-labelledby="tab-individual"
+            tabindex="0"
+          ></div>
+        </div>
+      </section>
+
+      <section
+        class="resources wrap section"
+        id="free-courses"
+        aria-labelledby="free-title"
+      >
+        <div class="section-heading">
+          <h2 id="free-title">
+            Бесплатные <span class="text-teal">курсы</span>
+          </h2>
+          <p class="heading-description">
+            Два мини-курса для самостоятельного знакомства с программированием.
+          </p>
+        </div>
+        <div class="resource-grid">
+          <article class="resource-card">
+            <img
+              src="assets/course-scratch.webp"
+              alt=""
+              width="120"
+              height="120"
+              loading="lazy"
+            />
+            <h3>Первая игра в Scratch</h3>
+            <details>
+              <summary>Открыть мини-курс</summary>
+              <ol>
+                <li>
+                  <b>Движение.</b> В редакторе Scratch добавьте к коту блок
+                  «когда клавиша стрелка вправо нажата», а под ним — «идти 10
+                  шагов». Нажмите стрелку и проверьте, как двигается кот.
+                </li>
+                <li>
+                  <b>Цель.</b> Добавьте спрайт звезды справа от кота. В коде
+                  кота после движения поставьте условие «если касается звезды,
+                  то» и добавьте блок «говорить „Победа!“ 2 секунды».
+                </li>
+              </ol>
+              <a
+                class="resource-link"
+                href="https://scratch.mit.edu/projects/editor/"
+                target="_blank"
+                rel="noopener"
+                >Открыть редактор Scratch ↗</a
+              >
+            </details>
+          </article>
+          <article class="resource-card">
+            <img
+              src="assets/scratch-blocks.webp"
+              alt=""
+              width="120"
+              height="120"
+              loading="lazy"
+            />
+            <h3>Алгоритмы без компьютера</h3>
+            <details>
+              <summary>Открыть мини-курс</summary>
+              <ol>
+                <li>
+                  <b>Команды.</b> Нарисуйте поле 5 × 5 и положите фишку в один
+                  угол. Отметьте цель и напишите команды, которые приведут к
+                  ней. Используйте шаги вверх, вниз, влево и вправо.
+                </li>
+                <li>
+                  <b>Повторения.</b> Зачеркните несколько клеток и найдите новый
+                  путь. Замените цепочки одинаковых команд на «повтори N раз».
+                  Попросите другого человека выполнить ваш алгоритм.
+                </li>
+              </ol>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <section class="projects-band">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow light">ИДЕИ ПРЕВРАЩАЮТСЯ В ПРОЕКТЫ</p>
+              <h2>«Это я<br /><span>сделал сам!»</span></h2>
+            </div>
+            <p class="heading-description">
+              Примеры того, что можно создать на курсах.<br />У каждого ребёнка
+              — своя история и свой мир.
+            </p>
+          </div>
+          <div class="project-grid">
+            <article class="project-card">
+              <div class="project-art project-roblox">
+                <img
+                  src="assets/roblox-studio.webp"
+                  alt="Логотип Roblox Studio"
+                  loading="lazy"
+                /><span class="project-art-word">MY WORLD</span
+                ><span class="project-cube cube-a"></span
+                ><span class="project-cube cube-b"></span>
+              </div>
+              <div class="project-caption">
+                <span>ROBLOX · LUA · 3D</span>
+                <h3>Свой мир по своим правилам</h3>
+                <button class="text-button" data-course="roblox">
+                  Что изучаем на курсе
+                </button>
+              </div>
+            </article>
+            <article class="project-card">
+              <div class="project-art project-minecraft">
+                <img
+                  src="assets/minecraft.webp"
+                  alt="Мир Minecraft"
+                  loading="lazy"
+                /><span class="pixel pixel-one"></span
+                ><span class="pixel pixel-two"></span>
+              </div>
+              <div class="project-caption">
+                <span>MINECRAFT · АЛГОРИТМЫ</span>
+                <h3>Постройки, которые создаёт код</h3>
+                <button class="text-button" data-course="minecraft">
+                  Что изучаем на курсе
+                </button>
+              </div>
+            </article>
+            <article class="project-card">
+              <div class="project-art project-ai">
+                <span class="ai-orb" aria-hidden="true">✳</span>
+                <div class="ai-prompt">Моя идея + искусственный интеллект</div>
+              </div>
+              <div class="project-caption">
+                <span>ИГРЫ С ИИ · ТВОРЧЕСТВО</span>
+                <h3>От идеи до игрового прототипа</h3>
+                <button class="text-button" data-course="ai-games">
+                  Что изучаем на курсе
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="teachers wrap section" id="teachers">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ЗНАКОМИМСЯ С КОМАНДОЙ</p>
+            <h2>
+              Умеют создавать.<br /><span class="text-teal"
+                >Любят объяснять.</span
+              >
+            </h2>
+          </div>
+          <p class="heading-description">
+            Преподаватели Prestige.code помогают<br />разобраться в сложном и
+            поверить в себя.
+          </p>
+        </div>
+        <div class="teachers-grid">
+          <article class="teacher-card">
+            <div class="teacher-photo">
+              <img
+                src="assets/teacher-mark.webp"
+                alt="Марк Волков, преподаватель Roblox Studio"
+                loading="lazy"
+                width="460"
+                height="426"
+              /><span>ROBLOX STUDIO</span>
+            </div>
+            <div>
+              <h3>Марк Волков</h3>
+              <p>
+                Разработчик игр. 10 лет в программировании и 4 года опыта
+                преподавания.
+              </p>
+              <span class="teacher-topic">Lua · 3D-миры · разработка игр</span>
+            </div>
+          </article>
+          <article class="teacher-card">
+            <div class="teacher-photo">
+              <img
+                src="assets/teacher-maret.webp"
+                alt="Марет Дангаева, преподаватель Minecraft"
+                loading="lazy"
+                width="460"
+                height="426"
+              /><span>MINECRAFT</span>
+            </div>
+            <div>
+              <h3>Марет Дангаева</h3>
+              <p>
+                Практикующий программист. 6 лет в программировании и 4 года
+                опыта преподавания.
+              </p>
+              <span class="teacher-topic">Алгоритмы · логика · творчество</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="reviews-section" id="reviews">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">ИМ ЕСТЬ ЧТО РАССКАЗАТЬ</p>
+              <h2>
+                Дети — о своих<br /><span class="text-coral"
+                  >маленьких победах</span
+                >
+              </h2>
+            </div>
+            <p class="heading-description">
+              По отзывам учеников,<br />опубликованным на сайте Prestige.code.
+            </p>
+          </div>
+          <div class="reviews-grid">
+            <article class="review">
+              <span class="review-quote" aria-hidden="true">“</span>
+              <p>
+                Даня научился создавать карты и препятствия, писать скрипты на
+                Lua. Теперь придумывает игры, в которые можно пригласить друзей.
+              </p>
+              <div class="review-author">
+                <span class="avatar">Д</span>
+                <div>
+                  <b>Даня Ивлев, 10 лет</b
+                  ><small>Roblox Studio · Пятигорск</small>
+                </div>
+              </div>
+            </article>
+            <article class="review">
+              <span class="review-quote" aria-hidden="true">“</span>
+              <p>
+                Семён начал делать 3D-игры в Unity: создавать сцены, настраивать
+                физику и писать код на C#. Его первый проект — игра с заданиями
+                и предметами.
+              </p>
+              <div class="review-author">
+                <span class="avatar coral-avatar">С</span>
+                <div>
+                  <b>Семён Долганов, 14 лет</b
+                  ><small>Unity · Санкт-Петербург</small>
+                </div>
+              </div>
+            </article>
+            <article class="review">
+              <span class="review-quote" aria-hidden="true">“</span>
+              <p>
+                Артём любит Minecraft и с интересом учится программировать в
+                любимой игре. Необычные задания и помощь преподавателей
+                поддерживают его увлечение.
+              </p>
+              <div class="review-author">
+                <span class="avatar yellow-avatar">А</span>
+                <div>
+                  <b>Артём Кубочкин, 10 лет</b
+                  ><small>Minecraft · Сызрань</small>
+                </div>
+              </div>
+            </article>
+          </div>
+          <a
+            class="source-link"
+            href="https://www.prestige-code.ru/roblox#rec1072813641"
+            target="_blank"
+            rel="noopener"
+            >Читать отзывы на сайте школы</a
+          >
+        </div>
+      </section>
+
+      <section
+        class="resources blog wrap section"
+        id="blog"
+        aria-labelledby="blog-title"
+      >
+        <div class="section-heading"><h2 id="blog-title">Блог</h2></div>
+        <div class="resource-grid">
+          <article class="resource-card">
+            <h3>Как выбрать первый курс программирования</h3>
+            <p>
+              Три вопроса, которые помогут понять, с чего ребёнку будет
+              интересно начать.
+            </p>
+            <details>
+              <summary>Читать статью</summary>
+              <p>
+                Спросите, что ребёнку интереснее: оживить персонажа, построить
+                мир или придумать правила игры. Первое можно попробовать в
+                Scratch, второе — в Minecraft, третье — в Roblox Studio.
+              </p>
+              <p>
+                Уточните, работал ли ребёнок с кодом и что хочет показать после
+                первого занятия. Возьмите эту идею на пробный урок и обсудите её
+                с преподавателем.
+              </p>
+            </details>
+          </article>
+          <article class="resource-card">
+            <h3>Что подготовить к онлайн-уроку</h3>
+            <p>Короткий список для родителей перед первым занятием.</p>
+            <details>
+              <summary>Читать статью</summary>
+              <p>
+                Заранее проверьте звук и микрофон на компьютере, зарядите
+                ноутбук и попросите ребёнка открыть ссылку на встречу. Если
+                понадобится установка программы, уточните у преподавателя, что
+                подготовить.
+              </p>
+              <p>
+                Предложите ребёнку придумать одну вещь, которую он хочет сделать
+                на уроке: героя, уровень или небольшую анимацию.
+              </p>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <section class="faq wrap section" id="faq">
+        <div>
+          <p class="eyebrow">ДЛЯ СПОКОЙСТВИЯ РОДИТЕЛЕЙ</p>
+          <h2>Хорошие<br /><span class="text-teal">вопросы</span></h2>
+          <p class="faq-aside">
+            Остались свои?<br />Напишите нам — всё расскажем.
+          </p>
+          <a
+            class="button button-outline"
+            href="https://t.me/Mariarti09"
+            target="_blank"
+            rel="noopener"
+            >Задать вопрос в Telegram</a
+          >
+        </div>
+        <div class="faq-items">
+          <details open>
+            <summary>Нужно ли уже уметь программировать?</summary>
+            <p>
+              Начать можно с нуля. На пробном уроке познакомимся с ребёнком,
+              узнаем его интересы и поможем выбрать подходящее направление.
+            </p>
+          </details>
+          <details>
+            <summary>Ребёнок будет учиться или просто играть?</summary>
+            <p>
+              Игра становится инструментом обучения. Ребёнок создаёт персонажей
+              и уровни, изучает алгоритмы, пишет код, проверяет результат и
+              исправляет ошибки.
+            </p>
+          </details>
+          <details>
+            <summary>Что нужно для онлайн-занятий?</summary>
+            <p>
+              Компьютер или ноутбук с доступом в интернет, микрофон и наушники.
+              Требования к устройству и установку программ уточним для
+              выбранного курса.
+            </p>
+          </details>
+          <details>
+            <summary>Как выбрать курс?</summary>
+            <p>
+              Расскажите, чем увлекается ребёнок. Для первых шагов подойдёт
+              визуальное программирование, для любителей игровых миров —
+              Minecraft и Roblox, для знакомства с разработкой — Unity. Уровень
+              важнее возраста.
+            </p>
+          </details>
+          <details>
+            <summary>Чем отличаются ИИ и разработка игр с ИИ?</summary>
+            <p>
+              На направлении «Искусственный интеллект» знакомимся с нейросетями,
+              запросами и проверкой результатов. На направлении «Разработка игр
+              с ИИ» применяем эти инструменты к конкретной задаче: придумываем
+              механику, готовим материалы и собираем игровой прототип.
+            </p>
+          </details>
+          <details>
+            <summary>Что останется после обучения?</summary>
+            <p>
+              Знания, собственные проекты для портфолио и именной сертификат
+              школы после прохождения курса. Главное — опыт самостоятельного
+              создания, который можно развивать дальше.
+            </p>
+          </details>
+          <details>
+            <summary>Как узнать стоимость и расписание?</summary>
+            <p>
+              Стоимость зависит от формата и выбранной программы. Напишите нам
+              или начните с бесплатного пробного урока: обсудим направление,
+              время и условия обучения.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="trial wrap" id="trial">
+        <div class="trial-copy">
+          <p class="eyebrow">ПЕРВОЕ ЗНАКОМСТВО — БЕСПЛАТНО</p>
+          <h2>
+            Большое будущее<br />начинается<br /><span>с маленькой идеи.</span>
+          </h2>
+          <p>
+            Запишитесь на пробный урок.<br />Познакомимся, подберём
+            направление<br />и поможем создать первый проект.
+          </p>
+          <span class="trial-doodle" aria-hidden="true">{ <i>✳</i> }</span>
+          <div class="trial-contact">
+            Можно просто позвонить<br /><a href="tel:+79993992202"
+              >+7 (999) 399-22-02</a
+            >
+          </div>
+        </div>
+        <form id="trial-form" class="trial-form">
+          <h3>Попробуем?</h3>
+          <p>Расскажите немного о ребёнке</p>
+          <label for="parent-name"
+            >Как к вам обращаться<input
+              id="parent-name"
+              name="name"
+              autocomplete="given-name"
+              placeholder="Ваше имя"
+              maxlength="60"
+              required
+          /></label>
+          <div class="form-row">
+            <label for="child-age"
+              >Возраст ребёнка<span class="select-wrap"
+                ><select id="child-age" name="age" required>
+                  <option value="">Выберите</option>
+                  <option>7–9 лет</option>
+                  <option>10–12 лет</option>
+                  <option>13–17 лет</option>
+                  <option>Другой возраст</option>
+                </select></span
+              ></label
+            ><label for="course-select"
+              >Интересный курс<span class="select-wrap"
+                ><select id="course-select" name="course">
+                  <option value="Помогите выбрать">Помогите выбрать</option>
+                  <option value="Unity">Unity</option>
+                  <option value="Minecraft">Minecraft</option>
+                  <option value="Искусственный интеллект">
+                    Искусственный интеллект
+                  </option>
+                  <option value="Разработка игр с ИИ">
+                    Разработка игр с ИИ
+                  </option>
+                  <option value="Roblox Studio">Roblox Studio</option>
+                  <option value="Scratch">Scratch</option>
+                </select></span
+              ></label
+            >
+          </div>
+          <p class="form-explainer">
+            Подготовим сообщение для школы. Вы сможете проверить его и отправить
+            в Telegram.
+          </p>
+          <button class="button button-dark form-submit" type="submit">
+            Записаться на бесплатный урок</button
+          ><small class="form-note"
+            >Данные передаются школе только после того, как вы сами отправите
+            сообщение.</small
+          >
+          <div
+            id="booking-result"
+            class="booking-result"
+            hidden
+            aria-live="polite"
+          >
+            <h4>Сообщение для школы готово</h4>
+            <p>Откройте Telegram и отправьте его, чтобы записаться.</p>
+            <textarea
+              id="booking-message"
+              readonly
+              aria-label="Сообщение для записи"
+            ></textarea>
+            <div class="booking-actions">
+              <a
+                id="booking-telegram"
+                class="button button-dark"
+                href="https://t.me/Mariarti09"
+                target="_blank"
+                rel="noopener"
+                >Открыть Telegram</a
+              ><button
+                type="button"
+                class="button button-outline"
+                id="copy-booking"
+              >
+                Копировать текст
+              </button>
+            </div>
+            <span id="copy-status" role="status"></span>
+          </div>
+        </form>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div>
+            <a class="brand footer-brand" href="#"
+              ><span class="brand-symbol" aria-hidden="true">&lt;/&gt;</span
+              ><span>prestige<span class="brand-code">.code</span></span></a
+            >
+            <p>
+              Из любопытства — в творчество.<br />Из первой строчки — в целый
+              мир.
+            </p>
+          </div>
+          <div>
+            <h3>Познакомимся</h3>
+            <a href="#about">О школе</a><a href="#how">Как учимся</a
+            ><a href="#teachers">Преподаватели</a
+            ><a href="#free-courses">Бесплатные курсы</a><a href="#blog">Блог</a
+            ><a href="#faq">Частые вопросы</a>
+          </div>
+          <div>
+            <h3>Наши курсы</h3>
+            <button data-course="unity">Unity</button
+            ><button data-course="minecraft">Minecraft</button
+            ><button data-course="ai">Искусственный интеллект</button
+            ><button data-course="ai-games">Разработка игр с ИИ</button
+            ><button data-course="roblox">Roblox Studio</button
+            ><button data-course="scratch">Scratch</button>
+          </div>
+          <div>
+            <h3>Всегда на связи</h3>
+            <a class="footer-phone" href="tel:+79993992202"
+              >+7 (999) 399-22-02</a
+            ><a href="https://t.me/Mariarti09" target="_blank" rel="noopener"
+              >Telegram · @Mariarti09</a
+            ><a
+              href="https://www.prestige-code.ru/"
+              target="_blank"
+              rel="noopener"
+              >Основной сайт школы</a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Prestige.code</span
+          ><span>Онлайн-школа программирования для детей</span
+          ><a href="#trial">Начать с пробного урока</a>
+        </div>
+      </div>
+    </footer>
+    <dialog id="course-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" aria-label="Закрыть программу">×</button>
+      <div id="dialog-content"></div>
+    </dialog>
+  </body>
+</html>
