@@ -7,7 +7,7 @@
     <title>Prestige.code — онлайн-школа программирования для детей</title>
     <meta
       name="description"
-      content="От первой игры до собственного проекта. Unity, Minecraft, искусственный интеллект, игры с ИИ, Roblox и Scratch в онлайн-школе Prestige.code. Начните с бесплатного пробного урока."
+      content="Из игрока — в создателя. Программирование для детей: Unity, Minecraft, ИИ в программировании, разработка игр с ИИ, Roblox и Scratch. Первый урок бесплатно."
     />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link
@@ -35,7 +35,7 @@
             <a href="#courses" data-course-link>Все курсы</a>
             <a href="#course-unity" data-course-link>Unity</a>
             <a href="#course-minecraft" data-course-link>Minecraft</a>
-            <a href="#course-ai" data-course-link>Искусственный интеллект</a>
+            <a href="#course-ai" data-course-link>ИИ в программировании</a>
             <a href="#course-ai-games" data-course-link>Разработка игр с ИИ</a>
             <a href="#course-roblox" data-course-link>Roblox Studio</a>
             <a href="#course-scratch" data-course-link>Scratch</a>
@@ -57,15 +57,22 @@
     <main id="main">
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-main">
+          <p class="hero-eyebrow">Онлайн-школа программирования</p>
           <h1 id="hero-title">
-            Онлайн-школа <span>программирования</span> для детей
+            Из игрока —<br /><span>в создателя</span>
           </h1>
           <p class="hero-description">
-            Создаём игры, пишем код и воплощаем свои идеи в проектах.
+            Помогаем детям писать код, создавать игры и воплощать свои идеи.
           </p>
           <a class="button button-mint hero-button" href="#trial"
-            >Попробовать бесплатно <span aria-hidden="true">↗</span></a
+            >Попробовать бесплатно</a
           >
+          <div class="hero-playground" aria-label="Попробуйте направления">
+            <button class="hero-token token-code" data-course="scratch" aria-label="Познакомиться с программированием в Scratch"><span aria-hidden="true">&lt;/&gt;</span> Код</button>
+            <button class="hero-token token-game" data-course="unity" aria-label="Познакомиться с созданием игр в Unity"><span aria-hidden="true">✚</span> Игры</button>
+            <button class="hero-token token-ai" data-course="ai" aria-label="Познакомиться с ИИ в программировании"><span aria-hidden="true">✳</span> ИИ</button>
+            <button class="motion-toggle" aria-label="Приостановить анимацию" aria-pressed="false" title="Приостановить анимацию"><span aria-hidden="true">Ⅱ</span></button>
+          </div>
         </div>
         <div class="hero-middle">
           <div class="hero-age">
@@ -74,9 +81,8 @@
           </div>
           <div class="hero-skills">
             <p>Живые уроки</p>
-            <a href="#how"
-              >Посмотреть форматы <span aria-hidden="true">↗</span></a
-            >
+            <div class="hero-formats"><span><b>1 на 1</b> с преподавателем</span><span><b>2–4</b> ученика в группе</span></div>
+            <a href="#how">Посмотреть форматы</a>
           </div>
         </div>
         <div class="hero-right">
@@ -90,7 +96,7 @@
             />
           </div>
           <a class="button button-outline" href="#courses"
-            >Выбрать курс <span aria-hidden="true">↘</span></a
+            >Выбрать курс</a
           >
         </div>
       </section>
@@ -158,21 +164,19 @@
           <div class="section-heading">
             <div>
               <h2>
-                У каждого интереса<br />есть
-                <span class="text-teal">свой курс</span>
+                Выберите, что будет<br /><span class="text-teal">создавать ваш ребёнок</span>
               </h2>
             </div>
           </div>
           <div
             class="course-filters"
             role="group"
-            aria-label="Фильтр по возрасту"
+            aria-label="Фильтр по классу"
           >
-            <button data-age="all" class="active" aria-pressed="true">
+            <button data-grade="all" class="active" aria-pressed="true">
               Все курсы</button
-            ><button data-age="7" aria-pressed="false">7–9 лет</button
-            ><button data-age="10" aria-pressed="false">10–12 лет</button
-            ><button data-age="13" aria-pressed="false">13–17 лет</button>
+            ><button data-grade="junior" aria-pressed="false">1–4 класс</button
+            ><button data-grade="middle" aria-pressed="false">5–9 класс</button>
           </div>
           <p class="sr-only" id="filter-note" role="status"></p>
           <div class="course-grid" id="course-grid"></div>
@@ -189,9 +193,8 @@
       <section class="how wrap section" id="how">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">ПО ТУ СТОРОНУ ЭКРАНА — ЖИВОЙ ИНТЕРЕС</p>
             <h2>
-              Как проходят<br /><span class="text-coral">наши занятия</span>
+              Как проходят <span class="text-teal">занятия</span>
             </h2>
           </div>
           <div class="format-tabs" role="tablist" aria-label="Формат обучения">
@@ -216,35 +219,13 @@
           </div>
         </div>
         <div class="lesson-layout">
-          <div class="lesson-visual">
-            <div class="editor-top">
-              <span class="editor-dots">● ● ●</span
-              ><span>my_first_game.lua</span><span>PRESTIGE.CODE</span>
+          <div class="lesson-visual" aria-label="От идеи к готовому проекту">
+            <div class="lesson-window-bar"><span aria-hidden="true">● ● ●</span><span>Урок в Prestige.code</span></div>
+            <div class="lesson-workspace">
+              <div class="lesson-stage"><img src="assets/course-roblox.webp" alt="" width="240" height="240" loading="lazy" /><span>Моя первая игра</span></div>
+              <div class="lesson-mentor"><img src="assets/teacher-mark.webp" alt="" width="80" height="80" loading="lazy" /><span>Преподаватель<br /><b>всегда на связи</b></span></div>
             </div>
-            <div class="editor-body">
-              <div class="line-numbers" aria-hidden="true">
-                1<br />2<br />3<br />4<br />5<br />6<br />7
-              </div>
-              <pre><span class="comment">-- Всё начинается с идеи</span>
-<span class="pink">local</span> dream = <span class="green">"Моя игра"</span>
-<span class="pink">local</span> player = game.Player
-
-<span class="pink">function</span> <span class="yellow">createWorld</span>()
-  player:Learn(<span class="green">"Lua"</span>)
-<span class="pink">end</span></pre>
-            </div>
-            <div class="lesson-bottom">
-              <span class="lesson-play" aria-hidden="true">▶</span
-              ><span
-                >Меньше «просто смотреть».<br /><b
-                  >Больше «смотри, что я сделал!»</b
-                ></span
-              >
-            </div>
-            <div class="teacher-bubble">
-              <span aria-hidden="true">✓</span> Получилось! А теперь добавим
-              твою идею.
-            </div>
+            <div class="lesson-steps"><span>Идея</span><span>Код</span><span>Свой проект <b aria-hidden="true">✓</b></span></div>
           </div>
           <div
             id="format-panel"
@@ -330,85 +311,9 @@
         </div>
       </section>
 
-      <section class="projects-band">
-        <div class="wrap">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow light">ИДЕИ ПРЕВРАЩАЮТСЯ В ПРОЕКТЫ</p>
-              <h2>«Это я<br /><span>сделал сам!»</span></h2>
-            </div>
-            <p class="heading-description">
-              Примеры того, что можно создать на курсах.<br />У каждого ребёнка
-              — своя история и свой мир.
-            </p>
-          </div>
-          <div class="project-grid">
-            <article class="project-card">
-              <div class="project-art project-roblox">
-                <img
-                  src="assets/roblox-studio.webp"
-                  alt="Логотип Roblox Studio"
-                  loading="lazy"
-                /><span class="project-art-word">MY WORLD</span
-                ><span class="project-cube cube-a"></span
-                ><span class="project-cube cube-b"></span>
-              </div>
-              <div class="project-caption">
-                <span>ROBLOX · LUA · 3D</span>
-                <h3>Свой мир по своим правилам</h3>
-                <button class="text-button" data-course="roblox">
-                  Что изучаем на курсе
-                </button>
-              </div>
-            </article>
-            <article class="project-card">
-              <div class="project-art project-minecraft">
-                <img
-                  src="assets/minecraft.webp"
-                  alt="Мир Minecraft"
-                  loading="lazy"
-                /><span class="pixel pixel-one"></span
-                ><span class="pixel pixel-two"></span>
-              </div>
-              <div class="project-caption">
-                <span>MINECRAFT · АЛГОРИТМЫ</span>
-                <h3>Постройки, которые создаёт код</h3>
-                <button class="text-button" data-course="minecraft">
-                  Что изучаем на курсе
-                </button>
-              </div>
-            </article>
-            <article class="project-card">
-              <div class="project-art project-ai">
-                <span class="ai-orb" aria-hidden="true">✳</span>
-                <div class="ai-prompt">Моя идея + искусственный интеллект</div>
-              </div>
-              <div class="project-caption">
-                <span>ИГРЫ С ИИ · ТВОРЧЕСТВО</span>
-                <h3>От идеи до игрового прототипа</h3>
-                <button class="text-button" data-course="ai-games">
-                  Что изучаем на курсе
-                </button>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
       <section class="teachers wrap section" id="teachers">
         <div class="section-heading">
-          <div>
-            <p class="eyebrow">ЗНАКОМИМСЯ С КОМАНДОЙ</p>
-            <h2>
-              Умеют создавать.<br /><span class="text-teal"
-                >Любят объяснять.</span
-              >
-            </h2>
-          </div>
-          <p class="heading-description">
-            Преподаватели Prestige.code помогают<br />разобраться в сложном и
-            поверить в себя.
-          </p>
+          <h2>Наши <span class="text-teal">преподаватели</span></h2>
         </div>
         <div class="teachers-grid">
           <article class="teacher-card">
@@ -423,11 +328,8 @@
             </div>
             <div>
               <h3>Марк Волков</h3>
-              <p>
-                Разработчик игр. 10 лет в программировании и 4 года опыта
-                преподавания.
-              </p>
-              <span class="teacher-topic">Lua · 3D-миры · разработка игр</span>
+              <p>Разработчик игр</p>
+              <div class="teacher-facts"><span><b>10 лет</b> в коде</span><span><b>4 года</b> преподаёт</span></div>
             </div>
           </article>
           <article class="teacher-card">
@@ -442,11 +344,8 @@
             </div>
             <div>
               <h3>Марет Дангаева</h3>
-              <p>
-                Практикующий программист. 6 лет в программировании и 4 года
-                опыта преподавания.
-              </p>
-              <span class="teacher-topic">Алгоритмы · логика · творчество</span>
+              <p>Практикующий программист</p>
+              <div class="teacher-facts"><span><b>6 лет</b> в коде</span><span><b>4 года</b> преподаёт</span></div>
             </div>
           </article>
         </div>
@@ -619,10 +518,10 @@
             </p>
           </details>
           <details>
-            <summary>Чем отличаются ИИ и разработка игр с ИИ?</summary>
+            <summary>Чем отличаются два курса с ИИ?</summary>
             <p>
-              На направлении «Искусственный интеллект» знакомимся с нейросетями,
-              запросами и проверкой результатов. На направлении «Разработка игр
+              На курсе «ИИ в программировании» учимся писать и разбирать код,
+              искать ошибки и проверять решения с помощью нейросетей. На направлении «Разработка игр
               с ИИ» применяем эти инструменты к конкретной задаче: придумываем
               механику, готовим материалы и собираем игровой прототип.
             </p>
@@ -692,8 +591,8 @@
                   <option value="Помогите выбрать">Помогите выбрать</option>
                   <option value="Unity">Unity</option>
                   <option value="Minecraft">Minecraft</option>
-                  <option value="Искусственный интеллект">
-                    Искусственный интеллект
+                  <option value="ИИ в программировании">
+                    ИИ в программировании
                   </option>
                   <option value="Разработка игр с ИИ">
                     Разработка игр с ИИ
@@ -772,7 +671,7 @@
             <h3>Наши курсы</h3>
             <button data-course="unity">Unity</button
             ><button data-course="minecraft">Minecraft</button
-            ><button data-course="ai">Искусственный интеллект</button
+            ><button data-course="ai">ИИ в программировании</button
             ><button data-course="ai-games">Разработка игр с ИИ</button
             ><button data-course="roblox">Roblox Studio</button
             ><button data-course="scratch">Scratch</button>

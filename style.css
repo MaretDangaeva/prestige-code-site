@@ -1975,7 +1975,7 @@ body.dialog-open {
 }
 
 .hero h1 {
-  font-size: clamp(2.1rem, 3.58vw, 3.65rem);
+  font-size: clamp(2rem, 3.7vw, 3.55rem);
   font-weight: 800;
   line-height: 1.06;
   letter-spacing: -0.055em;
@@ -2383,7 +2383,357 @@ body.dialog-open {
   color: #ffffff;
 }
 .hero-age {
-  background: #65e2ff;
+  background: #ffd2be;
+}
+
+/* A compact first screen, with interactive course tokens. */
+.hero-main {
+  justify-content: flex-start;
+  min-width: 0;
+  padding: clamp(26px, 2.8vw, 44px);
+}
+.hero-eyebrow {
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #eee6ff;
+}
+.hero h1 {
+  max-width: 100%;
+  overflow-wrap: normal;
+}
+.hero-description {
+  max-width: 31ch;
+  margin-top: 20px;
+}
+.hero-button {
+  margin-top: 24px;
+}
+.hero-playground {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 94px;
+  margin-top: auto;
+  padding: 22px 0 8px;
+}
+.hero-token {
+  --tilt: -7deg;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 10px 17px;
+  border: 1px solid #ffffff3d;
+  border-radius: 16px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 800;
+  animation: token-float 4s ease-in-out infinite;
+  box-shadow: 0 6px 0 #32139440;
+}
+.hero-token > span {
+  font-size: 1.35rem;
+}
+.token-game {
+  --tilt: 6deg;
+  background: #ffd2be;
+  animation-delay: -1.5s;
+}
+.token-ai {
+  --tilt: -8deg;
+  background: #dcff57;
+  animation-delay: -2.6s;
+}
+.hero-token:hover,
+.hero-token:focus-visible,
+.motion-paused .hero-token {
+  animation-play-state: paused;
+}
+.hero-token:hover {
+  background: #e8ddff;
+}
+.motion-toggle {
+  position: absolute;
+  right: -23px;
+  bottom: -23px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffffff1a;
+  color: white;
+  font-size: 1rem;
+}
+.motion-toggle:hover {
+  background: #ffffff40;
+}
+@keyframes token-float {
+  0%, 100% { transform: translateY(3px) rotate(var(--tilt)); }
+  50% { transform: translateY(-7px) rotate(calc(var(--tilt) + 5deg)); }
+}
+.hero-middle {
+  grid-template-rows: 0.85fr 1.15fr;
+}
+.hero-age,
+.hero-skills {
+  padding: clamp(20px, 2vw, 32px);
+}
+.hero-skills {
+  justify-content: flex-start;
+  gap: 20px;
+}
+.hero-skills p {
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+}
+.hero-formats {
+  display: grid;
+  gap: 15px;
+}
+.hero-formats > span {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.hero-formats b {
+  display: block;
+  font-size: 1.35rem;
+  margin-bottom: 2px;
+}
+.hero-skills a {
+  margin-top: auto;
+}
+.hero-right .button {
+  justify-content: center;
+}
+
+/* Lesson and teacher cards share the site's violet and pastel palette. */
+.how.section,
+.teachers.section {
+  padding-block: 72px;
+}
+.how h2,
+.teachers h2 {
+  font-size: clamp(2.1rem, 3.8vw, 3.15rem);
+}
+.lesson-layout {
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+.lesson-visual {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  background: #e8ddff;
+  color: var(--ink);
+}
+.lesson-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 17px 24px;
+  background: var(--teal);
+  color: white;
+  font-size: 0.875rem;
+}
+.lesson-window-bar > span:first-child {
+  color: #dcff57;
+  letter-spacing: 3px;
+  font-size: 0.7rem;
+}
+.lesson-workspace {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  flex: 1;
+  padding: 20px 24px 70px;
+  background-image: radial-gradient(#6034ee25 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.lesson-stage {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 18px 26px;
+  background: white;
+  border-radius: 22px;
+  transform: rotate(-4deg);
+  font-size: 1.2rem;
+  font-weight: 800;
+  box-shadow: 6px 8px 0 #6034ee18;
+}
+.lesson-stage img {
+  width: 95px;
+  height: 95px;
+  object-fit: contain;
+}
+.lesson-mentor {
+  position: absolute;
+  right: 24px;
+  bottom: 17px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 18px;
+  background: #dcff57;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.lesson-mentor img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.lesson-steps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 24px;
+  background: white;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.lesson-steps > span + span::before {
+  content: "/";
+  margin-right: 10px;
+  color: #9c87c6;
+}
+.lesson-steps b {
+  color: var(--teal);
+}
+.format-panel {
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #f7f3ff;
+}
+.format-panel h3 {
+  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+  margin-bottom: 14px;
+}
+.format-panel > p,
+.format-panel li {
+  font-size: 1rem;
+}
+.format-panel ul {
+  margin: 15px 0 24px;
+}
+.format-panel li {
+  padding-block: 10px;
+}
+.format-tabs button[aria-selected="true"] {
+  background: var(--teal);
+}
+.teacher-card {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: 24px;
+  padding: 16px;
+  background: #f3edff;
+  border-color: transparent;
+}
+.teacher-card:nth-child(2) {
+  background: #fff0e8;
+}
+.teacher-photo {
+  height: 240px;
+}
+.teacher-photo > span {
+  font-size: 0.875rem;
+  letter-spacing: 0;
+}
+.teacher-card h3 {
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  margin-bottom: 10px;
+}
+.teacher-card p {
+  font-size: 1rem;
+}
+.teacher-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.teacher-facts span {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #ffffffb3;
+}
+.teacher-facts b {
+  display: block;
+  color: var(--teal);
+  font-size: 1rem;
+}
+@media (max-width: 1050px) and (min-width: 851px) {
+  .hero-token { padding-inline: 10px; font-size: 0.875rem; gap: 4px; }
+  .hero-playground { gap: 8px; }
+  .hero-eyebrow { font-size: 0.875rem; }
+  .hero-skills { gap: 16px; }
+  .hero-skills a { font-size: 0.875rem; }
+}
+@media (max-width: 850px) {
+  .hero-middle { grid-template-rows: auto; }
+  .hero-formats { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hero-age strong span { display: inline; }
+  .hero-token { padding-inline: 12px; }
+  .hero-playground { gap: 8px; }
+  .lesson-layout { grid-template-columns: 1fr; gap: 18px; }
+  .lesson-layout .format-panel { max-width: none; }
+  .teacher-card { display: block; }
+  .teacher-card > div:last-child { padding: 22px 8px 10px; }
+  .teacher-photo { height: 260px; }
+  .project-grid { grid-template-columns: 1fr; gap: 30px; }
+  .project-caption h3 { font-size: 1.5rem; }
+}
+@media (max-width: 560px) {
+  .hero-main { padding: 30px 24px; }
+  .hero-eyebrow { margin-bottom: 20px; font-size: 0.875rem; }
+  .hero h1 { font-size: clamp(1.9rem, 8.6vw, 2.8rem); }
+  .hero-playground { min-height: 85px; padding-top: 25px; }
+  .hero-token { font-size: 0.875rem; min-height: 44px; padding: 9px clamp(7px, 2.4vw, 12px); gap: 5px; }
+  .hero-token > span { font-size: 1.1rem; }
+  .motion-toggle { right: -13px; bottom: -19px; }
+  .hero-middle { grid-template-columns: 1fr; }
+  .hero-age { flex-direction: row; align-items: center; min-height: 108px; padding: 22px 24px; }
+  .hero-age p { max-width: 10ch; font-size: 1rem; }
+  .hero-age strong { font-size: 3.1rem; }
+  .hero-age strong span { font-size: 0.42em; }
+  .hero-skills { min-height: 0; gap: 18px; padding: 24px; }
+  .hero-skills p { font-size: 1.55rem; }
+  .hero-skills a { font-size: 0.95rem; }
+  .how.section, .teachers.section { padding-block: 52px; }
+  .format-panel { padding: 24px; }
+  .format-tabs button { font-size: 0.875rem; }
+  .lesson-workspace { padding-inline: 18px; }
+  .lesson-stage { gap: 12px; padding: 16px; font-size: 1rem; }
+  .lesson-stage img { width: 72px; height: 72px; }
+  .lesson-mentor { right: 16px; }
+  .lesson-window-bar { padding-inline: 20px; gap: 14px; }
+  .lesson-steps { padding: 17px 20px; }
+  .teacher-card { padding: 14px; }
+  .teacher-photo { height: 290px; }
+  .teacher-card > div:last-child { padding: 22px 10px 12px; }
+  .teacher-card h3 { font-size: 1.5rem; }
+  .teacher-facts { margin-top: 16px; }
+  .course-filters { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-token { animation: none; }
+  .motion-toggle { display: none; }
 }
 .hero-age p {
   color: var(--ink);

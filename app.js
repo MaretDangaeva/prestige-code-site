@@ -1,6 +1,7 @@
 const courses = [
   {
     id: "unity",
+    grades: ["middle"],
     title: "Unity",
     min: 10,
     age: "от 10 лет",
@@ -23,6 +24,7 @@ const courses = [
   },
   {
     id: "minecraft",
+    grades: ["junior", "middle"],
     title: "Minecraft",
     min: 7,
     age: "от 7 лет",
@@ -45,27 +47,29 @@ const courses = [
   },
   {
     id: "ai",
-    title: "Искусственный интеллект",
+    grades: ["middle"],
+    title: "ИИ в программировании",
     min: 10,
     age: "от 10 лет",
     level: "Для исследователей",
     className: "ai-card",
     glyph: "✳",
     description:
-      "Знакомимся с нейросетями. Учимся задавать точные вопросы, создавать и проверять результат.",
-    tags: ["Нейросети", "Запросы", "Критическое мышление"],
+      "Используем ИИ как помощника в работе с кодом: разбираем решения, ищем ошибки и создаём свои программы.",
+    tags: ["Код", "Нейросети", "Отладка"],
     modules: [
-      "Разбираемся, что такое ИИ, как он помогает и где ошибается.",
-      "Учимся писать понятные запросы и уточнять результат.",
-      "Создаём тексты, изображения и творческие концепции.",
-      "Проверяем факты и бережно относимся к личной информации.",
-      "Собираем собственный творческий проект с помощью ИИ.",
+      "Разбираемся, как ИИ помогает программисту и где может ошибаться.",
+      "Формулируем задачу и составляем понятные запросы для работы с кодом.",
+      "Читаем и объясняем предложенный код, проверяем каждое решение.",
+      "Ищем ошибки, тестируем программы и улучшаем их вместе с ИИ.",
+      "Создаём свою небольшую программу и объясняем, как она работает.",
     ],
-    result: "Собственный проект и осознанный подход к работе с нейросетями.",
+    result: "Работающая программа и навыки осознанного использования ИИ при написании и проверке кода.",
     isNew: true,
   },
   {
     id: "ai-games",
+    grades: ["middle"],
     title: "Разработка игр с ИИ",
     min: 10,
     age: "от 10 лет",
@@ -87,6 +91,7 @@ const courses = [
   },
   {
     id: "roblox",
+    grades: ["junior", "middle"],
     title: "Roblox Studio",
     min: 9,
     age: "9–17 лет",
@@ -109,6 +114,7 @@ const courses = [
   },
   {
     id: "scratch",
+    grades: ["junior"],
     title: "Scratch",
     min: 7,
     age: "от 7 лет",
@@ -139,16 +145,16 @@ grid.innerHTML = courses
   )
   .join("");
 
-document.querySelectorAll("[data-age]").forEach((button) =>
+document.querySelectorAll("[data-grade]").forEach((button) =>
   button.addEventListener("click", () => {
-    document.querySelectorAll("[data-age]").forEach((b) => {
+    document.querySelectorAll("[data-grade]").forEach((b) => {
       b.classList.toggle("active", b === button);
       b.setAttribute("aria-pressed", String(b === button));
     });
-    const age = button.dataset.age;
+    const grade = button.dataset.grade;
     let visible = 0;
     courses.forEach((c) => {
-      const show = age === "all" || (age === "7" ? c.min <= 9 : true);
+      const show = grade === "all" || c.grades.includes(grade);
       grid.querySelector(`[data-id="${c.id}"]`).hidden = !show;
       if (show) visible++;
     });
@@ -203,21 +209,21 @@ dialog.addEventListener("close", () => {
 
 const formats = {
   individual: {
-    title: "Всё внимание — вашему ребёнку",
-    text: "Занятия один на один с преподавателем в формате видеоконференции. Можно задать любой вопрос и разбирать сложное в своём темпе.",
+    title: "Один на один с преподавателем",
+    text: "Свой темп, вопросы без стеснения и практика на каждом уроке.",
     points: [
-      "Индивидуальный урок длится 55 минут",
-      "Программа учитывает уровень и интересы ученика",
-      "Обратная связь по проектам и помощь преподавателя",
+      "55 минут онлайн",
+      "Программа под уровень ребёнка",
+      "Свой проект и обратная связь",
     ],
   },
   group: {
-    title: "Учиться интереснее вместе",
-    text: "Занимаемся онлайн с преподавателем в мини-группе от двух до четырёх учеников. Обсуждаем идеи, решаем задачи и делимся своими проектами.",
+    title: "В небольшой команде",
+    text: "Обсуждаем идеи, пишем код и показываем друг другу свои проекты.",
     points: [
-      "Живое общение и совместное обсуждение",
-      "Практика, вопросы и обратная связь",
-      "Состав группы и расписание уточняем при записи",
+      "2–4 ученика в группе",
+      "Преподаватель помогает каждому",
+      "Расписание подбираем при записи",
     ],
   },
 };
@@ -268,7 +274,7 @@ navigation.addEventListener("click", (event) => {
   const link = event.target.closest("a");
   if (!link) return;
   if (link.hasAttribute("data-course-link"))
-    document.querySelector('[data-age="all"]').click();
+    document.querySelector('[data-grade="all"]').click();
   setMenu(false);
   const destination = document.getElementById(link.hash.slice(1));
   if (!destination.hasAttribute("tabindex")) destination.tabIndex = -1;
@@ -337,4 +343,22 @@ document.getElementById("copy-booking").addEventListener("click", async () => {
     document.getElementById("copy-status").textContent =
       "Выделили сообщение. Скопируйте его с помощью Ctrl+C.";
   }
+});
+
+// Continuous motion can be paused independently of the course controls.
+const motionToggle = document.querySelector(".motion-toggle");
+const hero = document.querySelector(".hero");
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+function setMotionPaused(paused) {
+  hero.classList.toggle("motion-paused", paused);
+  motionToggle.setAttribute("aria-pressed", String(paused));
+  const label = paused ? "Включить анимацию" : "Приостановить анимацию";
+  motionToggle.setAttribute("aria-label", label);
+  motionToggle.title = label;
+  motionToggle.querySelector("span").textContent = paused ? "▷" : "Ⅱ";
+}
+setMotionPaused(motionPreference.matches);
+motionPreference.addEventListener("change", (event) => setMotionPaused(event.matches));
+motionToggle.addEventListener("click", () => {
+  setMotionPaused(motionToggle.getAttribute("aria-pressed") !== "true");
 });
