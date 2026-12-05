@@ -9,7 +9,7 @@
       name="description"
       content="Программирование, ИИ и собственные проекты для детей и подростков. Учимся писать код, работать с нейросетями и воплощать идеи. Первый урок бесплатно в Prestige.code."
     />
-    <link rel="icon" href="assets/favicon.svg?v=20261205-2" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon.svg?v=20261205-3" type="image/svg+xml" />
     <link
       rel="preload"
       href="assets/fonts/manrope-cyrillic.woff2"
@@ -17,8 +17,8 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css?v=20261205-2" />
-    <script src="app.js?v=20261205-2" defer></script>
+    <link rel="stylesheet" href="style.css?v=20261205-3" />
+    <script src="app.js?v=20261205-3" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Перейти к содержимому</a>
@@ -81,8 +81,8 @@
           <div class="hero-skills">
             <p>Живые уроки</p>
             <div class="hero-formats">
-              <span class="format-pill pill-personal">1 на 1 с преподавателем</span>
-              <span class="format-pill pill-group">Мини-группы 2–4</span>
+              <span class="format-pill pill-personal">Преподаватель рядом</span>
+              <span class="format-pill pill-group">Учимся вместе</span>
               <span class="format-pill pill-practice">Практика на каждом уроке</span>
             </div>
             <a href="#how">Посмотреть форматы</a>
@@ -90,8 +90,13 @@
         </div>
         <div class="hero-right">
           <div class="hero-photo">
+            <div class="photo-decor" aria-hidden="true">
+              <span class="photo-object photo-code">{ }</span>
+              <span class="photo-object photo-star">✳</span>
+              <span class="photo-object photo-ring"></span>
+            </div>
             <img
-              src="assets/hero-student.webp"
+              src="assets/hero-student-cutout.png"
               alt="Ребёнок занимается за ноутбуком"
               width="880"
               height="1100"
@@ -119,25 +124,24 @@
         <div class="benefits">
           <article>
             <span class="benefit-icon" aria-hidden="true">&lt;/&gt;</span>
-            <h3>Увлечение становится навыком</h3>
+            <h3>Навыки для цифрового мира</h3>
             <p>
-              Любимые игры помогают разобраться в коде. Ребёнок придумывает
-              персонажей, собирает уровни и учится создавать собственные игровые
-              миры.
+              Ребёнок осваивает программирование, знакомится с ИИ и учится
+              применять технологии для собственных идей.
             </p>
           </article>
           <article class="benefit-featured">
             <span class="benefit-icon" aria-hidden="true">{ }</span>
             <h3>Каждому — внимание преподавателя</h3>
             <p>
-              Занимаемся один на один или в мини-группе из 2–4 ребят.
-              Преподаватель отвечает на вопросы и помогает пройти сложные
-              моменты в своём темпе.
+              Занимаемся индивидуально или в группе до 10 учеников.
+              Преподаватель отвечает на вопросы и помогает разобраться
+              со сложными темами.
             </p>
           </article>
           <article>
             <span class="benefit-icon" aria-hidden="true">↗</span>
-            <h3>От понятных шагов к своей игре</h3>
+            <h3>Понятный путь к своему проекту</h3>
             <p>
               Сначала пробуем простые команды, затем соединяем их в алгоритмы.
               Каждую новую тему закрепляем на практике и постепенно усложняем
@@ -148,7 +152,7 @@
             <span class="benefit-icon" aria-hidden="true">✓</span>
             <h3>Результат, которым хочется делиться</h3>
             <p>
-              Созданные игры и анимации можно показать друзьям и родителям.
+              Готовые программы и цифровые проекты можно показать близким.
               Проекты остаются в портфолио, а после курса ребёнок получает
               сертификат.
             </p>
@@ -183,12 +187,13 @@
           </div>
           <p class="sr-only" id="filter-note" role="status"></p>
           <div class="course-grid" id="course-grid"></div>
-          <div class="course-help">
-            <p>
-              <b>Пока не знаете, что выбрать?</b><br />Познакомим ребёнка с
-              программированием на пробном уроке.
-            </p>
-            <a class="button button-dark" href="#trial">Помогите выбрать</a>
+          <div class="course-help" aria-labelledby="course-help-title">
+            <span class="course-help-symbol" aria-hidden="true">✳</span>
+            <div>
+              <h3 id="course-help-title">Пока не знаете,<br />что выбрать?</h3>
+              <p>Познакомим ребёнка с программированием<br />на бесплатном пробном уроке.</p>
+            </div>
+            <a class="button button-mint" href="#trial">Помогите выбрать курс</a>
           </div>
         </div>
       </section>
@@ -217,7 +222,7 @@
               data-format="group"
               tabindex="-1"
             >
-              Мини-группа
+              В группе
             </button>
           </div>
         </div>

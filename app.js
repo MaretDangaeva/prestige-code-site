@@ -209,7 +209,7 @@ dialog.addEventListener("close", () => {
 
 const formats = {
   individual: {
-    title: "Один на один с преподавателем",
+    title: "Индивидуальный формат",
     text: "Свой темп, вопросы без стеснения и практика на каждом уроке.",
     points: [
       "55 минут онлайн",
@@ -218,10 +218,10 @@ const formats = {
     ],
   },
   group: {
-    title: "В небольшой команде",
+    title: "Учимся вместе",
     text: "Обсуждаем идеи, пишем код и показываем друг другу свои проекты.",
     points: [
-      "2–4 ученика в группе",
+      "До 10 учеников в группе",
       "Преподаватель помогает каждому",
       "Расписание подбираем при записи",
     ],
@@ -343,4 +343,71 @@ document.getElementById("copy-booking").addEventListener("click", async () => {
     document.getElementById("copy-status").textContent =
       "Выделили сообщение. Скопируйте его с помощью Ctrl+C.";
   }
+});
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+// Decorative objects enter alongside the cards as their sections reach the viewport.
+[
+  [".about", "{ }", "object-code"],
+  [".courses-section > .wrap", "✳", "object-star"],
+  [".teachers", "◇", "object-diamond"],
+  [".blog", "&lt;/&gt;", "object-code"],
+].forEach(([selector, symbol, className]) => {
+  const section = document.querySelector(selector);
+  if (!section) return;
+  section.classList.add("scroll-scene");
+  const object = document.createElement("span");
+  object.className = `scroll-object ${className}`;
+  object.setAttribute("aria-hidden", "true");
+  object.innerHTML = symbol;
+  section.append(object);
+});
+
+const revealTargets = [...document.querySelectorAll(
+  ".scroll-object, .benefits article, .course-card, .course-help, .lesson-visual, .format-panel, .teacher-card, .resource-card, .review, .trial",
+)];
+let revealObserver;
+function showAllObjects() {
+  revealObserver?.disconnect();
+  revealTargets.forEach((element) => element.classList.add("is-revealed"));
+}
+if ("IntersectionObserver" in window && !reducedMotion.matches) {
+  revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      target.classList.add("is-revealed");
+      revealObserver.unobserve(target);
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -24px 0px" });
+  revealTargets.forEach((element, index) => {
+    element.style.setProperty("--reveal-delay", `${(index % 3) * 70}ms`);
+    element.classList.add("reveal-ready");
+    revealObserver.observe(element);
+  });
+}
+document.addEventListener("focusin", (event) => {
+  event.target.closest(".reveal-ready")?.classList.add("is-revealed");
+});
+reducedMotion.addEventListener("change", (event) => {
+  if (event.matches) showAllObjects();
+});
+
+// The photo ornaments follow the pointer gently, without acting as controls.
+const photo = document.querySelector(".hero-photo");
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+let photoFrame = 0;
+photo.addEventListener("pointermove", (event) => {
+  if (reducedMotion.matches || !finePointer.matches) return;
+  cancelAnimationFrame(photoFrame);
+  photoFrame = requestAnimationFrame(() => {
+    const bounds = photo.getBoundingClientRect();
+    photo.style.setProperty("--pointer-x", `${((event.clientX - bounds.left) / bounds.width - 0.5) * 18}px`);
+    photo.style.setProperty("--pointer-y", `${((event.clientY - bounds.top) / bounds.height - 0.5) * 18}px`);
+  });
+});
+photo.addEventListener("pointerleave", () => {
+  cancelAnimationFrame(photoFrame);
+  photo.style.setProperty("--pointer-x", "0px");
+  photo.style.setProperty("--pointer-y", "0px");
 });

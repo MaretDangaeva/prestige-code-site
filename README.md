@@ -13,6 +13,8 @@ GitHub Pages публикует сайт из корня ветки `main`. Дл
 
 Курсы разделены на 1–4 и 5–9 класс. Minecraft и Roblox Studio доступны в обеих подборках, Scratch — в младшей, Unity и направления с ИИ — в старшей. Возрастные рекомендации сохранены на карточках. Движущиеся элементы главного экрана декоративные и не реагируют на нажатия. Учитывается системная настройка уменьшения движения.
 
+Занятия проходят индивидуально или в группах до 10 учеников. Карточки и декоративные фигуры появляются при прокрутке через IntersectionObserver; без JavaScript контент остаётся видимым. При уменьшении движения анимация отключается. Фигуры возле фотографии мягко следуют за курсором на устройствах с мышью.
+
 Блок готовых проектов временно снят по просьбе владельца сайта. Его можно вернуть после подготовки материалов.
 
 Логотип — векторная монограмма P с линией кода и узлом-соединением в фирменных фиолетовом и лаймовом цветах. Знак хранится в `assets/logo-mark.svg`, уменьшенная версия — в `assets/favicon.svg`.
@@ -20,6 +22,15 @@ GitHub Pages публикует сайт из корня ветки `main`. Дл
 ## Изображения
 
 Иллюстрации для Unity, Minecraft, Roblox Studio и Scratch взяты из каталога [Prestige.code](https://www.prestige-code.ru/#rec1093910501). Файл `assets/hero-student.webp` — изображение вымышленного ребёнка, созданное встроенным инструментом ImageGen.
+
+На сайте используется `assets/hero-student-cutout.png` — версия на прозрачном фоне, отредактированная встроенным ImageGen из исходного фото. Однотонный фон и фигуры добавлены отдельно в CSS.
+
+<details>
+<summary>Промпт удаления фона</summary>
+
+> Use case: background-extraction. Edit target: the attached existing website hero photo. Remove the entire room background, plants, windows, shelves, chair and tabletop, producing an actual transparent-background cutout of ONLY the same fictional boy and the complete unbranded silver laptop. Preserve the boy's face, hair, plum sweatshirt, pose, skin, hands, smile, lighting and laptop faithfully. Keep all visible subject edges clean with realistic detailed hair. Keep the boy and laptop at the same relative scale, keep the full laptop and forearms, leave a little transparent margin above hair and at both sides. Do not add a background, shadows, text, icons or decorative objects. This cutout will be composited on a solid lilac website background in CSS.
+
+</details>
 
 <details>
 <summary>Промпт для первого экрана</summary>
