@@ -344,21 +344,3 @@ document.getElementById("copy-booking").addEventListener("click", async () => {
       "Выделили сообщение. Скопируйте его с помощью Ctrl+C.";
   }
 });
-
-// Continuous motion can be paused independently of the course controls.
-const motionToggle = document.querySelector(".motion-toggle");
-const hero = document.querySelector(".hero");
-const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-function setMotionPaused(paused) {
-  hero.classList.toggle("motion-paused", paused);
-  motionToggle.setAttribute("aria-pressed", String(paused));
-  const label = paused ? "Включить анимацию" : "Приостановить анимацию";
-  motionToggle.setAttribute("aria-label", label);
-  motionToggle.title = label;
-  motionToggle.querySelector("span").textContent = paused ? "▷" : "Ⅱ";
-}
-setMotionPaused(motionPreference.matches);
-motionPreference.addEventListener("change", (event) => setMotionPaused(event.matches));
-motionToggle.addEventListener("click", () => {
-  setMotionPaused(motionToggle.getAttribute("aria-pressed") !== "true");
-});

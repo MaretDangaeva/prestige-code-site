@@ -185,7 +185,7 @@ textarea:focus-visible {
   align-items: center;
   gap: 10px;
   font-size: 1.43rem;
-  font-family: Consolas, "Courier New", monospace;
+  font-family: Manrope, Arial, Helvetica, sans-serif;
   font-weight: 800;
   letter-spacing: -0.06em;
   white-space: nowrap;
@@ -198,6 +198,18 @@ textarea:focus-visible {
 }
 .brand-code {
   color: var(--teal);
+}
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+.header-cta {
+  background: var(--teal);
+  color: white;
+}
+.header-cta:hover {
+  background: #4823c2;
 }
 .header .button {
   white-space: nowrap;
@@ -2386,7 +2398,7 @@ body.dialog-open {
   background: #ffd2be;
 }
 
-/* A compact first screen, with interactive course tokens. */
+/* Decorative motion and a compact, responsive first screen. */
 .hero-main {
   justify-content: flex-start;
   min-width: 0;
@@ -2401,6 +2413,8 @@ body.dialog-open {
 .hero h1 {
   max-width: 100%;
   overflow-wrap: normal;
+  font-size: clamp(1.7rem, 3.1vw, 2.95rem);
+  line-height: 1.12;
 }
 .hero-description {
   max-width: 31ch;
@@ -2419,6 +2433,8 @@ body.dialog-open {
   min-height: 94px;
   margin-top: auto;
   padding: 22px 0 8px;
+  pointer-events: none;
+  user-select: none;
 }
 .hero-token {
   --tilt: -7deg;
@@ -2440,7 +2456,7 @@ body.dialog-open {
 .hero-token > span {
   font-size: 1.35rem;
 }
-.token-game {
+.token-project {
   --tilt: 6deg;
   background: #ffd2be;
   animation-delay: -1.5s;
@@ -2449,28 +2465,6 @@ body.dialog-open {
   --tilt: -8deg;
   background: #dcff57;
   animation-delay: -2.6s;
-}
-.hero-token:hover,
-.hero-token:focus-visible,
-.motion-paused .hero-token {
-  animation-play-state: paused;
-}
-.hero-token:hover {
-  background: #e8ddff;
-}
-.motion-toggle {
-  position: absolute;
-  right: -23px;
-  bottom: -23px;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: #ffffff1a;
-  color: white;
-  font-size: 1rem;
-}
-.motion-toggle:hover {
-  background: #ffffff40;
 }
 @keyframes token-float {
   0%, 100% { transform: translateY(3px) rotate(var(--tilt)); }
@@ -2485,24 +2479,43 @@ body.dialog-open {
 }
 .hero-skills {
   justify-content: flex-start;
-  gap: 20px;
+  gap: 24px;
 }
 .hero-skills p {
   font-size: clamp(1.35rem, 2vw, 1.85rem);
 }
 .hero-formats {
   display: grid;
-  gap: 15px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding-block: 4px;
 }
-.hero-formats > span {
-  display: block;
-  font-size: 0.95rem;
-  line-height: 1.4;
+.hero-formats .format-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 10px;
+  border-radius: 100px;
+  font-size: 0.875rem;
+  font-weight: 750;
+  line-height: 1.3;
+  text-align: center;
 }
-.hero-formats b {
-  display: block;
-  font-size: 1.35rem;
-  margin-bottom: 2px;
+.pill-personal {
+  background: #ff9fca;
+  color: var(--ink);
+  transform: rotate(-7deg);
+}
+.pill-group {
+  background: var(--teal);
+  color: white;
+  transform: rotate(6deg);
+}
+.pill-practice {
+  background: white;
+  color: var(--ink);
+  transform: rotate(-3deg);
 }
 .hero-skills a {
   margin-top: auto;
@@ -2687,9 +2700,9 @@ body.dialog-open {
 }
 @media (max-width: 850px) {
   .hero-middle { grid-template-rows: auto; }
-  .hero-formats { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hero-formats { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .hero-age strong span { display: inline; }
-  .hero-token { padding-inline: 12px; }
+  .hero-token { padding-inline: 10px; font-size: 0.875rem; }
   .hero-playground { gap: 8px; }
   .lesson-layout { grid-template-columns: 1fr; gap: 18px; }
   .lesson-layout .format-panel { max-width: none; }
@@ -2700,13 +2713,15 @@ body.dialog-open {
   .project-caption h3 { font-size: 1.5rem; }
 }
 @media (max-width: 560px) {
+  .brand { gap: 7px; }
+  .header .brand-mark { width: 34px; height: 34px; }
   .hero-main { padding: 30px 24px; }
   .hero-eyebrow { margin-bottom: 20px; font-size: 0.875rem; }
-  .hero h1 { font-size: clamp(1.9rem, 8.6vw, 2.8rem); }
+  .hero h1 { font-size: clamp(1.48rem, 6.7vw, 2.3rem); }
   .hero-playground { min-height: 85px; padding-top: 25px; }
-  .hero-token { font-size: 0.875rem; min-height: 44px; padding: 9px clamp(7px, 2.4vw, 12px); gap: 5px; }
-  .hero-token > span { font-size: 1.1rem; }
-  .motion-toggle { right: -13px; bottom: -19px; }
+  .hero-playground { gap: 6px; }
+  .hero-token { font-size: 0.875rem; min-height: 44px; padding: 9px clamp(5px, 1.6vw, 9px); gap: 5px; }
+  .hero-token > span { font-size: 1rem; }
   .hero-middle { grid-template-columns: 1fr; }
   .hero-age { flex-direction: row; align-items: center; min-height: 108px; padding: 22px 24px; }
   .hero-age p { max-width: 10ch; font-size: 1rem; }
@@ -2733,7 +2748,6 @@ body.dialog-open {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-token { animation: none; }
-  .motion-toggle { display: none; }
 }
 .hero-age p {
   color: var(--ink);
