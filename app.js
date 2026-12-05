@@ -153,9 +153,7 @@ document.querySelectorAll("[data-age]").forEach((button) =>
       if (show) visible++;
     });
     document.getElementById("filter-note").textContent =
-      age === "all"
-        ? "Возраст — ориентир. Поможем выбрать курс по уровню ребёнка."
-        : `Подходит направлений: ${visible}. Возраст — ориентир, программу подбираем по уровню ребёнка.`;
+      `Показано курсов: ${visible}.`;
   }),
 );
 

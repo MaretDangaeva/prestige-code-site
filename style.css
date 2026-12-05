@@ -1,12 +1,12 @@
 :root {
   --ink: #24183d;
-  --teal: #5a37bd;
-  --mint: #e5f591;
-  --mint-light: #ede5ff;
-  --coral: #f4bcae;
-  --paper: #faf8f3;
+  --teal: #6034ee;
+  --mint: #dcff57;
+  --mint-light: #e8ddff;
+  --coral: #ff947b;
+  --paper: #ffffff;
   --line: #e4dcee;
-  --yellow: #f9df97;
+  --yellow: #ffe15a;
   --blue: #d9c9f8;
   --radius: 30px;
   --muted: #5c506c;
@@ -244,12 +244,6 @@ textarea:focus-visible {
 }
 .course-filters button:hover {
   border-color: var(--ink);
-}
-.filter-note {
-  font-size: 0.8rem;
-  color: #625471;
-  margin-top: 14px;
-  margin-bottom: 27px;
 }
 .course-grid {
   display: grid;
@@ -1517,10 +1511,6 @@ body.dialog-open {
     padding: 11px 14px;
     font-size: 0.75rem;
   }
-  .filter-note {
-    font-size: 0.7rem;
-    margin-bottom: 23px;
-  }
   .course-grid {
     grid-template-columns: 1fr;
     gap: 15px;
@@ -2114,81 +2104,6 @@ body.dialog-open {
   margin-bottom: 30px;
 }
 
-.benefits {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.benefits article {
-  grid-column: span 4;
-  min-height: 202px;
-  padding: clamp(22px, 2.5vw, 34px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: #fffdf9;
-}
-
-.benefits article:first-child {
-  grid-column: span 7;
-  background: var(--mint-light);
-}
-
-.benefits article:nth-child(2) {
-  grid-column: span 5;
-}
-
-.benefits article:nth-child(4) {
-  background: #f0ebff;
-}
-
-.benefit-icon {
-  display: grid;
-  width: 47px;
-  height: 47px;
-  place-items: center;
-  margin-bottom: 19px;
-  border-radius: 14px;
-  color: var(--teal);
-  background: #f4edff;
-  font:
-    800 1.25rem Consolas,
-    monospace;
-}
-
-.benefits article:first-child .benefit-icon,
-.benefits article:nth-child(4) .benefit-icon {
-  background: #fffdfb;
-}
-
-.benefits h3 {
-  margin-bottom: 10px;
-  font-size: clamp(1.21rem, 2vw, 1.55rem);
-}
-
-.benefits p {
-  max-width: 47ch;
-  color: var(--muted);
-  font-size: 0.99rem;
-  line-height: 1.55;
-}
-
-.benefits article.benefit-cta {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  flex-direction: column;
-  gap: 17px;
-  background: var(--mint);
-  border-color: var(--mint);
-}
-
-.benefit-cta .button {
-  gap: 10px;
-  text-align: left;
-  padding-inline: 18px;
-}
-
 .course-card:focus {
   outline: 3px solid var(--teal);
   outline-offset: 4px;
@@ -2345,27 +2260,6 @@ body.dialog-open {
   .about {
     padding-block: 62px;
   }
-
-  .benefits {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .benefits article,
-  .benefits article:first-child,
-  .benefits article:nth-child(2) {
-    grid-column: span 1;
-  }
-
-  .benefits article.benefit-cta {
-    grid-column: 1 / -1;
-    min-height: 0;
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .benefit-cta h3 {
-    margin-bottom: 0;
-  }
 }
 
 @media (max-width: 560px) {
@@ -2452,21 +2346,6 @@ body.dialog-open {
     display: block;
   }
 
-  .benefits,
-  .resource-grid {
-    grid-template-columns: 1fr;
-    gap: 11px;
-  }
-
-  .benefits article {
-    min-height: 0;
-  }
-
-  .benefits article.benefit-cta {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
   .blog {
     padding-top: 52px;
   }
@@ -2479,5 +2358,202 @@ body.dialog-open {
 
   .header .menu-toggle {
     margin-left: auto;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hero-main {
+  background: #6034ee;
+}
+.hero h1 span {
+  color: #dcff57;
+}
+.hero-description {
+  color: #ffffff;
+}
+.hero-age {
+  background: #65e2ff;
+}
+.hero-age p {
+  color: var(--ink);
+}
+.header {
+  background: #ffffff;
+}
+.courses-section,
+.reviews-section {
+  background: #f3edff;
+}
+.course-filters {
+  margin-bottom: 26px;
+}
+.course-card.unity-card {
+  background: #6439f2;
+  color: white;
+}
+.course-card.minecraft-card {
+  background: #c9f768;
+}
+.course-card.ai-card {
+  background: #007f76;
+}
+.course-card.ai-games-card {
+  background: #ff9a7f;
+}
+.course-card.roblox-card {
+  background: #65ddff;
+}
+.course-card.scratch-card {
+  background: #ffe15a;
+}
+.unity-card .course-tags span {
+  background: #ffffff24;
+}
+.trial {
+  background: #dcff57;
+}
+
+.about .section-heading {
+  margin-bottom: 60px;
+}
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+}
+.benefits article {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 30px;
+  border: 2px solid #7952ed;
+  border-radius: 30px;
+  background: #ffffff;
+}
+.benefit-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 24px;
+  border-radius: 15px;
+  background: #65e2ff;
+  color: var(--ink);
+  font:
+    800 1.35rem Consolas,
+    monospace;
+}
+.benefits h3 {
+  margin-bottom: 23px;
+  color: #5428d8;
+  font-size: clamp(1.13rem, 1.6vw, 1.4rem);
+  line-height: 1.25;
+}
+.benefits p {
+  color: #453655;
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+.benefits .benefit-featured {
+  position: relative;
+  z-index: 1;
+  transform: rotate(-4deg) translateY(-12px);
+  background: #6034ee;
+  border-color: #6034ee;
+  box-shadow: 9px 10px 0 #e4d7ff;
+}
+.benefit-featured .benefit-icon {
+  background: #dcff57;
+}
+.benefits .benefit-featured h3 {
+  color: #dcff57;
+}
+.benefits .benefit-featured p {
+  color: #ffffff;
+}
+.benefits article:nth-child(3) .benefit-icon {
+  background: #ffb59b;
+}
+.benefits article:nth-child(4) .benefit-icon {
+  background: #ffe15a;
+}
+.benefit-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 40px;
+  padding: 24px 28px;
+  border-radius: 24px;
+  background: #e8faff;
+}
+.benefit-cta h3 {
+  max-width: 32ch;
+  font-size: 1.35rem;
+}
+.benefit-cta .button {
+  flex-shrink: 0;
+  gap: 18px;
+  background: #6034ee;
+}
+.benefit-cta .button:hover {
+  background: #4823c2;
+}
+@media (max-width: 1050px) {
+  .benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .benefits h3 {
+    font-size: 1.4rem;
+  }
+  .benefits .benefit-featured {
+    transform: rotate(-2deg);
+  }
+}
+@media (max-width: 560px) {
+  .about .section-heading {
+    margin-bottom: 34px;
+  }
+  .benefits {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .benefits article {
+    padding: 24px;
+  }
+  .benefits .benefit-featured {
+    transform: none;
+    box-shadow: 5px 5px 0 #e4d7ff;
+  }
+  .benefits h3 {
+    margin-bottom: 14px;
+  }
+  .benefit-icon {
+    margin-bottom: 18px;
+  }
+  .benefit-cta {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 24px;
+    padding: 24px;
+  }
+  .benefit-cta h3 {
+    font-size: 1.2rem;
+  }
+  .benefit-cta .button {
+    font-size: 0.9rem;
+    padding-inline: 16px;
   }
 }
