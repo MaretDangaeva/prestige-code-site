@@ -3074,3 +3074,240 @@ body.dialog-open {
     padding-inline: 16px;
   }
 }
+
+/* Reviews stay readable while the horizontal track keeps the page compact. */
+.review-controls {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.review-controls button {
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 1px solid var(--teal);
+  border-radius: 99px;
+  background: white;
+  color: var(--teal);
+  font-size: 0.95rem;
+  font-weight: 750;
+}
+.review-controls button:last-child {
+  background: var(--teal);
+  color: white;
+}
+.review-controls button:disabled {
+  opacity: 0.4;
+}
+.reviews-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 8px 4px 24px;
+  margin: -8px -4px 0;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #9c7af1 #e5d9ff;
+  overscroll-behavior-x: contain;
+}
+.reviews-track:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 6px;
+  border-radius: 28px;
+}
+.reviews-track .review {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 calc((100% - 40px) / 3);
+  min-width: 0;
+  min-height: 425px;
+  padding: 28px;
+  gap: 20px;
+  border: 1px solid #e4d7fa;
+  border-radius: 28px;
+  scroll-snap-align: start;
+}
+.reviews-track .review-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+}
+.review-photo {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  object-fit: cover;
+  object-position: center 25%;
+  background: #e8ddff;
+}
+.review-author h3 {
+  font-size: 1.1rem;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+.review-author > div > span {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.review-topic {
+  align-self: flex-start;
+  padding: 7px 12px;
+  border-radius: 99px;
+  background: #f0e9ff;
+  color: #5428d8;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.reviews-track .review-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  overflow: hidden;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.reviews-track .review.is-expanded .review-text {
+  display: block;
+  -webkit-line-clamp: unset;
+}
+.review-expand {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 5px 0;
+  background: transparent;
+  color: var(--teal);
+  font-size: 0.875rem;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.review-expand[hidden] { display: none; }
+.reviews-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 20px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+#reviews-position { flex-shrink: 0; font-weight: 750; color: var(--teal); }
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.blog-card {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  overflow: hidden;
+  background: white;
+}
+.blog-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 245px;
+  overflow: hidden;
+}
+.cover-path { background: #e8ddff; }
+.cover-lesson { background: #ffd2be; }
+.cover-orbit {
+  position: absolute;
+  top: -25px;
+  right: 18px;
+  font-size: 8rem;
+  line-height: 1;
+  color: #6034ee;
+  transform: rotate(12deg);
+}
+.path-note {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  min-width: 140px;
+  min-height: 55px;
+  padding: 14px 22px;
+  border-radius: 17px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  box-shadow: 5px 7px 0 #6034ee14;
+}
+.note-idea { left: 10%; top: 35px; background: white; transform: rotate(-9deg); }
+.note-code { left: 34%; top: 95px; background: var(--teal); color: white; transform: rotate(6deg); }
+.note-result { right: 10%; bottom: 24px; background: var(--mint); transform: rotate(-5deg); }
+.cover-laptop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 210px;
+  height: 135px;
+  border: 9px solid var(--ink);
+  border-bottom-width: 14px;
+  border-radius: 18px 18px 8px 8px;
+  background: white;
+  color: var(--teal);
+  font: 800 3.5rem Consolas, monospace;
+  transform: rotate(-7deg) translateY(-10px);
+}
+.cover-laptop i {
+  position: absolute;
+  left: -28px;
+  right: -28px;
+  bottom: -27px;
+  height: 14px;
+  border-radius: 4px 4px 15px 15px;
+  background: var(--ink);
+}
+.lesson-cover-label {
+  position: absolute;
+  bottom: 22px;
+  right: 11%;
+  padding: 11px 18px;
+  border-radius: 99px;
+  background: var(--mint);
+  font-size: 0.95rem;
+  font-weight: 750;
+  transform: rotate(3deg);
+}
+.blog-card-body { padding: 30px; }
+.blog-category {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--teal);
+  font-size: 0.875rem;
+  font-weight: 750;
+}
+.blog-card h3 { font-size: clamp(1.4rem, 2.2vw, 1.85rem); line-height: 1.2; }
+.blog-card p { margin-top: 16px; color: var(--muted); font-size: 1rem; line-height: 1.6; }
+.blog-card details { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 18px; }
+.blog-card summary { width: fit-content; color: var(--teal); font-weight: 750; font-size: 1rem; cursor: pointer; }
+.blog-card details[open] summary { margin-bottom: 18px; }
+.form-explainer, .booking-result p, .booking-result textarea { font-size: 0.875rem; }
+.form-note { font-size: 0.8rem; }
+@media (max-width: 1050px) {
+  .reviews-track .review { flex-basis: calc((100% - 20px) / 2); }
+}
+@media (max-width: 650px) {
+  .reviews-track { gap: 14px; }
+  .reviews-track .review { flex-basis: 89%; padding: 24px; min-height: 425px; }
+  .review-photo { width: 60px; height: 60px; border-radius: 18px; }
+  .review-author h3 { font-size: 1rem; }
+  .reviews-footer { font-size: 0.875rem; gap: 12px; }
+  .reviews-footer > span:first-child { max-width: 22ch; }
+  .blog-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .blog-cover { min-height: 230px; }
+  .blog-card-body { padding: 26px; }
+  .blog-card h3 { font-size: 1.5rem; }
+  .path-note { min-width: 118px; min-height: 50px; font-size: 1rem; padding: 12px 16px; }
+  .note-code { left: 27%; }
+  .cover-orbit { font-size: 6rem; right: 8px; top: -8px; }
+  .lesson-cover-label { right: 8%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reviews-track { scroll-behavior: auto; }
+}

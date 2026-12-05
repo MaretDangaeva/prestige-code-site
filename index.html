@@ -9,7 +9,7 @@
       name="description"
       content="Программирование, ИИ и собственные проекты для детей и подростков. Учимся писать код, работать с нейросетями и воплощать идеи. Первый урок бесплатно в Prestige.code."
     />
-    <link rel="icon" href="assets/favicon.svg?v=20261205-3" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon.svg?v=20261205-4" type="image/svg+xml" />
     <link
       rel="preload"
       href="assets/fonts/manrope-cyrillic.woff2"
@@ -17,8 +17,8 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css?v=20261205-3" />
-    <script src="app.js?v=20261205-3" defer></script>
+    <link rel="stylesheet" href="style.css?v=20261205-4" />
+    <script src="app.js?v=20261205-4" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Перейти к содержимому</a>
@@ -62,7 +62,7 @@
             Программируем.<br />Изучаем ИИ.<br /><span>Создаём проекты.</span>
           </h1>
           <p class="hero-description">
-            Учимся писать код и работать с нейросетями. От идеи — к своему проекту.
+            Учимся писать код и работать с ИИ. Уже на бесплатном пробном уроке ребёнок создаст первый проект.
           </p>
           <a class="button button-mint hero-button" href="#trial"
             >Попробовать бесплатно</a
@@ -191,7 +191,7 @@
             <span class="course-help-symbol" aria-hidden="true">✳</span>
             <div>
               <h3 id="course-help-title">Пока не знаете,<br />что выбрать?</h3>
-              <p>Познакомим ребёнка с программированием<br />на бесплатном пробном уроке.</p>
+              <p>На бесплатном пробном уроке ребёнок<br />познакомится с кодом и создаст первый проект.</p>
             </div>
             <a class="button button-mint" href="#trial">Помогите выбрать курс</a>
           </div>
@@ -359,74 +359,126 @@
         </div>
       </section>
 
-      <section class="reviews-section" id="reviews">
+      <section class="reviews-section" id="reviews" aria-labelledby="reviews-title">
         <div class="wrap">
           <div class="section-heading">
-            <div>
-              <p class="eyebrow">ИМ ЕСТЬ ЧТО РАССКАЗАТЬ</p>
-              <h2>
-                Дети — о своих<br /><span class="text-coral"
-                  >маленьких победах</span
-                >
-              </h2>
+            <h2 id="reviews-title">Отзывы детей<br /><span class="text-teal">и родителей</span></h2>
+            <div class="review-controls" aria-label="Листать отзывы">
+              <button type="button" id="reviews-prev" aria-controls="reviews-track" disabled>Назад</button>
+              <button type="button" id="reviews-next" aria-controls="reviews-track">Дальше</button>
             </div>
-            <p class="heading-description">
-              По отзывам учеников,<br />опубликованным на сайте Prestige.code.
-            </p>
           </div>
-          <div class="reviews-grid">
-            <article class="review">
-              <span class="review-quote" aria-hidden="true">“</span>
-              <p>
-                Даня научился создавать карты и препятствия, писать скрипты на
-                Lua. Теперь придумывает игры, в которые можно пригласить друзей.
-              </p>
+          <div class="reviews-track" id="reviews-track" role="list" aria-label="Отзывы учеников и родителей — листайте в сторону" tabindex="0">
+            <article class="review" role="listitem">
               <div class="review-author">
-                <span class="avatar">Д</span>
-                <div>
-                  <b>Даня Ивлев, 10 лет</b
-                  ><small>Roblox Studio · Пятигорск</small>
-                </div>
+                <img class="review-photo" src="assets/reviews/alina.png" alt="Фото из отзыва: Алина Дуньева 12 лет" width="72" height="72" loading="lazy" />
+                <div><h3>Алина Дуньева, 12 лет</h3><span>Москва</span></div>
               </div>
+              <span class="review-topic">Roblox Studio</span>
+              <p class="review-text" id="review-text-0">Я давно мечтала разрабатывать игры в Roblox Studio, и этот курс помог мне исполнить свою мечту! До этого я еще училась на курсе Майнкрафт, там мы учили программирование с помощью блоков и черепашки. А на этом курсе я узнала как работают 3D-модели, как программировать движения персонажей и создавать уровни. Мы создавали разные игры: обби, лабиринты, хороры. Курс мне очень понравился!</p>
+              <button class="review-expand" type="button" aria-expanded="false" aria-controls="review-text-0" aria-label="Читать полностью отзыв: Алина Дуньева 12 лет">Читать полностью</button>
             </article>
-            <article class="review">
-              <span class="review-quote" aria-hidden="true">“</span>
-              <p>
-                Семён начал делать 3D-игры в Unity: создавать сцены, настраивать
-                физику и писать код на C#. Его первый проект — игра с заданиями
-                и предметами.
-              </p>
+            <article class="review" role="listitem">
               <div class="review-author">
-                <span class="avatar coral-avatar">С</span>
-                <div>
-                  <b>Семён Долганов, 14 лет</b
-                  ><small>Unity · Санкт-Петербург</small>
-                </div>
+                <img class="review-photo" src="assets/reviews/danya.png" alt="Фото из отзыва: Даня Ивлев 10 лет" width="72" height="72" loading="lazy" />
+                <div><h3>Даня Ивлев, 10 лет</h3><span>Пятигорск</span></div>
               </div>
+              <span class="review-topic">Roblox Studio</span>
+              <p class="review-text" id="review-text-1">Мне очень понравилось создавать свои игры в Roblox Studio! Я научился делать карты, добавлять препятствия и даже писать скрипты на Lua. Были интересные задачи и проекты на курсе. Теперь я могу придумать свою собственную игру и позвать туда друзей! Курс однозначно понравился!</p>
+              <button class="review-expand" type="button" aria-expanded="false" aria-controls="review-text-1" aria-label="Читать полностью отзыв: Даня Ивлев 10 лет">Читать полностью</button>
             </article>
-            <article class="review">
-              <span class="review-quote" aria-hidden="true">“</span>
-              <p>
-                Артём любит Minecraft и с интересом учится программировать в
-                любимой игре. Необычные задания и помощь преподавателей
-                поддерживают его увлечение.
-              </p>
+            <article class="review" role="listitem">
               <div class="review-author">
-                <span class="avatar yellow-avatar">А</span>
-                <div>
-                  <b>Артём Кубочкин, 10 лет</b
-                  ><small>Minecraft · Сызрань</small>
-                </div>
+                <img class="review-photo" src="assets/reviews/afina.jpg" alt="Фото из отзыва: Афина Перменчук 15 лет" width="72" height="72" loading="lazy" />
+                <div><h3>Афина Перменчук, 15 лет</h3><span>Ижевск</span></div>
               </div>
+              <span class="review-topic">Создание сайтов</span>
+              <p class="review-text" id="review-text-2">У меня сестра работает программистом, делает сайты. И я решила пойти по ее стопам. С помощью сестры мы выбрали эту школу и не прогадали. Было много практики, изучали html, css и даже JavaScript. Дополнительно были уроки по Тильде и Figma. Я уже самостоятельно создаю мини-сайты и помогаю сестре с различными задачами в работе, набираюсь опыта. Курс очень помог, планирую продолжать свой путь в этом направлении!</p>
+              <button class="review-expand" type="button" aria-expanded="false" aria-controls="review-text-2" aria-label="Читать полностью отзыв: Афина Перменчук 15 лет">Читать полностью</button>
+            </article>
+            <article class="review" role="listitem">
+              <div class="review-author">
+                <img class="review-photo" src="assets/reviews/andrey.jpg" alt="Фото из отзыва: Андрей Чехов 9 лет" width="72" height="72" loading="lazy" />
+                <div><h3>Андрей Чехов, 9 лет</h3><span>Москва</span></div>
+              </div>
+              <span class="review-topic">Scratch</span>
+              <p class="review-text" id="review-text-3">Раньше я думал, что создавать мультики и игры — это только для взрослых программистов, но на курсе по Scratch всё оказалось просто и интересно! Теперь я могу придумывать свои истории, анимировать героев и даже делать мини-игры. Этот курс точно развил мою логику и креативность. Очень рад, что начал именно с него!</p>
+              <button class="review-expand" type="button" aria-expanded="false" aria-controls="review-text-3" aria-label="Читать полностью отзыв: Андрей Чехов 9 лет">Читать полностью</button>
+            </article>
+            <article class="review" role="listitem">
+              <div class="review-author">
+                <img class="review-photo" src="assets/reviews/semen.jpg" alt="Фото из отзыва: Семен Долганов 14 лет" width="72" height="72" loading="lazy" />
+                <div><h3>Семен Долганов, 14 лет</h3><span>Санкт-Петербург</span></div>
+              </div>
+              <span class="review-topic">Unity</span>
+              <p class="review-text" id="review-text-4">Я всегда мечтал делать свои 3D-игры, и курс по Unity помог мне начать этот путь. Сначала было непривычно, но преподаватели всё объясняли простым языком и шаг за шагом показывали, как создавать сцены, настраивать физику и писать скрипты на C#. Благодаря этому я сделал свою первую игру, где можно бегать, собирать предметы и выполнять задания. Это был не просто курс — это было настоящее погружение в геймдев.</p>
+              <button class="review-expand" type="button" aria-expanded="false" aria-controls="review-text-4" aria-label="Читать полностью отзыв: Семен Долганов 14 лет">Читать полностью</button>
+            </article>
+            <article class="review" role="listitem">
+              <div class="review-author">
+                <img class="review-photo" src="assets/reviews/artem.jpg" alt="Фото из отзыва: Артем Кубочкин 10 лет" width="72" height="72" loading="lazy" />
+                <div><h3>Артем Кубочкин, 10 лет</h3><span>Сызрань</span></div>
+              </div>
+              <span class="review-topic">Minecraft</span>
+              <p class="review-text" id="review-text-5">Я очень люблю Minecraft, а теперь ещё и умею программировать в нём! Мне очень понравилось, что задания были интересные, а преподаватели всегда помогали. Теперь я по-другому смотрю на Minecraft — не только как на игру, но и как на крутую обучающую платформу.</p>
+              <button class="review-expand" type="button" aria-expanded="false" aria-controls="review-text-5" aria-label="Читать полностью отзыв: Артем Кубочкин 10 лет">Читать полностью</button>
+            </article>
+            <article class="review" role="listitem">
+              <div class="review-author">
+                <img class="review-photo" src="assets/reviews/ramil.jpg" alt="Фото из отзыва: Рамиль Исаков 16 лет" width="72" height="72" loading="lazy" />
+                <div><h3>Рамиль Исаков, 16 лет</h3><span>Тула</span></div>
+              </div>
+              <span class="review-topic">C#</span>
+              <p class="review-text" id="review-text-6">Когда я только начал курс по C#, язык показался мне сложным. Но уже после первых уроков я понял, что всё возможно. Мы учились работать с переменными, условиями, циклами, создавали свои первые программы и даже игры. Особенно полезно было то, что курс помогал готовиться к ЕГЭ по информатике — теперь я чувствую себя намного увереннее. Я рад, что выбрал именно этот курс — он дал мне хорошую базу и мотивацию двигаться дальше.</p>
+              <button class="review-expand" type="button" aria-expanded="false" aria-controls="review-text-6" aria-label="Читать полностью отзыв: Рамиль Исаков 16 лет">Читать полностью</button>
+            </article>
+            <article class="review" role="listitem">
+              <div class="review-author">
+                <img class="review-photo" src="assets/reviews/kirill.png" alt="Фото из отзыва: Кирилл Орлов 17 лет" width="72" height="72" loading="lazy" />
+                <div><h3>Кирилл Орлов, 17 лет</h3><span>Сыктывкар</span></div>
+              </div>
+              <span class="review-topic">Python</span>
+              <p class="review-text" id="review-text-7">Раньше думал, что программирование — это сложно, но на этом курсе всё объясняли простым языком. Теперь я умею писать свои первые программы и даже сделал игру на Python. Буду использовать полученные знания для сдачи ЕГЭ в следующем году. Очень рад, что выбрал этот курс!</p>
+              <button class="review-expand" type="button" aria-expanded="false" aria-controls="review-text-7" aria-label="Читать полностью отзыв: Кирилл Орлов 17 лет">Читать полностью</button>
+            </article>
+            <article class="review" role="listitem">
+              <div class="review-author">
+                <img class="review-photo" src="assets/reviews/natalya.jpg" alt="Фото из отзыва: Наталья Фролова" width="72" height="72" loading="lazy" />
+                <div><h3>Наталья Фролова</h3><span>Екатеринбург</span></div>
+              </div>
+              <span class="review-topic">Отзыв родителя</span>
+              <p class="review-text" id="review-text-8">Ребенок 12 лет, мечтает стать программистом. Решили записаться на курс по созданию игр. Пробный урок прошел отлично. Ребенку всё понравилось. Преподаватель очень приятный, понятно все объясняет. Уже 4ый урок, пока все отлично.</p>
+              <button class="review-expand" type="button" aria-expanded="false" aria-controls="review-text-8" aria-label="Читать полностью отзыв: Наталья Фролова">Читать полностью</button>
+            </article>
+            <article class="review" role="listitem">
+              <div class="review-author">
+                <img class="review-photo" src="assets/reviews/svetlana.jpg" alt="Фото из отзыва: Светлана Ильинина" width="72" height="72" loading="lazy" />
+                <div><h3>Светлана Ильинина</h3><span>Москва</span></div>
+              </div>
+              <span class="review-topic">Отзыв родителя</span>
+              <p class="review-text" id="review-text-9">Сама я далека от программирования, но ребенок изъявил желание научиться программировать. Подали заявки в несколько школ и записались на пробные уроки. Решили выбрать именно эту школу, потому что преподаватель сразу нашел общий язык с ребенком и у ребенка сразу появился интерес продолжать обучение именно в данной школе.</p>
+              <button class="review-expand" type="button" aria-expanded="false" aria-controls="review-text-9" aria-label="Читать полностью отзыв: Светлана Ильинина">Читать полностью</button>
+            </article>
+            <article class="review" role="listitem">
+              <div class="review-author">
+                <img class="review-photo" src="assets/reviews/oksana.jpg" alt="Фото из отзыва: Оксана Гарбуз" width="72" height="72" loading="lazy" />
+                <div><h3>Оксана Гарбуз</h3><span>Калининград</span></div>
+              </div>
+              <span class="review-topic">Отзыв родителя</span>
+              <p class="review-text" id="review-text-10">Мой Ваня очень много времени проводит за играми, и чтобы он получил хоть какую-то пользу решила записать его на курсы по программированию. Сначала сомневались, но после пробного урока решили купить полный курс. Ребенок пока доволен, говорит что хочет стать разработчиком игр.</p>
+              <button class="review-expand" type="button" aria-expanded="false" aria-controls="review-text-10" aria-label="Читать полностью отзыв: Оксана Гарбуз">Читать полностью</button>
+            </article>
+            <article class="review" role="listitem">
+              <div class="review-author">
+                <img class="review-photo" src="assets/reviews/mariya.jpg" alt="Фото из отзыва: Мария Харькова" width="72" height="72" loading="lazy" />
+                <div><h3>Мария Харькова</h3><span>Сыктывкар</span></div>
+              </div>
+              <span class="review-topic">Отзыв родителя</span>
+              <p class="review-text" id="review-text-11">Записались на курс по пайтону, подтянули знания по программированию. Сыну сдавать ЕГЭ по информатике, поэтому выбрали именно этот курс. Сын доволен, результат есть. Продолжим и дальше заниматься в этой школе.</p>
+              <button class="review-expand" type="button" aria-expanded="false" aria-controls="review-text-11" aria-label="Читать полностью отзыв: Мария Харькова">Читать полностью</button>
             </article>
           </div>
-          <a
-            class="source-link"
-            href="https://www.prestige-code.ru/roblox#rec1072813641"
-            target="_blank"
-            rel="noopener"
-            >Читать отзывы на сайте школы</a
-          >
+          <div class="reviews-footer"><span>Листайте, чтобы прочитать все отзывы</span><span id="reviews-position" aria-live="polite">1–3 из 12</span></div>
         </div>
       </section>
 
@@ -435,9 +487,17 @@
         id="blog"
         aria-labelledby="blog-title"
       >
-        <div class="section-heading"><h2 id="blog-title">Блог</h2></div>
-        <div class="resource-grid">
-          <article class="resource-card">
+        <div class="section-heading"><h2 id="blog-title">Блог <span class="text-teal">для родителей</span></h2></div>
+        <div class="blog-grid">
+          <article class="blog-card">
+            <div class="blog-cover cover-path" aria-hidden="true">
+              <span class="cover-orbit">✳</span>
+              <span class="path-note note-idea">Идея</span>
+              <span class="path-note note-code">{ код }</span>
+              <span class="path-note note-result">Свой проект ✓</span>
+            </div>
+            <div class="blog-card-body">
+            <span class="blog-category">Выбор курса</span>
             <h3>Как выбрать первый курс программирования</h3>
             <p>
               Три вопроса, которые помогут понять, с чего ребёнку будет
@@ -446,9 +506,10 @@
             <details>
               <summary>Читать статью</summary>
               <p>
-                Спросите, что ребёнку интереснее: оживить персонажа, построить
-                мир или придумать правила игры. Первое можно попробовать в
-                Scratch, второе — в Minecraft, третье — в Roblox Studio.
+                Начните с интересов ребёнка: что ему хотелось бы создать —
+                анимацию, программу или свой 3D-проект? Для первых шагов подойдёт
+                Scratch, для работы с объёмными мирами — Roblox Studio, а для
+                знакомства с ИИ — курс «ИИ в программировании».
               </p>
               <p>
                 Уточните, работал ли ребёнок с кодом и что хочет показать после
@@ -456,8 +517,16 @@
                 с преподавателем.
               </p>
             </details>
+            </div>
           </article>
-          <article class="resource-card">
+          <article class="blog-card">
+            <div class="blog-cover cover-lesson" aria-hidden="true">
+              <span class="cover-orbit">✳</span>
+              <div class="cover-laptop"><span>&lt;/&gt;</span><i></i></div>
+              <span class="lesson-cover-label">Всё готово к уроку ✓</span>
+            </div>
+            <div class="blog-card-body">
+            <span class="blog-category">Первый урок</span>
             <h3>Что подготовить к онлайн-уроку</h3>
             <p>Короткий список для родителей перед первым занятием.</p>
             <details>
@@ -473,23 +542,23 @@
                 на уроке: героя, уровень или небольшую анимацию.
               </p>
             </details>
+            </div>
           </article>
         </div>
       </section>
 
       <section class="faq wrap section" id="faq">
         <div>
-          <p class="eyebrow">ДЛЯ СПОКОЙСТВИЯ РОДИТЕЛЕЙ</p>
           <h2>Хорошие<br /><span class="text-teal">вопросы</span></h2>
           <p class="faq-aside">
             Остались свои?<br />Напишите нам — всё расскажем.
           </p>
           <a
             class="button button-outline"
-            href="https://t.me/Mariarti09"
+            href="https://wa.me/79993992202"
             target="_blank"
             rel="noopener"
-            >Задать вопрос в Telegram</a
+            >Задать вопрос в WhatsApp</a
           >
         </div>
         <div class="faq-items">
@@ -555,17 +624,17 @@
 
       <section class="trial wrap" id="trial">
         <div class="trial-copy">
-          <p class="eyebrow">ПЕРВОЕ ЗНАКОМСТВО — БЕСПЛАТНО</p>
+          <p class="eyebrow">БЕСПЛАТНЫЙ ПРОБНЫЙ УРОК</p>
           <h2>
-            Большое будущее<br />начинается<br /><span>с маленькой идеи.</span>
+            Свой проект<br /><span>уже на первом<br />пробном уроке.</span>
           </h2>
           <p>
-            Запишитесь на пробный урок.<br />Познакомимся, подберём
-            направление<br />и поможем создать первый проект.
+            Познакомимся, подберём направление<br />и поможем ребёнку создать
+            первый проект.<br />Первый урок — бесплатно.
           </p>
           <span class="trial-doodle" aria-hidden="true">{ <i>✳</i> }</span>
           <div class="trial-contact">
-            Можно просто позвонить<br /><a href="tel:+79993992202"
+            Или напишите в WhatsApp<br /><a href="https://wa.me/79993992202" target="_blank" rel="noopener noreferrer"
               >+7 (999) 399-22-02</a
             >
           </div>
@@ -612,11 +681,10 @@
             >
           </div>
           <p class="form-explainer">
-            Подготовим сообщение для школы. Вы сможете проверить его и отправить
-            в Telegram.
+            Заполните форму и отправьте заявку в WhatsApp.
           </p>
           <button class="button button-dark form-submit" type="submit">
-            Записаться на бесплатный урок</button
+            Подготовить заявку</button
           ><small class="form-note"
             >Данные передаются школе только после того, как вы сами отправите
             сообщение.</small
@@ -627,8 +695,8 @@
             hidden
             aria-live="polite"
           >
-            <h4>Сообщение для школы готово</h4>
-            <p>Откройте Telegram и отправьте его, чтобы записаться.</p>
+            <h4>Проверьте заявку</h4>
+            <p>Откройте WhatsApp и отправьте сообщение, чтобы записаться.</p>
             <textarea
               id="booking-message"
               readonly
@@ -636,12 +704,12 @@
             ></textarea>
             <div class="booking-actions">
               <a
-                id="booking-telegram"
+                id="booking-whatsapp"
                 class="button button-dark"
-                href="https://t.me/Mariarti09"
+                href="https://wa.me/79993992202"
                 target="_blank"
                 rel="noopener"
-                >Открыть Telegram</a
+                >Продолжить в WhatsApp</a
               ><button
                 type="button"
                 class="button button-outline"
@@ -686,10 +754,8 @@
           </div>
           <div>
             <h3>Всегда на связи</h3>
-            <a class="footer-phone" href="tel:+79993992202"
-              >+7 (999) 399-22-02</a
-            ><a href="https://t.me/Mariarti09" target="_blank" rel="noopener"
-              >Telegram · @Mariarti09</a
+            <a class="footer-phone" href="https://wa.me/79993992202" target="_blank" rel="noopener noreferrer"
+              >WhatsApp · +7 (999) 399-22-02</a
             ><a
               href="https://www.prestige-code.ru/"
               target="_blank"

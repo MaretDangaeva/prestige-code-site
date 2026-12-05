@@ -317,8 +317,8 @@ form.addEventListener("submit", (e) => {
   const course = document.getElementById("course-select").value;
   const message = `Здравствуйте! Хочу записать ребёнка на бесплатный пробный урок в Prestige.code.\nМеня зовут ${name}.\nВозраст ребёнка: ${age}.\nКурс: ${course}.\nПодскажите, пожалуйста, доступное время и условия обучения.`;
   document.getElementById("booking-message").value = message;
-  document.getElementById("booking-telegram").href =
-    `https://t.me/Mariarti09?text=${encodeURIComponent(message)}`;
+  document.getElementById("booking-whatsapp").href =
+    `https://wa.me/79993992202?text=${encodeURIComponent(message)}`;
   const result = document.getElementById("booking-result");
   result.hidden = false;
   result.scrollIntoView({
@@ -336,7 +336,7 @@ document.getElementById("copy-booking").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(text.value);
     document.getElementById("copy-status").textContent =
-      "Текст скопирован. Отправьте его школе в Telegram.";
+      "Текст скопирован. Отправьте его школе в WhatsApp.";
   } catch {
     text.focus();
     text.select();
@@ -365,7 +365,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 });
 
 const revealTargets = [...document.querySelectorAll(
-  ".scroll-object, .benefits article, .course-card, .course-help, .lesson-visual, .format-panel, .teacher-card, .resource-card, .review, .trial",
+  ".scroll-object, .benefits article, .course-card, .course-help, .lesson-visual, .format-panel, .teacher-card, .resource-card, .blog-card, .review, .trial",
 )];
 let revealObserver;
 function showAllObjects() {
@@ -411,3 +411,66 @@ photo.addEventListener("pointerleave", () => {
   photo.style.setProperty("--pointer-x", "0px");
   photo.style.setProperty("--pointer-y", "0px");
 });
+
+const reviewTrack = document.getElementById("reviews-track");
+const reviewCards = [...reviewTrack.querySelectorAll(".review")];
+const reviewsPrev = document.getElementById("reviews-prev");
+const reviewsNext = document.getElementById("reviews-next");
+function reviewStep() {
+  const gap = parseFloat(getComputedStyle(reviewTrack).columnGap) || 0;
+  const cardWidth = reviewCards[0].getBoundingClientRect().width + gap;
+  return { cardWidth, visible: Math.max(1, Math.round((reviewTrack.clientWidth + gap) / cardWidth)) };
+}
+function updateReviews() {
+  const { cardWidth, visible } = reviewStep();
+  const first = Math.min(reviewCards.length - 1, Math.round(reviewTrack.scrollLeft / cardWidth));
+  reviewsPrev.disabled = reviewTrack.scrollLeft <= 2;
+  reviewsNext.disabled = reviewTrack.scrollLeft + reviewTrack.clientWidth >= reviewTrack.scrollWidth - 3;
+  const last = Math.min(reviewCards.length, first + visible);
+  document.getElementById("reviews-position").textContent =
+    `${first + 1}${last > first + 1 ? `–${last}` : ""} из ${reviewCards.length}`;
+  reviewCards.forEach((card) => {
+    if (card.classList.contains("is-expanded")) return;
+    const text = card.querySelector(".review-text");
+    card.querySelector(".review-expand").hidden = text.scrollHeight <= text.clientHeight + 1;
+  });
+}
+function moveReviews(direction) {
+  const { cardWidth, visible } = reviewStep();
+  reviewTrack.scrollBy({
+    left: direction * cardWidth * visible,
+    behavior: reducedMotion.matches ? "instant" : "smooth",
+  });
+}
+reviewsPrev.addEventListener("click", () => moveReviews(-1));
+reviewsNext.addEventListener("click", () => moveReviews(1));
+let reviewScrollFrame;
+reviewTrack.addEventListener("scroll", () => {
+  cancelAnimationFrame(reviewScrollFrame);
+  reviewScrollFrame = requestAnimationFrame(updateReviews);
+}, { passive: true });
+reviewTrack.addEventListener("keydown", (event) => {
+  if (event.target !== reviewTrack) return;
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    moveReviews(event.key === "ArrowRight" ? 1 : -1);
+  } else if (event.key === "Home" || event.key === "End") {
+    event.preventDefault();
+    reviewTrack.scrollTo({ left: event.key === "Home" ? 0 : reviewTrack.scrollWidth, behavior: "instant" });
+  }
+});
+reviewCards.forEach((card) => {
+  const button = card.querySelector(".review-expand");
+  const author = card.querySelector("h3").textContent;
+  button.addEventListener("click", () => {
+    const expanded = card.classList.toggle("is-expanded");
+    button.setAttribute("aria-expanded", String(expanded));
+    button.textContent = expanded ? "Свернуть" : "Читать полностью";
+    button.setAttribute("aria-label", `${expanded ? "Свернуть" : "Читать полностью"} отзыв: ${author}`);
+    updateReviews();
+  });
+});
+if ("ResizeObserver" in window) new ResizeObserver(updateReviews).observe(reviewTrack);
+else window.addEventListener("resize", updateReviews);
+document.fonts.ready.then(updateReviews);
+updateReviews();
