@@ -237,7 +237,7 @@ function selectFormat(tab) {
   const data = formats[tab.dataset.format];
   const panel = document.getElementById("format-panel");
   panel.setAttribute("aria-labelledby", tab.id);
-  panel.innerHTML = `<h3>${data.title}</h3><p>${data.text}</p><ul>${data.points.map((p) => `<li>${p}</li>`).join("")}</ul><a href="#trial" class="button button-dark">Записаться на пробный урок</a>`;
+  panel.innerHTML = `<h3>${data.title}</h3><p>${data.text}</p><ul>${data.points.map((p) => `<li>${p}</li>`).join("")}</ul><a href="#trial" class="button button-mint">На пробный урок</a>`;
 }
 tabs.forEach((tab, i) => {
   tab.addEventListener("click", () => selectFormat(tab));
@@ -302,48 +302,44 @@ window
   .addEventListener("change", () => setMenu(false));
 
 const form = document.getElementById("trial-form");
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
+const contactField = document.getElementById("contact-value");
+const contactLabel = document.getElementById("contact-label");
+function updateContactMethod() {
+  const method = form.querySelector('[name="contact-method"]:checked').value;
+  const telegram = method === "telegram";
+  contactLabel.textContent = telegram ? "Телефон или имя пользователя" : "Номер телефона";
+  contactField.type = telegram ? "text" : "tel";
+  contactField.inputMode = telegram ? "text" : "tel";
+  contactField.autocomplete = telegram ? "off" : "tel";
+  contactField.placeholder = telegram ? "@username или +7 (999) 000-00-00" : "+7 (999) 000-00-00";
+  contactField.setCustomValidity("");
+  document.getElementById("form-status").hidden = true;
+}
+form.querySelectorAll('[name="contact-method"]').forEach((input) => {
+  input.addEventListener("change", updateContactMethod);
+});
+form.addEventListener("input", (event) => {
+  event.target.setCustomValidity?.("");
+  document.getElementById("form-status").hidden = true;
+});
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = document.getElementById("parent-name");
+  if (!name.value.trim()) name.setCustomValidity("Введите ваше имя");
+  const contact = contactField.value.trim();
+  const method = form.querySelector('[name="contact-method"]:checked').value;
+  const phoneDigits = contact.replace(/\D/g, "");
+  const validPhone = /^\+?[\d\s().-]+$/.test(contact) && phoneDigits.length >= 10 && phoneDigits.length <= 15;
+  const validHandle = method === "telegram" && /^@[a-zA-Z0-9_]{3,32}$/.test(contact);
+  if (!validPhone && !validHandle) {
+    contactField.setCustomValidity(method === "telegram" ? "Укажите телефон или @username" : "Укажите номер телефона");
+  }
   if (!form.reportValidity()) return;
-  const name = document.getElementById("parent-name").value.trim();
-  if (!name) {
-    document
-      .getElementById("parent-name")
-      .setCustomValidity("Введите ваше имя");
-    document.getElementById("parent-name").reportValidity();
-    return;
-  }
-  const age = document.getElementById("child-age").value;
-  const course = document.getElementById("course-select").value;
-  const message = `Здравствуйте! Хочу записать ребёнка на бесплатный пробный урок в Prestige.code.\nМеня зовут ${name}.\nВозраст ребёнка: ${age}.\nКурс: ${course}.\nПодскажите, пожалуйста, доступное время и условия обучения.`;
-  document.getElementById("booking-message").value = message;
-  document.getElementById("booking-whatsapp").href =
-    `https://wa.me/79993992202?text=${encodeURIComponent(message)}`;
-  const result = document.getElementById("booking-result");
-  result.hidden = false;
-  result.scrollIntoView({
-    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? "instant"
-      : "smooth",
-    block: "nearest",
-  });
+  // Submission will be connected later; no contact data is sent or stored.
+  document.getElementById("form-status").hidden = false;
 });
-document
-  .getElementById("parent-name")
-  .addEventListener("input", (e) => e.target.setCustomValidity(""));
-document.getElementById("copy-booking").addEventListener("click", async () => {
-  const text = document.getElementById("booking-message");
-  try {
-    await navigator.clipboard.writeText(text.value);
-    document.getElementById("copy-status").textContent =
-      "Текст скопирован. Отправьте его школе в WhatsApp.";
-  } catch {
-    text.focus();
-    text.select();
-    document.getElementById("copy-status").textContent =
-      "Выделили сообщение. Скопируйте его с помощью Ctrl+C.";
-  }
-});
+updateContactMethod();
+form.querySelector('[type="submit"]').disabled = false;
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -351,7 +347,6 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 [
   [".about", "{ }", "object-code"],
   [".courses-section > .wrap", "✳", "object-star"],
-  [".teachers", "◇", "object-diamond"],
   [".blog", "&lt;/&gt;", "object-code"],
 ].forEach(([selector, symbol, className]) => {
   const section = document.querySelector(selector);
@@ -422,13 +417,8 @@ function reviewStep() {
   return { cardWidth, visible: Math.max(1, Math.round((reviewTrack.clientWidth + gap) / cardWidth)) };
 }
 function updateReviews() {
-  const { cardWidth, visible } = reviewStep();
-  const first = Math.min(reviewCards.length - 1, Math.round(reviewTrack.scrollLeft / cardWidth));
   reviewsPrev.disabled = reviewTrack.scrollLeft <= 2;
   reviewsNext.disabled = reviewTrack.scrollLeft + reviewTrack.clientWidth >= reviewTrack.scrollWidth - 3;
-  const last = Math.min(reviewCards.length, first + visible);
-  document.getElementById("reviews-position").textContent =
-    `${first + 1}${last > first + 1 ? `–${last}` : ""} из ${reviewCards.length}`;
   reviewCards.forEach((card) => {
     if (card.classList.contains("is-expanded")) return;
     const text = card.querySelector(".review-text");

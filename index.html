@@ -9,7 +9,7 @@
       name="description"
       content="Программирование, ИИ и собственные проекты для детей и подростков. Учимся писать код, работать с нейросетями и воплощать идеи. Первый урок бесплатно в Prestige.code."
     />
-    <link rel="icon" href="assets/favicon.svg?v=20261205-4" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon.svg?v=20261205-5" type="image/svg+xml" />
     <link
       rel="preload"
       href="assets/fonts/manrope-cyrillic.woff2"
@@ -17,8 +17,8 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css?v=20261205-4" />
-    <script src="app.js?v=20261205-4" defer></script>
+    <link rel="stylesheet" href="style.css?v=20261205-5" />
+    <script src="app.js?v=20261205-5" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Перейти к содержимому</a>
@@ -41,7 +41,7 @@
             <a href="#course-scratch" data-course-link>Scratch</a>
           </div>
         </details>
-        <a href="#free-courses">Бесплатные курсы</a>
+        <a href="free-courses.html">Бесплатные курсы</a>
         <a href="#blog">Блог</a>
       </nav>
       <a href="#trial" class="button header-cta">Пробный урок</a>
@@ -59,7 +59,7 @@
         <div class="hero-main">
           <p class="hero-eyebrow">Онлайн-школа для детей и подростков</p>
           <h1 id="hero-title">
-            Программируем.<br />Изучаем ИИ.<br /><span>Создаём проекты.</span>
+            Программируем.<br /> Изучаем ИИ.<br /><span>Создаём проекты.</span>
           </h1>
           <p class="hero-description">
             Учимся писать код и работать с ИИ. Уже на бесплатном пробном уроке ребёнок создаст первый проект.
@@ -190,8 +190,8 @@
           <div class="course-help" aria-labelledby="course-help-title">
             <span class="course-help-symbol" aria-hidden="true">✳</span>
             <div>
-              <h3 id="course-help-title">Пока не знаете,<br />что выбрать?</h3>
-              <p>На бесплатном пробном уроке ребёнок<br />познакомится с кодом и создаст первый проект.</p>
+              <h3 id="course-help-title">Пока не знаете,<br /> что выбрать?</h3>
+              <p>На бесплатном пробном уроке ребёнок<br /> познакомится с кодом и создаст первый проект.</p>
             </div>
             <a class="button button-mint" href="#trial">Помогите выбрать курс</a>
           </div>
@@ -227,134 +227,53 @@
           </div>
         </div>
         <div class="lesson-layout">
-          <div class="lesson-visual" aria-label="От идеи к готовому проекту">
-            <div class="lesson-window-bar"><span aria-hidden="true">● ● ●</span><span>Урок в Prestige.code</span></div>
-            <div class="lesson-workspace">
-              <div class="lesson-stage"><img src="assets/course-roblox.webp" alt="" width="240" height="240" loading="lazy" /><span>Моя первая игра</span></div>
-              <div class="lesson-mentor"><img src="assets/teacher-mark.webp" alt="" width="80" height="80" loading="lazy" /><span>Преподаватель<br /><b>всегда на связи</b></span></div>
+          <div class="lesson-visual" aria-label="Пишем код и создаём свой проект">
+            <div class="lesson-window-bar"><span aria-hidden="true">● ● ●</span><span>Ваша мастерская проектов</span></div>
+            <div class="lesson-board">
+              <div class="lesson-code-panel">
+                <span class="code-panel-label">Пишем код</span>
+                <pre><span>project</span> = []
+project.append(<b>"Идея"</b>)
+project.append(<b>"Код"</b>)
+print(<b>"Готово!"</b>)</pre>
+              </div>
+              <div class="lesson-project-card">
+                <img src="assets/logo-mark.svg" alt="" width="56" height="56" loading="lazy" />
+                <span>Мой проект</span>
+                <strong>Получилось!</strong>
+                <div class="project-preview-bars" aria-hidden="true"><i></i><i></i><i></i></div>
+              </div>
+              <span class="lesson-support">Есть вопрос? Разберём вместе.</span>
             </div>
-            <div class="lesson-steps"><span>Идея</span><span>Код</span><span>Свой проект <b aria-hidden="true">✓</b></span></div>
           </div>
-          <div
-            id="format-panel"
-            class="format-panel"
-            role="tabpanel"
-            aria-labelledby="tab-individual"
-            tabindex="0"
-          ></div>
+          <div id="format-panel" class="format-panel" role="tabpanel" aria-labelledby="tab-individual" tabindex="0"></div>
+        </div>
+        <div class="learning-steps">
+          <article><span aria-hidden="true">{ }</span><div><h3>Разбираем тему</h3><p>На понятных примерах.</p></div></article>
+          <article><span aria-hidden="true">&lt;/&gt;</span><div><h3>Пробуем сами</h3><p>Пишем код и проверяем идеи.</p></div></article>
+          <article><span aria-hidden="true">✳</span><div><h3>Создаём проект</h3><p>С помощью преподавателя.</p></div></article>
         </div>
       </section>
 
-      <section
-        class="resources wrap section"
-        id="free-courses"
-        aria-labelledby="free-title"
-      >
-        <div class="section-heading">
-          <h2 id="free-title">
-            Бесплатные <span class="text-teal">курсы</span>
-          </h2>
-          <p class="heading-description">
-            Два мини-курса для самостоятельного знакомства с программированием.
-          </p>
+      <section class="resources wrap section" id="free-courses" aria-labelledby="free-title">
+        <div class="section-heading free-section-heading">
+          <h2 id="free-title">Бесплатные <span class="text-teal">курсы</span></h2>
+          <a class="section-arrow" href="free-courses.html" aria-label="Перейти на страницу бесплатных курсов"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg></a>
         </div>
         <div class="resource-grid">
-          <article class="resource-card">
-            <img
-              src="assets/course-scratch.webp"
-              alt=""
-              width="120"
-              height="120"
-              loading="lazy"
-            />
+          <article class="resource-card free-teaser">
+            <img src="assets/course-scratch.webp" alt="" width="120" height="120" loading="lazy" />
+            <span class="blog-category">Для первого старта</span>
             <h3>Первая игра в Scratch</h3>
-            <details>
-              <summary>Открыть мини-курс</summary>
-              <ol>
-                <li>
-                  <b>Движение.</b> В редакторе Scratch добавьте к коту блок
-                  «когда клавиша стрелка вправо нажата», а под ним — «идти 10
-                  шагов». Нажмите стрелку и проверьте, как двигается кот.
-                </li>
-                <li>
-                  <b>Цель.</b> Добавьте спрайт звезды справа от кота. В коде
-                  кота после движения поставьте условие «если касается звезды,
-                  то» и добавьте блок «говорить „Победа!“ 2 секунды».
-                </li>
-              </ol>
-              <a
-                class="resource-link"
-                href="https://scratch.mit.edu/projects/editor/"
-                target="_blank"
-                rel="noopener"
-                >Открыть редактор Scratch ↗</a
-              >
-            </details>
+            <p>Оживите персонажа и создайте свой первый интерактивный проект.</p>
+            <a class="resource-link" href="free-courses.html#scratch">Начать бесплатно</a>
           </article>
-          <article class="resource-card">
-            <img
-              src="assets/scratch-blocks.webp"
-              alt=""
-              width="120"
-              height="120"
-              loading="lazy"
-            />
+          <article class="resource-card free-teaser">
+            <img src="assets/scratch-blocks.webp" alt="" width="120" height="120" loading="lazy" />
+            <span class="blog-category">Развиваем логику</span>
             <h3>Алгоритмы без компьютера</h3>
-            <details>
-              <summary>Открыть мини-курс</summary>
-              <ol>
-                <li>
-                  <b>Команды.</b> Нарисуйте поле 5 × 5 и положите фишку в один
-                  угол. Отметьте цель и напишите команды, которые приведут к
-                  ней. Используйте шаги вверх, вниз, влево и вправо.
-                </li>
-                <li>
-                  <b>Повторения.</b> Зачеркните несколько клеток и найдите новый
-                  путь. Замените цепочки одинаковых команд на «повтори N раз».
-                  Попросите другого человека выполнить ваш алгоритм.
-                </li>
-              </ol>
-            </details>
-          </article>
-        </div>
-      </section>
-
-      <section class="teachers wrap section" id="teachers">
-        <div class="section-heading">
-          <h2>Наши <span class="text-teal">преподаватели</span></h2>
-        </div>
-        <div class="teachers-grid">
-          <article class="teacher-card">
-            <div class="teacher-photo">
-              <img
-                src="assets/teacher-mark.webp"
-                alt="Марк Волков, преподаватель Roblox Studio"
-                loading="lazy"
-                width="460"
-                height="426"
-              /><span>ROBLOX STUDIO</span>
-            </div>
-            <div>
-              <h3>Марк Волков</h3>
-              <p>Разработчик игр</p>
-              <div class="teacher-facts"><span><b>10 лет</b> в коде</span><span><b>4 года</b> преподаёт</span></div>
-            </div>
-          </article>
-          <article class="teacher-card">
-            <div class="teacher-photo">
-              <img
-                src="assets/teacher-maret.webp"
-                alt="Марет Дангаева, преподаватель Minecraft"
-                loading="lazy"
-                width="460"
-                height="426"
-              /><span>MINECRAFT</span>
-            </div>
-            <div>
-              <h3>Марет Дангаева</h3>
-              <p>Практикующий программист</p>
-              <div class="teacher-facts"><span><b>6 лет</b> в коде</span><span><b>4 года</b> преподаёт</span></div>
-            </div>
+            <p>Придумайте маршрут и составьте программу из простых команд.</p>
+            <a class="resource-link" href="free-courses.html#algorithms">Начать бесплатно</a>
           </article>
         </div>
       </section>
@@ -364,8 +283,8 @@
           <div class="section-heading">
             <h2 id="reviews-title">Отзывы детей<br /><span class="text-teal">и родителей</span></h2>
             <div class="review-controls" aria-label="Листать отзывы">
-              <button type="button" id="reviews-prev" aria-controls="reviews-track" disabled>Назад</button>
-              <button type="button" id="reviews-next" aria-controls="reviews-track">Дальше</button>
+              <button type="button" id="reviews-prev" aria-controls="reviews-track" aria-label="Предыдущие отзывы" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+              <button type="button" id="reviews-next" aria-controls="reviews-track" aria-label="Следующие отзывы"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
             </div>
           </div>
           <div class="reviews-track" id="reviews-track" role="list" aria-label="Отзывы учеников и родителей — листайте в сторону" tabindex="0">
@@ -478,7 +397,6 @@
               <button class="review-expand" type="button" aria-expanded="false" aria-controls="review-text-11" aria-label="Читать полностью отзыв: Мария Харькова">Читать полностью</button>
             </article>
           </div>
-          <div class="reviews-footer"><span>Листайте, чтобы прочитать все отзывы</span><span id="reviews-position" aria-live="polite">1–3 из 12</span></div>
         </div>
       </section>
 
@@ -551,7 +469,7 @@
         <div>
           <h2>Хорошие<br /><span class="text-teal">вопросы</span></h2>
           <p class="faq-aside">
-            Остались свои?<br />Напишите нам — всё расскажем.
+            Остались свои?<br /> Напишите нам — всё расскажем.
           </p>
           <a
             class="button button-outline"
@@ -626,11 +544,11 @@
         <div class="trial-copy">
           <p class="eyebrow">БЕСПЛАТНЫЙ ПРОБНЫЙ УРОК</p>
           <h2>
-            Свой проект<br /><span>уже на первом<br />пробном уроке.</span>
+            Свой проект<br /><span>уже на первом<br /> пробном уроке.</span>
           </h2>
           <p>
-            Познакомимся, подберём направление<br />и поможем ребёнку создать
-            первый проект.<br />Первый урок — бесплатно.
+            Познакомимся, подберём направление<br /> и поможем ребёнку создать
+            первый проект.<br /> Первый урок — бесплатно.
           </p>
           <span class="trial-doodle" aria-hidden="true">{ <i>✳</i> }</span>
           <div class="trial-contact">
@@ -640,86 +558,39 @@
           </div>
         </div>
         <form id="trial-form" class="trial-form">
-          <h3>Попробуем?</h3>
-          <p>Расскажите немного о ребёнке</p>
-          <label for="parent-name"
-            >Как к вам обращаться<input
-              id="parent-name"
-              name="name"
-              autocomplete="given-name"
-              placeholder="Ваше имя"
-              maxlength="60"
-              required
-          /></label>
-          <div class="form-row">
-            <label for="child-age"
-              >Возраст ребёнка<span class="select-wrap"
-                ><select id="child-age" name="age" required>
-                  <option value="">Выберите</option>
-                  <option>7–9 лет</option>
-                  <option>10–12 лет</option>
-                  <option>13–17 лет</option>
-                  <option>Другой возраст</option>
-                </select></span
-              ></label
-            ><label for="course-select"
-              >Интересный курс<span class="select-wrap"
-                ><select id="course-select" name="course">
-                  <option value="Помогите выбрать">Помогите выбрать</option>
-                  <option value="Unity">Unity</option>
-                  <option value="Minecraft">Minecraft</option>
-                  <option value="ИИ в программировании">
-                    ИИ в программировании
-                  </option>
-                  <option value="Разработка игр с ИИ">
-                    Разработка игр с ИИ
-                  </option>
-                  <option value="Roblox Studio">Roblox Studio</option>
-                  <option value="Scratch">Scratch</option>
-                </select></span
-              ></label
-            >
-          </div>
-          <p class="form-explainer">
-            Заполните форму и отправьте заявку в WhatsApp.
-          </p>
-          <button class="button button-dark form-submit" type="submit">
-            Подготовить заявку</button
-          ><small class="form-note"
-            >Данные передаются школе только после того, как вы сами отправите
-            сообщение.</small
-          >
-          <div
-            id="booking-result"
-            class="booking-result"
-            hidden
-            aria-live="polite"
-          >
-            <h4>Проверьте заявку</h4>
-            <p>Откройте WhatsApp и отправьте сообщение, чтобы записаться.</p>
-            <textarea
-              id="booking-message"
-              readonly
-              aria-label="Сообщение для записи"
-            ></textarea>
-            <div class="booking-actions">
-              <a
-                id="booking-whatsapp"
-                class="button button-dark"
-                href="https://wa.me/79993992202"
-                target="_blank"
-                rel="noopener"
-                >Продолжить в WhatsApp</a
-              ><button
-                type="button"
-                class="button button-outline"
-                id="copy-booking"
-              >
-                Копировать текст
-              </button>
+          <h3>Записаться на урок</h3>
+          <p>Первое занятие — бесплатно</p>
+          <label for="parent-name">Ваше имя
+            <input id="parent-name" name="name" autocomplete="given-name" placeholder="Имя" maxlength="60" required />
+          </label>
+          <label for="contact-email">Электронная почта
+            <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="mail@example.ru" maxlength="160" required />
+          </label>
+          <fieldset class="contact-methods">
+            <legend>Как с вами связаться?</legend>
+            <div class="contact-options">
+              <label><input type="radio" name="contact-method" value="call" checked /><span>Звонок</span></label>
+              <label><input type="radio" name="contact-method" value="max" /><span>MAX</span></label>
+              <label><input type="radio" name="contact-method" value="whatsapp" /><span>WhatsApp</span></label>
+              <label><input type="radio" name="contact-method" value="telegram" /><span>Telegram</span></label>
             </div>
-            <span id="copy-status" role="status"></span>
-          </div>
+          </fieldset>
+          <label for="contact-value"><span id="contact-label">Номер телефона</span>
+            <input id="contact-value" name="contact" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (999) 000-00-00" maxlength="80" required />
+          </label>
+          <label for="course-select">Курс
+            <span class="select-wrap"><select id="course-select" name="course">
+              <option value="Помогите выбрать">Помогите выбрать</option>
+              <option value="Unity">Unity</option>
+              <option value="Minecraft">Minecraft</option>
+              <option value="ИИ в программировании">ИИ в программировании</option>
+              <option value="Разработка игр с ИИ">Разработка игр с ИИ</option>
+              <option value="Roblox Studio">Roblox Studio</option>
+              <option value="Scratch">Scratch</option>
+            </select></span>
+          </label>
+          <button class="button form-submit" type="submit" disabled>Записаться бесплатно</button>
+          <p class="form-status" id="form-status" role="status" hidden>Запись через форму скоро откроется.</p>
         </form>
       </section>
     </main>
@@ -732,15 +603,14 @@
               <span>prestige<span class="brand-code">.code</span></span></a
             >
             <p>
-              Из любопытства — в творчество.<br />Из первой строчки — в целый
+              Из любопытства — в творчество.<br /> Из первой строчки — в целый
               мир.
             </p>
           </div>
           <div>
             <h3>Познакомимся</h3>
             <a href="#about">О школе</a><a href="#how">Как учимся</a
-            ><a href="#teachers">Преподаватели</a
-            ><a href="#free-courses">Бесплатные курсы</a><a href="#blog">Блог</a
+            ><a href="free-courses.html">Бесплатные курсы</a><a href="#blog">Блог</a
             ><a href="#faq">Частые вопросы</a>
           </div>
           <div>
@@ -756,11 +626,6 @@
             <h3>Всегда на связи</h3>
             <a class="footer-phone" href="https://wa.me/79993992202" target="_blank" rel="noopener noreferrer"
               >WhatsApp · +7 (999) 399-22-02</a
-            ><a
-              href="https://www.prestige-code.ru/"
-              target="_blank"
-              rel="noopener"
-              >Основной сайт школы</a
             >
           </div>
         </div>
