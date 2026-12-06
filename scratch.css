@@ -252,8 +252,18 @@
   #hero-cat { width: 80px; height: 80px; }
   .hero-lab-status { min-height: 42px; }
   .scratch-projects-heading h2 br { display: none; }
-  .scratch-real-grid article { display: flex; border-radius: 24px; }
-  .scratch-project-copy { padding: 24px 21px; }
+  .scratch-projects-heading { margin-bottom: 22px; }
+  .scratch-real-grid { gap: 12px; }
+  .scratch-real-grid article { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px 14px; padding: 14px; border-radius: 20px; }
+  .scratch-project-preview { grid-column: 1; grid-row: 1 / 4; border-radius: 12px; align-self: start; }
+  .scratch-project-preview > span { width: 36px; height: 36px; left: calc(50% - 18px); top: calc(50% - 18px); font-size: .875rem; }
+  .scratch-project-copy { display: contents; }
+  .scratch-project-type { grid-column: 2; grid-row: 1; margin: 0; font-size: .75rem; }
+  .scratch-project-copy h3 { grid-column: 2; grid-row: 2; margin: 0; font-size: 1.1rem; line-height: 1.25; }
+  .scratch-project-copy > p { grid-column: 2; grid-row: 3 / 5; margin: 0; font-size: .8125rem; line-height: 1.45; }
+  .scratch-project-credit { grid-column: 1; grid-row: 4; margin: 0; font-size: .625rem; line-height: 1.4; }
+  .scratch-project-copy .button { grid-column: 1 / -1; min-height: 44px; margin-top: 4px; padding: 11px 14px; border-radius: 12px; font-size: .875rem; }
+  .scratch-project-copy > a { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; min-height: 36px; margin: 0; font-size: .75rem; }
   #scratch-project-dialog { padding: 25px 16px 21px; border-radius: 23px; }
   #scratch-project-dialog .eyebrow { padding-right: 40px; font-size: 0.75rem; }
   .scratch-split { padding: 25px 18px; border-radius: 25px; }
