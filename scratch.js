@@ -1,5 +1,4 @@
 (() => {
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const heroStage = document.getElementById("hero-lab-stage");
   const heroCat = document.getElementById("hero-cat");
   const heroStatus = document.getElementById("hero-lab-status");
@@ -48,20 +47,6 @@
   window.addEventListener("resize", paintCat);
   window.addEventListener("load", paintCat);
   paintCat();
-  const run = document.getElementById("scratch-run");
-  const demo = document.querySelector(".scratch-demo");
-  let demoTimer;
-  run.addEventListener("click", () => {
-    clearTimeout(demoTimer);
-    run.disabled = true;
-    document.getElementById("scratch-demo-result").hidden = false;
-    if (!reducedMotion.matches) demo.classList.add("is-running");
-    demoTimer = setTimeout(() => {
-      demo.classList.remove("is-running");
-      run.querySelector("span").textContent = "Ещё раз";
-      run.disabled = false;
-    }, reducedMotion.matches ? 0 : 1400);
-  });
   const discount = document.getElementById("scratch-discount");
   const rates = { individual: 1900, group: 1200 };
   function updateSplit() {
@@ -95,7 +80,7 @@
   const projects = {
     "10128515": { title: "Pong Starter", instructions: "Нажмите зелёный флажок. Двигайте мышью внутри проекта, чтобы управлять платформой." },
     "1105114913": { title: "Animate the Crab", instructions: "Нажмите зелёный флажок, чтобы запустить анимацию." },
-    "1106245381": { title: "Piano", instructions: "Нажмите зелёный флажок, затем нажимайте на клавиши пианино." },
+    "1107181129": { title: "Приключение кота", instructions: "Нажмите зелёный флажок. Прочитайте подсказку и двигайте мышью, чтобы кот нашёл спрятанный предмет." },
   };
   const projectDialog = document.getElementById("scratch-project-dialog");
   const player = document.getElementById("scratch-player");
