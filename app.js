@@ -7,7 +7,8 @@ const courses = [
     age: "от 10 лет",
     level: "Для будущих геймдевов",
     className: "unity-card",
-    image: "course-unity.webp",
+    image: "unity-official.png",
+    summary: "Создаём 2D- и 3D-проекты, изучаем C#.",
     alt: "Unity",
     description:
       "Создаём 2D- и 3D-игры на настоящем игровом движке. Знакомимся с C# и оживляем свои миры.",
@@ -31,6 +32,7 @@ const courses = [
     level: "Для любителей миров",
     className: "minecraft-card",
     image: "course-minecraft.webp",
+    summary: "Изучаем алгоритмы и строим с помощью кода.",
     alt: "Игровой мир Minecraft",
     description:
       "Превращаем любимую игру в мастерскую идей. Строим с помощью алгоритмов и развиваем логику.",
@@ -54,6 +56,7 @@ const courses = [
     level: "Для исследователей",
     className: "ai-card",
     glyph: "✳",
+    summary: "Пишем и проверяем код с помощью ИИ.",
     description:
       "Используем ИИ как помощника в работе с кодом: разбираем решения, ищем ошибки и создаём свои программы.",
     tags: ["Код", "Нейросети", "Отладка"],
@@ -76,6 +79,7 @@ const courses = [
     level: "Для смелых идей",
     className: "ai-games-card",
     gamepad: true,
+    summary: "Придумываем игру и собираем прототип с ИИ.",
     description:
       "Придумываем игру и собираем прототип. ИИ помогает с идеями и материалами, а решения принимаем сами.",
     tags: ["Прототипирование", "ИИ", "Игровая механика"],
@@ -98,6 +102,7 @@ const courses = [
     level: "Для создателей вселенных",
     className: "roblox-card",
     image: "course-roblox.webp",
+    summary: "Создаём 3D-миры и программируем на Lua.",
     alt: "Roblox Studio",
     description:
       "Создаём свои 3D-миры и игры. Изучаем Lua, моделирование и логику игровых взаимодействий.",
@@ -121,6 +126,7 @@ const courses = [
     level: "Для первого старта",
     className: "scratch-card",
     image: "course-scratch.webp",
+    summary: "Собираем код из блоков, создаём анимации.",
     alt: "Кот Scratch",
     description:
       "Собираем код из понятных блоков. Придумываем истории, анимации и первые интерактивные игры.",
@@ -141,7 +147,7 @@ const grid = document.getElementById("course-grid");
 grid.innerHTML = courses
   .map(
     (c) =>
-      `<article class="course-card ${c.className}" id="course-${c.id}" data-id="${c.id}" tabindex="-1"><div class="course-meta"><span>${c.age}</span>${c.isNew ? '<span class="new-badge">Новое направление</span>' : ""}</div><div class="course-visual" aria-hidden="true">${c.image ? `<img src="assets/${c.image}" alt="" loading="lazy">` : c.gamepad ? '<div class="gamepad"><span>✳</span></div>' : `<span class="ai-glyph">${c.glyph}</span>`}</div><div class="course-content"><h3>${c.title}</h3><p>${c.description}</p><div class="course-tags">${c.tags.map((t) => `<span>${t}</span>`).join("")}</div><button class="button" data-course="${c.id}" aria-label="Программа курса ${c.title}">Смотреть программу</button></div></article>`,
+      `<article class="course-card ${c.className}" id="course-${c.id}" data-id="${c.id}" tabindex="-1"><div class="course-meta"><span>${c.age}</span>${c.isNew ? '<span class="new-badge">Новое направление</span>' : ""}</div><div class="course-visual" aria-hidden="true">${c.image ? `<img src="assets/${c.image}" alt="" loading="lazy">` : c.gamepad ? '<div class="gamepad"><span>✳</span></div>' : `<span class="ai-glyph">${c.glyph}</span>`}</div><div class="course-content"><h3>${c.title}</h3><p class="course-description">${c.description}</p><p class="course-summary">${c.summary}</p><div class="course-tags">${c.tags.map((t) => `<span>${t}</span>`).join("")}</div><button class="button" data-course="${c.id}" aria-label="Программа курса ${c.title}">Смотреть программу</button></div></article>`,
   )
   .join("");
 
