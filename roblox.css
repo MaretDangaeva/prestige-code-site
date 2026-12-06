@@ -1,0 +1,71 @@
+/* Roblox Studio: original school artwork and static project illustrations. */
+.roblox-hero { grid-template-columns: 1fr 1.1fr; gap: 36px; padding: 44px; }
+.roblox-hero h1 { font-size: clamp(2.5rem, 4vw, 3.8rem); line-height: 1.08; }
+.rb-hero-art { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; padding: 30px 24px 80px; border-radius: 30px; background: radial-gradient(circle at 50% 50%, #7850e9 0, #3b2463 55%, #24183d 100%); }
+.rb-original-logo { width: min(230px, 80%); height: auto; margin-bottom: 10px; }
+.rb-hero-symbol { width: 100%; max-width: 360px; height: auto; }
+.rb-studio-badge { position: absolute; bottom: 25px; left: 24px; display: flex; align-items: center; gap: 9px; padding: 10px 13px; border-radius: 15px; background: white; color: var(--ink); font-size: .8125rem; font-weight: 750; }
+.rb-studio-badge img { width: 28px; height: 28px; object-fit: contain; }
+.rb-hero-code { position: absolute; right: 20px; bottom: 100px; padding: 13px 15px; border: 1px solid #ffffff24; border-radius: 14px; background: #24183de8; color: white; font-size: .8125rem; transform: rotate(-5deg); }
+.rb-hero-code span, .rb-code-art code > span { color: #c4a8ff; }
+.rb-hero-code b, .rb-code-art code > b { color: var(--mint); font-weight: 500; }
+.rb-thought > span { padding: 18px; border-radius: 20px 20px 20px 3px; background: white; font-size: 1.1rem; line-height: 1.3; font-weight: 750; transform: rotate(-6deg); }
+.rb-thought > b { position: absolute; top: 0; right: 0; color: var(--teal); font-size: 3.5rem; line-height: 1; }
+.rb-code-art code { min-width: 0; max-width: 100%; padding: 17px 13px; border-radius: 16px; background: var(--ink); color: #eee5ff; font-size: .72rem; line-height: 1.8; overflow-wrap: anywhere; }
+.rb-studio-art img { width: 115px; height: 115px; object-fit: contain; }
+.roblox-projects { padding-top: 10px; }
+.roblox-projects .eyebrow { margin-bottom: 16px; font-size: .6875rem; }
+.rb-project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.rb-project-grid article { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: white; }
+.rb-project-visual { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; overflow: hidden; background: #f3edff; }
+.rb-project-visual svg { display: block; width: 100%; height: 100%; }
+.rb-project-copy { padding: 25px; }
+.rb-project-copy > span { display: block; margin-bottom: 12px; color: var(--teal); font-weight: 750; font-size: .8125rem; }
+.rb-project-copy h3 { margin-bottom: 12px; font-size: 1.35rem; line-height: 1.3; }
+.rb-project-copy p { color: var(--muted); font-size: .94rem; line-height: 1.6; }
+.rb-effect-art { background: #ffd9c6; }
+.rb-effect-art > b { display: grid; place-items: center; min-width: 130px; height: 58px; border-radius: 15px; background: var(--teal); color: white; font-size: 1.1rem; box-shadow: 0 8px 0 #4420bb; transform: rotate(-7deg); }
+.rb-effect-art > span { position: absolute; top: 15px; right: 45px; font-size: 4.5rem; color: var(--teal); line-height: 1; }
+.rb-menu-art { background: #dcff57; }
+.rb-menu-art > div { width: 150px; padding: 18px; border-radius: 16px; background: #6034ee; color: white; transform: rotate(6deg); text-align: center; box-shadow: 10px 10px 0 #b8db39; }
+.rb-menu-art b { display: block; margin-bottom: 10px; font-size: .8rem; letter-spacing: .06em; }
+.rb-menu-art span { display: block; padding: 8px; border-radius: 8px; background: white; color: var(--teal); font-size: .7rem; font-weight: 700; }
+.rb-menu-art span + span { margin-top: 6px; background: #ffffff25; color: white; }
+@media (max-width: 1050px) {
+  .roblox-hero { gap: 25px; padding: 32px; }
+  .roblox-hero h1 { font-size: 2.8rem; }
+  .rb-project-copy { padding: 20px; }
+}
+@media (max-width: 850px) {
+  .roblox-hero { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .roblox-hero h1 { font-size: clamp(2.5rem, 6.5vw, 3.8rem); }
+  .rb-hero-art { width: 100%; max-width: 560px; justify-self: center; }
+  .rb-project-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .rb-project-grid article { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; border-radius: 22px; }
+}
+@media (max-width: 700px) {
+  .rb-thought > span { padding: 13px; font-size: .875rem; }
+  .rb-thought > b { font-size: 2.2rem; }
+  .rb-code-art code { font-size: .58rem; padding: 13px 9px; }
+  .rb-studio-art img { width: 85px; height: 85px; }
+}
+@media (max-width: 560px) {
+  .roblox-hero { padding: 26px 20px 20px; border-radius: 28px; }
+  .roblox-hero h1 { font-size: clamp(2rem, 8.6vw, 3rem); }
+  .rb-hero-art { padding: 22px 15px 70px; border-radius: 22px; }
+  .rb-original-logo { width: 170px; }
+  .rb-studio-badge { left: 15px; bottom: 18px; font-size: .75rem; padding: 8px 11px; }
+  .rb-hero-code { font-size: .65rem; padding: 10px; right: 10px; bottom: 85px; }
+  .rb-project-grid article { grid-template-columns: 104px minmax(0, 1fr); padding: 14px; gap: 14px; border-radius: 20px; }
+  .rb-project-copy { padding: 0; }
+  .rb-project-visual { aspect-ratio: 1; border-radius: 12px; }
+  .rb-project-copy > span { font-size: .6875rem; margin-bottom: 7px; }
+  .rb-project-copy h3 { font-size: 1.1rem; margin-bottom: 8px; }
+  .rb-project-copy p { font-size: .8125rem; line-height: 1.45; }
+  .rb-effect-art > b { min-width: 65px; height: 34px; border-radius: 9px; font-size: .7rem; box-shadow: 0 4px 0 #4420bb; }
+  .rb-effect-art > span { top: 9px; right: 10px; font-size: 2rem; }
+  .rb-menu-art > div { width: 82px; padding: 10px; border-radius: 10px; box-shadow: 5px 5px 0 #b8db39; }
+  .rb-menu-art b { font-size: .5rem; margin-bottom: 6px; }
+  .rb-menu-art span { font-size: .5rem; padding: 5px; }
+  .roblox-page .free-section-heading h2 { font-size: 1.7rem; }
+}
