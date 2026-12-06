@@ -53,7 +53,7 @@ const courses = [
     age: "от 10 лет",
     level: "Для исследователей",
     className: "ai-card",
-    glyph: "✳",
+    image: "course-ai-code.svg",
     description:
       "Используем ИИ как помощника в работе с кодом: разбираем решения, ищем ошибки и создаём свои программы.",
     tags: ["Код", "Нейросети", "Отладка"],
@@ -75,7 +75,7 @@ const courses = [
     age: "от 10 лет",
     level: "Для смелых идей",
     className: "ai-games-card",
-    gamepad: true,
+    image: "course-ai-games.svg",
     description:
       "Придумываем игру и собираем прототип. ИИ помогает с идеями и материалами, а решения принимаем сами.",
     tags: ["Прототипирование", "ИИ", "Игровая механика"],
@@ -388,23 +388,26 @@ reducedMotion.addEventListener("change", (event) => {
   if (event.matches) showAllObjects();
 });
 
-// The photo ornaments follow the pointer gently, without acting as controls.
-const photo = document.querySelector(".hero-photo");
+// Decorative scenes follow the pointer without acting as controls.
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-let photoFrame = 0;
-photo.addEventListener("pointermove", (event) => {
-  if (reducedMotion.matches || !finePointer.matches) return;
-  cancelAnimationFrame(photoFrame);
-  photoFrame = requestAnimationFrame(() => {
-    const bounds = photo.getBoundingClientRect();
-    photo.style.setProperty("--pointer-x", `${((event.clientX - bounds.left) / bounds.width - 0.5) * 18}px`);
-    photo.style.setProperty("--pointer-y", `${((event.clientY - bounds.top) / bounds.height - 0.5) * 18}px`);
+document.querySelectorAll(".hero-photo, .trial-scene").forEach((scene) => {
+  let frame = 0;
+  const reset = () => {
+    cancelAnimationFrame(frame);
+    scene.style.setProperty("--pointer-x", "0px");
+    scene.style.setProperty("--pointer-y", "0px");
+  };
+  scene.addEventListener("pointermove", (event) => {
+    if (reducedMotion.matches || !finePointer.matches) return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const bounds = scene.getBoundingClientRect();
+      scene.style.setProperty("--pointer-x", `${((event.clientX - bounds.left) / bounds.width - 0.5) * 18}px`);
+      scene.style.setProperty("--pointer-y", `${((event.clientY - bounds.top) / bounds.height - 0.5) * 18}px`);
+    });
   });
-});
-photo.addEventListener("pointerleave", () => {
-  cancelAnimationFrame(photoFrame);
-  photo.style.setProperty("--pointer-x", "0px");
-  photo.style.setProperty("--pointer-y", "0px");
+  scene.addEventListener("pointerleave", reset);
+  reducedMotion.addEventListener("change", reset);
 });
 
 const reviewTrack = document.getElementById("reviews-track");
