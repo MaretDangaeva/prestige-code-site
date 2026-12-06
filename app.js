@@ -25,6 +25,7 @@ const courses = [
   },
   {
     id: "minecraft",
+    page: "minecraft.html",
     grades: ["junior", "middle"],
     title: "Minecraft",
     min: 7,
