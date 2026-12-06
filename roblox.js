@@ -8,6 +8,33 @@
       menu.querySelector("summary").focus();
     }
   });
+  const stageTabs = [...document.querySelectorAll("[data-stage]")];
+  const stagePanels = [...document.querySelectorAll(".rb-stage-panel")];
+  function selectStage(index, focus = false) {
+    stageTabs.forEach((tab, current) => {
+      tab.setAttribute("aria-selected", String(current === index));
+      tab.tabIndex = current === index ? 0 : -1;
+    });
+    stagePanels.forEach((panel, current) => { panel.hidden = current !== index; });
+    if (focus) stageTabs[index].focus();
+  }
+  stageTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => selectStage(index));
+    tab.addEventListener("keydown", (event) => {
+      let next;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % stageTabs.length;
+      if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + stageTabs.length) % stageTabs.length;
+      if (event.key === "Home") next = 0;
+      if (event.key === "End") next = stageTabs.length - 1;
+      if (next !== undefined) { event.preventDefault(); selectStage(next, true); }
+    });
+  });
+  document.querySelector(".rb-program").classList.add("rb-tabs-ready");
+  const stageList = document.querySelector(".rb-stage-tabs");
+  function updateStageOrientation() { stageList.setAttribute("aria-orientation", innerWidth <= 560 ? "vertical" : "horizontal"); }
+  window.addEventListener("resize", updateStageOrientation);
+  updateStageOrientation();
+  selectStage(0);
   const discount = document.getElementById("roblox-discount");
   const lessons = 48;
   const rates = { individual: 1900, group: 1200 };
