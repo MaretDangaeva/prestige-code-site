@@ -8,25 +8,6 @@
       menu.querySelector("summary").focus();
     }
   });
-  const blocks = [...document.querySelectorAll(".mc-bridge-block")];
-  const place = document.getElementById("mc-place");
-  const repeat = document.getElementById("mc-repeat");
-  const status = document.getElementById("mc-status");
-  const win = document.querySelector(".mc-win");
-  let built = 0;
-  let usedLoop = false;
-  function paintBridge() {
-    blocks.forEach((block, index) => block.classList.toggle("is-built", index < built));
-    const complete = built === 5;
-    place.disabled = complete;
-    repeat.disabled = complete;
-    win.hidden = !complete;
-    status.textContent = complete ? (usedLoop ? "Мост готов! Цикл повторил команду за нас." : "Мост готов! Пять команд превратились в постройку.") : `Построено ${built} из 5 блоков. ${built ? "Продолжим?" : "Начнём?"}`;
-  }
-  place.addEventListener("click", () => { built = Math.min(5, built + 1); paintBridge(); });
-  repeat.addEventListener("click", () => { usedLoop = true; built = 5; paintBridge(); });
-  document.getElementById("mc-reset").addEventListener("click", () => { usedLoop = false; built = 0; paintBridge(); });
-  paintBridge();
   const discount = document.getElementById("minecraft-discount");
   const rates = { individual: 1900, group: 1200 };
   function updateSplit() {

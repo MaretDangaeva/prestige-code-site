@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#6034ee" />
     <title>Бесплатные курсы — Prestige.code</title>
-    <meta name="description" content="Создайте первую игру в Scratch и познакомьтесь с алгоритмами. Бесплатные мини-курсы Prestige.code для самостоятельного старта." />
-    <link rel="icon" href="assets/favicon.svg?v=20261206-7" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=20261206-7" />
+    <meta name="description" content="Пройдите бесплатные уроки Minecraft, создайте первую игру в Scratch и познакомьтесь с алгоритмами. Бесплатные мини-курсы Prestige.code для самостоятельного старта." />
+    <link rel="icon" href="assets/favicon.svg?v=20261206-14" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css?v=20261206-14" />
+    <link rel="stylesheet" href="free-courses.css?v=20261206-14" />
   </head>
   <body class="free-page has-mobile-dock">
     <a class="skip" href="#free-main">Перейти к содержимому</a>
@@ -26,7 +27,7 @@
         <div>
           <h1>Бесплатные<br /><span>курсы</span></h1>
           <p>Попробуйте программирование в своём темпе.<br /> Начните с простых шагов — и создайте первый проект.</p>
-          <a class="button button-mint" href="#scratch">Выбрать первый курс</a>
+          <a class="button button-mint" href="#minecraft">Выбрать первый курс</a>
         </div>
         <div class="free-hero-art" aria-hidden="true">
           <span class="free-art-star">✳</span>
@@ -34,6 +35,16 @@
           <span class="free-art-code">{ моя идея }</span>
           <span class="free-art-result">Мой первый проект ✓</span>
         </div>
+      </section>
+
+      <nav class="free-course-tabs wrap" aria-label="Выбрать бесплатный курс"><a href="#minecraft">Minecraft</a><a href="#scratch">Scratch</a><a href="#algorithms">Алгоритмы</a></nav>
+      <section class="free-course wrap" id="minecraft" aria-labelledby="minecraft-free-title">
+        <div class="free-course-intro"><img src="assets/minecraft/school-block.png" alt="" width="120" height="120" loading="lazy" /><span class="blog-category">Minecraft · Урок 1</span><h2 id="minecraft-free-title">Маршрут <span class="text-teal">для героя</span></h2><p>Разберитесь с первыми командами и доведите героя до цели. Практика — в браузере на Code.org.</p><a class="button" href="https://studio.code.org/ru/courses/mc/units/1/lessons/1/levels/1" target="_blank" rel="noopener noreferrer">Открыть урок на Code.org</a></div>
+        <div class="free-course-lessons"><details open><summary>1. Составляем план</summary><div class="free-lesson-body"><p>Откройте практику и рассмотрите поле. Найдите героя и овцу — к ней нужно подойти.</p><p>Посчитайте клетки между ними. Представьте, что каждая клетка — один шаг программы.</p></div></details><details><summary>2. Собираем программу</summary><div class="free-lesson-body"><ol><li>Найдите команду движения в наборе блоков слева.</li><li>Перетащите её в рабочую область и соедините с уже готовой цепочкой.</li><li>Добавьте столько шагов, сколько нужно до цели, и нажмите кнопку запуска.</li></ol></div></details><details><summary>3. Проверяем и продолжаем</summary><div class="free-lesson-body"><p>Если герой остановился раньше цели, добавьте недостающий шаг. Если прошёл дальше — уберите лишнюю команду.</p><p>Продолжайте следующие задания: в них появятся повороты и новые маршруты. Перед каждым запуском сначала проговорите план вслух.</p></div></details></div>
+      </section>
+      <section class="free-course wrap free-course-peach" id="minecraft-loops" aria-labelledby="minecraft-loops-title">
+        <div class="free-course-intro"><img src="assets/minecraft/school-home.png" alt="" width="120" height="120" loading="lazy" /><span class="blog-category">Minecraft · Урок 2</span><h2 id="minecraft-loops-title">Строим <span class="text-teal">с повторениями</span></h2><p>Соберите часть дома и научите программу повторять действия. Продолжение практики Minecraft на Code.org.</p><a class="button" href="https://studio.code.org/ru/courses/mc/units/1/lessons/1/levels/6" target="_blank" rel="noopener noreferrer">Открыть урок на Code.org</a></div>
+        <div class="free-course-lessons"><details open><summary>1. Ищем повторения</summary><div class="free-lesson-body"><p>Рассмотрите незавершённый дом в задании. Определите, какие действия придётся выполнять несколько раз: ставить материал и двигаться к следующему месту.</p><p>Выберите материал и составьте короткую последовательность для одного участка постройки.</p></div></details><details><summary>2. Добавляем цикл</summary><div class="free-lesson-body"><ol><li>Найдите блок повторения и перенесите его к команде запуска.</li><li>Поместите внутрь действия для одного участка.</li><li>Укажите нужное число повторений. Для поворота на другой стороне дома добавьте команду после цикла.</li><li>Запустите программу и посмотрите, какую часть дома она построила.</li></ol></div></details><details><summary>3. Улучшаем решение</summary><div class="free-lesson-body"><p>Если стена слишком короткая или длинная, измените число повторений. Если дом строится в неверную сторону, проверьте повороты.</p><p>Сравните программу с циклом и цепочку из отдельных действий. Попробуйте объяснить, какую работу цикл выполняет за вас.</p></div></details></div>
       </section>
 
       <section class="free-course wrap" id="scratch" aria-labelledby="scratch-title">

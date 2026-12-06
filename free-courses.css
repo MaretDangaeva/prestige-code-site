@@ -1,0 +1,6 @@
+.free-course-intro .button { color: white; }
+.free-course-tabs { display: flex; flex-wrap: wrap; gap: 10px; padding-block: 28px 0; }
+.free-course-tabs a { display: flex; align-items: center; min-height: 44px; padding: 11px 20px; border-radius: 99px; background: #f3edff; color: var(--teal); font-weight: 750; font-size: .875rem; }
+.free-course-tabs a:first-child { background: var(--mint); color: var(--ink); }
+.free-course-tabs a:hover { background: var(--teal); color: white; }
+@media (max-width: 560px) { .free-course-tabs { gap: 7px; padding-top: 22px; } .free-course-tabs a { padding-inline: 15px; font-size: .8125rem; } .free-course h2 { overflow-wrap: anywhere; } .free-course-intro .button { max-width: 100%; padding-inline: 16px; text-align: center; } }
