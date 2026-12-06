@@ -1,4 +1,13 @@
 (() => {
+  const menu = document.querySelector(".scratch-menu");
+  menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => { menu.open = false; }));
+  document.addEventListener("click", (event) => { if (!menu.contains(event.target)) menu.open = false; });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.open) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  });
   const heroStage = document.getElementById("hero-lab-stage");
   const heroCat = document.getElementById("hero-cat");
   const heroStatus = document.getElementById("hero-lab-status");
