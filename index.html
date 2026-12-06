@@ -9,7 +9,7 @@
       name="description"
       content="Программирование, ИИ и собственные проекты для детей и подростков. Учимся писать код, работать с нейросетями и воплощать идеи. Первый урок бесплатно в Prestige.code."
     />
-    <link rel="icon" href="assets/favicon.svg?v=20261206-1" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon.svg?v=20261206-3" type="image/svg+xml" />
     <link
       rel="preload"
       href="assets/fonts/manrope-cyrillic.woff2"
@@ -17,8 +17,8 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css?v=20261206-1" />
-    <script src="app.js?v=20261206-2" defer></script>
+    <link rel="stylesheet" href="style.css?v=20261206-3" />
+    <script src="app.js?v=20261206-3" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Перейти к содержимому</a>
@@ -605,7 +605,8 @@ print(<b>"Готово!"</b>)</pre>
               <option value="Scratch">Scratch</option>
             </select></span>
           </label>
-          <button class="button form-submit" type="submit" disabled>Записаться бесплатно</button>
+          <button class="button form-submit" type="submit" aria-describedby="form-consent" disabled>Записаться бесплатно</button>
+          <p class="form-consent" id="form-consent">Нажимая «Записаться бесплатно», вы соглашаетесь с <a href="privacy.html" target="_blank" rel="noopener noreferrer">политикой обработки персональных данных</a>.</p>
           <p class="form-status" id="form-status" role="status" hidden>Запись через форму скоро откроется.</p>
         </form>
       </section>
