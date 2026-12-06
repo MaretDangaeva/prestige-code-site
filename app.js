@@ -277,8 +277,10 @@ navigation.addEventListener("click", (event) => {
     document.querySelector('[data-grade="all"]').click();
   setMenu(false);
   const destination = document.getElementById(link.hash.slice(1));
-  if (!destination.hasAttribute("tabindex")) destination.tabIndex = -1;
-  destination.focus({ preventScroll: true });
+  if (destination) {
+    if (!destination.hasAttribute("tabindex")) destination.tabIndex = -1;
+    destination.focus({ preventScroll: true });
+  }
 });
 
 document.addEventListener("keydown", (event) => {
@@ -300,6 +302,35 @@ document.addEventListener("click", (event) => {
 window
   .matchMedia("(min-width: 851px)")
   .addEventListener("change", () => setMenu(false));
+
+// App-style navigation follows the section currently in view on small screens.
+const dockLinks = [...document.querySelectorAll("[data-dock]")];
+const mobileScreen = window.matchMedia("(max-width: 850px)");
+let dockFrame = 0;
+function updateDock() {
+  dockFrame = 0;
+  if (!mobileScreen.matches) return;
+  let current = "main";
+  dockLinks.forEach((link) => {
+    const section = document.getElementById(link.dataset.dock);
+    if (section.getBoundingClientRect().top <= window.innerHeight * 0.4)
+      current = link.dataset.dock;
+  });
+  dockLinks.forEach((link) => {
+    if (link.dataset.dock === current) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+function scheduleDockUpdate() {
+  if (dockFrame || !mobileScreen.matches) return;
+  dockFrame = requestAnimationFrame(updateDock);
+}
+dockLinks.forEach((link) => link.addEventListener("click", () => setMenu(false)));
+window.addEventListener("scroll", scheduleDockUpdate, { passive: true });
+window.addEventListener("resize", scheduleDockUpdate);
+window.addEventListener("load", scheduleDockUpdate);
+mobileScreen.addEventListener("change", scheduleDockUpdate);
+scheduleDockUpdate();
 
 const form = document.getElementById("trial-form");
 const contactField = document.getElementById("contact-value");

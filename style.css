@@ -3542,10 +3542,10 @@ body.dialog-open {
   height: 144px;
   max-width: 72%;
   max-height: 144px;
-  padding: 21px;
-  border-radius: 28px;
-  background: white;
-  filter: none;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  filter: brightness(0);
 }
 .trial { gap: clamp(26px, 4vw, 60px); }
 .trial-copy { display: flex; flex-direction: column; min-width: 0; overflow: visible; }
@@ -3647,4 +3647,138 @@ body.dialog-open {
   .policy-header { flex-direction: column; align-items: flex-start; gap: 16px; padding-block: 20px; }
   .policy-document { padding-block: 32px 45px; }
   .policy-document > p { font-size: 0.94rem; }
+}
+
+/* Compact touch layout and a persistent app-style navigation dock. */
+.mobile-dock { display: none; }
+@media (max-width: 850px) {
+  .has-mobile-dock { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+  html { scroll-padding-bottom: 110px; }
+  .has-mobile-dock .header { min-height: 64px; padding: 10px 16px; border-radius: 24px; box-shadow: 0 5px 25px #24183d06; }
+  .has-mobile-dock .header-cta { display: none; }
+  .has-mobile-dock .menu-toggle { margin-left: auto; width: 44px; height: 44px; border-radius: 14px; background: #f3edff; }
+  .mobile-dock {
+    position: fixed;
+    z-index: 90;
+    left: max(12px, env(safe-area-inset-left, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    max-width: 480px;
+    margin-inline: auto;
+    padding: 7px;
+    border: 1px solid #e6deef;
+    border-radius: 25px;
+    background: #fffffff5;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 5px 30px #24183d1a;
+    transition: opacity 0.18s, translate 0.18s, visibility 0.18s;
+  }
+  .mobile-dock a { min-height: 58px; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border-radius: 18px; color: #776b86; font-size: 0.64rem; font-weight: 750; line-height: 1.2; text-align: center; -webkit-tap-highlight-color: transparent; }
+  .mobile-dock svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .mobile-dock a[aria-current] { color: var(--teal); background: #eee5ff; }
+  .mobile-dock .dock-cta { color: white; background: var(--teal); }
+  .mobile-dock .dock-cta[aria-current] { color: var(--ink); background: var(--mint); }
+  .mobile-dock a:focus-visible { outline: 3px solid #9473ed; outline-offset: 2px; }
+  .mobile-dock a:active { scale: 0.96; }
+  body:has(.trial-form input:focus, .trial-form select:focus, dialog[open]) .mobile-dock { opacity: 0; visibility: hidden; translate: 0 110%; }
+  .trial-form :is(input, select, button) { scroll-margin-block: 100px 130px; }
+  .free-page .free-page-nav { margin-left: auto; margin-right: 0; display: flex; font-size: 0.8rem; }
+  .free-page-nav a:not(:first-child) { display: none; }
+}
+@media (max-width: 560px) {
+  .has-mobile-dock .wrap { width: calc(100% - 28px); }
+  .has-mobile-dock .header { margin-top: 10px; top: 8px; padding-block: 8px; }
+  .header .brand { font-size: 1.05rem; gap: 8px; }
+  .header .brand-mark { width: 36px; height: 36px; border-radius: 12px; }
+  .hero { gap: 12px; margin-top: 14px; }
+  .hero-main { padding: 28px 24px 23px; border-radius: 28px; }
+  .hero-eyebrow { font-size: 0.75rem; line-height: 1.5; margin-bottom: 19px; max-width: 30ch; }
+  .hero h1 { font-size: clamp(1.5rem, 7.6vw, 2.4rem); line-height: 1.12; letter-spacing: -0.055em; }
+  .hero-description { margin-top: 20px; font-size: 0.94rem; line-height: 1.6; max-width: 34ch; }
+  .hero-button { width: 100%; margin-top: 23px; min-height: 52px; border-radius: 16px; font-size: 0.9rem; }
+  .hero-playground { min-height: 80px; padding-top: 22px; gap: 8px; }
+  .hero-token { min-height: 40px; padding: 9px 10px; border-radius: 13px; font-size: 0.74rem; gap: 5px; }
+  .hero-token > span { font-size: 1.05rem; }
+  .hero-right { grid-template-rows: clamp(230px, 67vw, 300px) auto; gap: 10px; }
+  .hero-photo { border-radius: 28px; }
+  .hero-right .button { border-radius: 16px; min-height: 48px; background: #f3edff; border: 0; }
+  .hero-middle { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .hero-age { flex-direction: row; align-items: center; justify-content: space-between; min-height: 94px; padding: 20px 24px; border-radius: 24px; }
+  .hero-age p { max-width: 10ch; font-size: 0.85rem; line-height: 1.4; }
+  .hero-age strong { font-size: 2.3rem; line-height: 1; white-space: nowrap; }
+  .hero-age strong span { font-size: 0.85rem; }
+  .hero-skills { min-height: 0; padding: 24px; border-radius: 26px; gap: 20px; }
+  .hero-skills p { font-size: 1.4rem; }
+  .hero-formats { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 9px; padding-block: 3px; }
+  .hero-formats .format-pill { min-height: 39px; padding: 10px 13px; font-size: 0.75rem; }
+  .hero-skills a { font-size: 0.82rem; }
+  .section, .about, .how.section { padding-block: 44px; }
+  .section-heading { margin-bottom: 24px; gap: 18px; }
+  h2, .how h2, .free-section-heading h2 { font-size: clamp(1.7rem, 7.6vw, 2.25rem); line-height: 1.15; }
+  .benefits { gap: 12px; }
+  .benefits article { padding: 23px; border-width: 1px; border-radius: 25px; }
+  .benefit-icon { width: 42px; height: 42px; border-radius: 13px; margin-bottom: 18px; }
+  .benefits h3 { font-size: 1.18rem; margin-bottom: 12px; }
+  .benefits p { font-size: 0.9rem; }
+  .benefits .benefit-featured { transform: none; box-shadow: none; }
+  .benefit-cta { border-radius: 25px; padding: 24px; }
+  .benefit-cta h3 { font-size: 1.3rem; }
+  .courses-section, .reviews-section { padding-block: 44px; }
+  .course-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 5px; border-radius: 17px; background: white; }
+  .course-filters button { min-height: 44px; padding: 10px 4px; border: 0; border-radius: 13px; font-size: 0.72rem; white-space: nowrap; }
+  .course-grid { gap: 14px; }
+  .course-card { min-height: 0; border-radius: 27px; }
+  .course-visual { height: 175px; padding-bottom: 0; }
+  .course-visual img { max-height: 120px; }
+  .unity-card .course-visual img { width: 120px; height: 120px; max-height: 120px; }
+  .course-content { padding: 19px 23px 24px; }
+  .course-card h3 { font-size: 1.65rem; line-height: 1.15; }
+  .course-card p { margin-top: 12px; font-size: 0.9rem; line-height: 1.6; }
+  .course-tags { margin-top: 18px; margin-bottom: 20px; gap: 6px; }
+  .course-tags span { font-size: 0.65rem; }
+  .course-card .button { min-height: 49px; border-radius: 15px; font-size: 0.85rem; }
+  .course-help { border-radius: 27px; padding: 26px 23px; margin-top: 24px; }
+  .course-help h3 { font-size: 1.8rem; }
+  .course-help p { font-size: 0.92rem; }
+  .format-tabs { padding: 5px; background: #f3edff; border-radius: 16px; }
+  .format-tabs button { font-size: 0.8rem; min-height: 44px; border: 0; border-radius: 12px; }
+  .how .lesson-layout { border-radius: 27px; }
+  .how .format-panel { padding: 22px; }
+  .learning-steps article { border-radius: 20px; padding: 18px; }
+  .reviews-controls { gap: 7px; }
+  .review { border-radius: 25px; }
+  .blog-grid { gap: 16px; }
+  .blog-card { border-radius: 25px; }
+  .blog-card h3 { font-size: 1.35rem; }
+  .faq { gap: 26px; }
+  .faq details summary { min-height: 64px; font-size: 0.92rem; }
+  .trial { border-radius: 28px; padding: 27px 19px 20px; margin-bottom: 44px; }
+  .trial h2 { font-size: clamp(1.65rem, 7.6vw, 2.2rem); }
+  .trial-copy > p:not(.eyebrow) { font-size: 0.9rem; margin-top: 18px; }
+  .trial-scene { min-height: 250px; margin-top: 14px; }
+  .trial-project-art { height: 115px; }
+  .trial-art-star { font-size: 6rem; }
+  .trial-contact { margin-bottom: 22px; }
+  .trial-contact a { font-size: 1.15rem; }
+  .trial-form { padding: 25px 20px; border-radius: 22px; }
+  .trial-form h3 { font-size: 1.65rem; }
+  .trial-form > label { margin-bottom: 17px; }
+  .trial-form .form-consent { font-size: 0.72rem; }
+  .footer { padding-top: 38px; }
+  .footer-top { gap: 28px; }
+  .footer-bottom { gap: 14px; }
+  #course-dialog { max-height: calc(100dvh - 28px); border-radius: 26px; }
+  .dialog-close { min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 355px) {
+  .hero-main { padding-inline: 21px; }
+  .hero-token { font-size: 0.67rem; padding-inline: 8px; }
+  .hero-token > span { font-size: 0.95rem; }
+  .mobile-dock { left: 9px; right: 9px; padding: 6px; gap: 3px; }
+  .mobile-dock a { font-size: 0.59rem; }
+  .hero-age { padding-inline: 20px; }
+  .hero-age strong { font-size: 2rem; }
 }
