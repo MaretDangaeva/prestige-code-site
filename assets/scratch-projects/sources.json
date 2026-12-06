@@ -1,0 +1,32 @@
+{
+  "source": "https://scratch.mit.edu/starter-projects",
+  "projects": [
+    {
+      "id": 10128515,
+      "title": "Pong Starter",
+      "author": "Scratchteam",
+      "image": "https://cdn2.scratch.mit.edu/get_image/project/10128515_480x360.png",
+      "url": "https://scratch.mit.edu/projects/10128515/",
+      "instructions": "Move the mouse to control the paddle.\nREMIX TIPS:\n* Change what the ball looks like. \n* Change the score if the ball touches the paddle.\n* Add music that plays when the green flag is clicked.\n* Add another ball using the duplicate tool\n* Increase the speed of the ball each time it hits the paddle. ",
+      "local_thumbnail": "10128515.png"
+    },
+    {
+      "id": 1105114913,
+      "title": "Animate the Crab",
+      "author": "Scratchteam",
+      "image": "https://cdn2.scratch.mit.edu/get_image/project/1105114913_480x360.png",
+      "url": "https://scratch.mit.edu/projects/1105114913/",
+      "instructions": "Try changing the crab's expressions on the costume tab or changing the way it moves.",
+      "local_thumbnail": "1105114913.png"
+    },
+    {
+      "id": 1106245381,
+      "title": "Piano",
+      "author": "Scratchteam",
+      "image": "https://cdn2.scratch.mit.edu/get_image/project/1106245381_480x360.png",
+      "url": "https://scratch.mit.edu/projects/1106245381/",
+      "instructions": "This is a piano you can play and remix. \nClick to play each note.\nTry changing the instrument.\n\nREMIX IDEAS: \nChange what the piano looks like.\nAdd computer keyboard shortcuts.\nAdd a slider to change the length of the beat.\nAdd higher and lower notes.",
+      "local_thumbnail": "1106245381.png"
+    }
+  ]
+}

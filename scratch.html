@@ -6,11 +6,11 @@
     <meta name="theme-color" content="#6034ee" />
     <title>Scratch для детей — курс из 32 занятий | Prestige.code</title>
     <meta name="description" content="Курс Scratch для детей от 7 лет и учеников 1–4 классов. Создаём анимации, истории и игры. 32 занятия онлайн, индивидуально или в группе до 10 детей. Первый проект — на бесплатном пробном уроке." />
-    <link rel="icon" href="assets/favicon.svg?v=20261206-7" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=20261206-7" />
-    <link rel="stylesheet" href="scratch.css?v=20261206-7" />
-    <script src="enquiry.js?v=20261206-7" defer></script>
-    <script src="scratch.js?v=20261206-7" defer></script>
+    <link rel="icon" href="assets/favicon.svg?v=20261206-9" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css?v=20261206-9" />
+    <link rel="stylesheet" href="scratch.css?v=20261206-9" />
+    <script src="enquiry.js?v=20261206-9" defer></script>
+    <script src="scratch.js?v=20261206-9" defer></script>
   </head>
   <body class="scratch-page has-mobile-dock">
     <a class="skip" href="#scratch-main">Перейти к содержимому</a>
@@ -28,13 +28,13 @@
           <h1 id="scratch-title">Большие идеи —<br /> из простых <span>блоков.</span></h1>
           <p>Программируем в Scratch: оживляем персонажей, придумываем истории и создаём первые игры. Начать можно с нуля.</p>
           <a class="button button-mint" href="#trial">Создать первый проект бесплатно</a>
-          <span class="scratch-hero-note">Уже на пробном уроке — вместе с преподавателем.</span>
         </div>
-        <div class="scratch-hero-art" aria-hidden="true">
-          <span class="scratch-art-name">Scratch</span><span class="scratch-art-star">✳</span>
-          <img src="assets/course-scratch.webp" alt="" width="260" height="260" fetchpriority="high" />
-          <div class="scratch-art-blocks"><span>когда нажат ⚑</span><span>идти 10 шагов</span><span>сказать «Привет!»</span></div>
-          <span class="scratch-art-result">Моя идея работает ✓</span>
+        <div class="scratch-hero-art scratch-hero-lab" aria-label="Попробуйте команды Scratch">
+          <div class="hero-lab-bar"><b>Доведи кота до цели</b><button type="button" id="hero-reset">Сначала</button></div>
+          <p class="hero-lab-hint">Нажимайте «идти 10 шагов» и помогите коту добраться до флажка.</p>
+          <div class="hero-lab-stage" id="hero-lab-stage"><span class="scratch-demo-grid" aria-hidden="true"></span><img src="assets/course-scratch.webp" alt="" draggable="false" width="140" height="140" fetchpriority="high" id="hero-cat" /><span class="hero-goal" role="img" aria-label="Финишный флажок"><svg viewBox="0 0 44 66" aria-hidden="true"><path d="M9 62V5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M11 7c10-8 16 8 26 0v28c-10 8-16-8-26 0Z" fill="#9dd52c" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Цель</span></span><span id="hero-speech" class="hero-speech" hidden>Привет!</span></div><div class="hero-goal-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="hero-lab-commands" aria-label="Команды персонажу"><button type="button" data-hero-command="move">идти 10 шагов</button><button type="button" data-hero-command="turn">повернуть на 15°</button><button type="button" data-hero-command="say">сказать «Привет!»</button></div>
+          <p class="hero-lab-status" id="hero-lab-status" role="status">До цели — 5 команд движения. Попробуем?</p>
         </div>
       </section>
 
@@ -48,12 +48,35 @@
         </div>
       </section>
 
-      <section class="scratch-results wrap scratch-section" id="results" aria-labelledby="scratch-results-title">
-        <div class="section-heading"><h2 id="scratch-results-title">Что ребёнок <span class="text-teal">сможет создавать</span></h2></div>
-        <div class="scratch-result-grid">
-          <article><div class="scratch-result-art result-story" aria-hidden="true"><span>Привет!</span><i>✦</i><b>☺</b></div><h3>Живые истории</h3><p>Персонажи двигаются, разговаривают и меняют костюмы.</p></article>
-          <article><div class="scratch-result-art result-quiz" aria-hidden="true"><span>2 + 3 = ?</span><i>4</i><b>5 ✓</b><i>6</i></div><h3>Викторины</h3><p>Вопросы, проверка ответов и собственный счётчик баллов.</p></article>
-          <article><div class="scratch-result-art result-game" aria-hidden="true"><span>★</span><i></i><b>Счёт: 10</b></div><h3>Первые игры</h3><p>Управление с клавиатуры, препятствия и условия победы.</p></article>
+      <section class="scratch-real-projects wrap scratch-section" id="results" aria-labelledby="scratch-projects-title">
+        <div class="scratch-projects-heading"><div><h2 id="scratch-projects-title">Откройте. Поиграйте.<br /> <span class="text-teal">Посмотрите, как устроено.</span></h2></div></div>
+        <div class="scratch-real-grid">
+          <article><button type="button" class="scratch-project-preview" data-project="10128515" aria-label="Запустить проект Pong Starter"><img src="assets/scratch-projects/10128515.png" alt="Мяч и платформа в проекте Pong Starter" width="480" height="360" loading="lazy" /><span aria-hidden="true">▶</span></button><div class="scratch-project-copy"><span class="scratch-project-type">Игра</span><h3>Pong Starter</h3><p>Двигайте мышью, управляйте платформой и отбивайте мяч.</p><span class="scratch-project-credit">Автор: Scratchteam</span><button type="button" class="button" data-project="10128515">Запустить проект</button><a href="https://scratch.mit.edu/projects/10128515/#editor" target="_blank" rel="noopener noreferrer">Посмотреть код на Scratch</a></div></article>
+          <article><button type="button" class="scratch-project-preview" data-project="1105114913" aria-label="Запустить проект Animate the Crab"><img src="assets/scratch-projects/1105114913.png" alt="Красный краб на морском фоне в проекте Animate the Crab" width="480" height="360" loading="lazy" /><span aria-hidden="true">▶</span></button><div class="scratch-project-copy"><span class="scratch-project-type">Анимация</span><h3>Animate the Crab</h3><p>Запустите анимацию и посмотрите, как оживает морской персонаж.</p><span class="scratch-project-credit">Автор: Scratchteam</span><button type="button" class="button" data-project="1105114913">Запустить проект</button><a href="https://scratch.mit.edu/projects/1105114913/#editor" target="_blank" rel="noopener noreferrer">Посмотреть код на Scratch</a></div></article>
+          <article><button type="button" class="scratch-project-preview" data-project="1106245381" aria-label="Запустить проект Piano"><img src="assets/scratch-projects/1106245381.png" alt="Клавиши пианино в проекте Piano" width="480" height="360" loading="lazy" /><span aria-hidden="true">▶</span></button><div class="scratch-project-copy"><span class="scratch-project-type">Музыка</span><h3>Piano</h3><p>Нажимайте на клавиши и попробуйте сыграть свою мелодию.</p><span class="scratch-project-credit">Автор: Scratchteam</span><button type="button" class="button" data-project="1106245381">Запустить проект</button><a href="https://scratch.mit.edu/projects/1106245381/#editor" target="_blank" rel="noopener noreferrer">Посмотреть код на Scratch</a></div></article>
+        </div>
+      </section>
+
+      <section class="resources wrap scratch-section scratch-free" id="free-courses" aria-labelledby="free-title">
+        <div class="section-heading free-section-heading">
+          <h2 id="free-title">Бесплатные <span class="text-teal">курсы</span></h2>
+          <a class="section-arrow" href="free-courses.html" aria-label="Перейти на страницу бесплатных курсов"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg></a>
+        </div>
+        <div class="resource-grid">
+          <article class="resource-card free-teaser">
+            <img src="assets/course-scratch.webp" alt="" width="120" height="120" loading="lazy" />
+            <span class="blog-category">Для первого старта</span>
+            <h3>Первая игра в Scratch</h3>
+            <p>Оживите персонажа и создайте свой первый интерактивный проект.</p>
+            <a class="resource-link" href="free-courses.html#scratch">Начать бесплатно</a>
+          </article>
+          <article class="resource-card free-teaser">
+            <img src="assets/scratch-blocks.webp" alt="" width="120" height="120" loading="lazy" />
+            <span class="blog-category">Развиваем логику</span>
+            <h3>Алгоритмы без компьютера</h3>
+            <p>Придумайте маршрут и составьте программу из простых команд.</p>
+            <a class="resource-link" href="free-courses.html#algorithms">Начать бесплатно</a>
+          </article>
         </div>
       </section>
 
@@ -78,6 +101,10 @@
           <article><span class="scratch-price-label">Индивидуально</span><h3>В своём темпе</h3><p>Преподаватель подбирает задания под уровень ребёнка и помогает разобраться с каждой темой.</p><ul><li>55 минут на занятие</li><li>Внимание преподавателя — ребёнку</li><li>32 занятия в курсе</li></ul><div class="scratch-price"><s data-old-price hidden>60 800 ₽</s><strong data-price-total="individual">60 800 ₽</strong><span>за весь курс · <b data-price-lesson="individual">1 900 ₽</b> за занятие</span></div><a class="button" href="#trial" data-format-choice="individual">Выбрать индивидуально</a></article>
           <article class="scratch-price-group"><span class="scratch-price-label">В группе</span><h3>Вместе интереснее</h3><p>Обсуждаем идеи, пробуем решения и показываем друг другу свои проекты.</p><ul><li>До 10 детей в группе</li><li>Обратная связь преподавателя</li><li>32 занятия в курсе</li></ul><div class="scratch-price"><s data-old-price hidden>38 400 ₽</s><strong data-price-total="group">38 400 ₽</strong><span>за весь курс с ребёнка · <b data-price-lesson="group">1 200 ₽</b> за занятие</span></div><a class="button" href="#trial" data-format-choice="group">Выбрать группу</a></article>
         </div>
+        <section class="scratch-split" aria-labelledby="scratch-split-title">
+          <div class="scratch-split-copy"><span class="split-brand">Яндекс Сплит</span><h3 id="scratch-split-title">Разделите стоимость<br /> на удобные платежи</h3><p>Посмотрите предварительный расчёт на 6 месяцев. Скидка после пробного учитывается, если включена выше.</p><details class="split-terms"><summary>Как определяется платёж?</summary><p>В расчёте стоимость курса делится на выбранное число месяцев. Проценты и доплаты Яндекса не учтены. Доступный срок, точные суммы и график определяет Яндекс при оформлении.</p><a href="https://pay.yandex.ru/help/business/kakuyu-summu-i-na-kakoi-srok-mozhno-delit-so-splitom" target="_blank" rel="noopener noreferrer">Сроки и условия Яндекс Сплита</a></details></div>
+          <div class="scratch-split-calc"><fieldset><legend>Формат занятий</legend><div class="split-options"><label><input type="radio" name="split-format" value="group" checked /><span>В группе</span></label><label><input type="radio" name="split-format" value="individual" /><span>Индивидуально</span></label></div></fieldset><span class="split-six-months">На 6 месяцев</span><div class="split-result" role="status"><span>Предварительно, без процентов и доплат</span><p><strong id="split-monthly">≈ 6 400 ₽</strong> <span>в месяц</span></p><span id="split-total">Курс — 38 400 ₽ с ребёнка · 6 месяцев</span></div><p class="split-availability">Оплата Сплитом пока не подключена. Сейчас доступен только расчёт.</p><a class="button" href="#trial" id="split-enquiry">На бесплатный пробный урок</a></div>
+        </section>
       </section>
 
       <section class="scratch-faq wrap scratch-section" aria-labelledby="scratch-faq-title"><h2 id="scratch-faq-title">Перед первым уроком</h2><div>
@@ -88,8 +115,8 @@
       </div></section>
 
       <section class="trial wrap scratch-trial" id="trial">
-        <div class="trial-copy"><p class="eyebrow">БЕСПЛАТНЫЙ ПРОБНЫЙ УРОК</p><h2>Первый проект<br /> <span>начинается здесь.</span></h2><p>Познакомимся со Scratch и оживим персонажа вместе с преподавателем.</p><img class="scratch-trial-cat" src="assets/course-scratch.webp" alt="" width="180" height="180" loading="lazy" /><div class="trial-contact">Напишите в WhatsApp или MAX<br /><a href="https://wa.me/79993992202" target="_blank" rel="noopener noreferrer">+7 (999) 399-22-02</a></div></div>
-        <form id="trial-form" class="trial-form">
+        <div class="scratch-trial-head"><div class="trial-copy"><p class="eyebrow">ПЕРВЫЙ ПРОЕКТ С ПРЕПОДАВАТЕЛЕМ</p><h2 id="scratch-trial-title">Попробуйте Scratch <span>бесплатно</span></h2><p>Ребёнок познакомится с программированием и создаст первый проект.</p></div><div class="trial-contact">Напишите в WhatsApp или MAX<br /><a href="https://wa.me/79993992202" target="_blank" rel="noopener noreferrer">+7 (999) 399-22-02</a></div></div>
+        <form id="trial-form" class="trial-form" aria-labelledby="scratch-trial-title">
           <h3>Попробовать Scratch</h3><p>Первое занятие — бесплатно</p><input type="hidden" name="course" value="Scratch" />
           <label for="parent-name">Ваше имя<input id="parent-name" name="name" autocomplete="given-name" placeholder="Имя" maxlength="60" required /></label>
           <label for="contact-email">Электронная почта<input id="contact-email" name="email" type="email" autocomplete="email" placeholder="mail@example.ru" maxlength="160" required /></label>
@@ -109,5 +136,6 @@
       <a href="#prices" data-scratch-dock="prices"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-5 5h2"/></svg><span>Стоимость</span></a>
       <a href="#trial" data-scratch-dock="trial" class="dock-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 11 8-11 8Z"/><path d="M4 5v14"/></svg><span>Пробный урок</span></a>
     </nav>
+    <dialog id="scratch-project-dialog" aria-labelledby="scratch-project-dialog-title"><button type="button" class="dialog-close" aria-label="Закрыть проект">×</button><p class="eyebrow">ПРОЕКТ SCRATCH TEAM</p><h2 id="scratch-project-dialog-title">Проект Scratch</h2><p class="scratch-project-controls" id="scratch-project-controls"></p><div class="scratch-player" id="scratch-player"></div><p class="scratch-player-footer"><span>Не загрузился? Можно открыть проект на Scratch.</span><a id="scratch-project-original" href="https://scratch.mit.edu/starter-projects" target="_blank" rel="noopener noreferrer">Открыть на Scratch</a></p></dialog>
   </body>
 </html>
