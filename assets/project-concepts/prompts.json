@@ -1,0 +1,20 @@
+[
+  {
+    "name": "station",
+    "prompt": "Use case: stylized-concept. Website course project illustration for a Russian children's coding school. Create an exciting polished 3D game concept render, wide landscape composition: a floating space research station with angular modular white and purple buildings, connected bridges, glowing lime energy cores, small original block-shaped explorer robots, planet and stars behind. The level suggests restoring power and unlocking areas through logic puzzles. Rich depth, beautiful soft shadows, stylized low-poly game aesthetic, violet/cyan/lime palette, cinematic readable composition. Full bleed scene, no text, no letters, no logos, no watermark, no UI. This is concept art for a possible student project, not a screenshot of a real game.",
+    "tool": "built-in image_gen",
+    "use": "Concept illustration of a possible course project, not student work."
+  },
+  {
+    "name": "garden",
+    "prompt": "Use case: stylized-concept. Website illustration for an imaginative children's Unity game development course. Create polished cinematic low-poly 3D concept art: a magical floating archipelago above soft violet clouds, lush mint grassy islands, a little orange robot explorer, rotating stone bridges, glowing crystal, giant ancient circular portal, winding paths and small waterfalls spilling into the sky. A clever physics adventure game world. Three-quarter wide view, tangible toy-like materials, beautiful lighting, purple sky, lime greenery, peach accents. Full bleed landscape illustration, no text, no interface, no logos, no watermark. A concept illustration of a possible course project, not a real game screenshot.",
+    "tool": "built-in image_gen",
+    "use": "Concept illustration of a possible course project, not student work."
+  },
+  {
+    "name": "city",
+    "prompt": "Use case: stylized-concept. Illustration for children's coding course imagined complex game project. Create premium vibrant low-poly 3D concept art of a futuristic neon city on several levels: turquoise and violet buildings, luminous connected transport rails, small colourful delivery drones and block-shaped robots, a central factory with lime energy tubes, small hydroponic rooftop gardens, sunset coral sky. Intriguing route planning and city simulation atmosphere, cinematic isometric wide composition, depth and rich visual detail without clutter, friendly curious tone. Full bleed landscape scene, no text, no interface, no lettering, no logos or watermark. Concept illustration, not a screenshot of a real published game.",
+    "tool": "built-in image_gen",
+    "use": "Concept illustration of a possible course project, not student work."
+  }
+]

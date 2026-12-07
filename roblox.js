@@ -35,22 +35,6 @@
   window.addEventListener("resize", updateStageOrientation);
   updateStageOrientation();
   selectStage(0);
-  const videoGallery = document.getElementById("rb-video-gallery");
-  const previousVideo = document.getElementById("rb-video-prev");
-  const nextVideo = document.getElementById("rb-video-next");
-  function updateVideoArrows() {
-    previousVideo.disabled = videoGallery.scrollLeft <= 2;
-    nextVideo.disabled = videoGallery.scrollLeft + videoGallery.clientWidth >= videoGallery.scrollWidth - 2;
-  }
-  function scrollVideo(direction) {
-    const card = videoGallery.querySelector("article");
-    videoGallery.scrollBy({ left: direction * (card.getBoundingClientRect().width + 12), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }
-  previousVideo.addEventListener("click", () => scrollVideo(-1));
-  nextVideo.addEventListener("click", () => scrollVideo(1));
-  videoGallery.addEventListener("scroll", updateVideoArrows, { passive: true });
-  window.addEventListener("resize", updateVideoArrows);
-  updateVideoArrows();
   const discount = document.getElementById("roblox-discount");
   const lessons = 48;
   const rates = { individual: 1900, group: 1200 };
