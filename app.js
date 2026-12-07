@@ -1,6 +1,7 @@
 const courses = [
   {
     id: "unity",
+    page: "unity.html",
     grades: ["middle"],
     title: "Unity",
     min: 10,
@@ -50,6 +51,7 @@ const courses = [
   },
   {
     id: "ai",
+    page: "ai-programming.html",
     grades: ["middle"],
     title: "ИИ в программировании",
     min: 10,
@@ -73,6 +75,7 @@ const courses = [
   },
   {
     id: "ai-games",
+    page: "ai-games.html",
     grades: ["middle"],
     title: "Разработка игр с ИИ",
     min: 10,

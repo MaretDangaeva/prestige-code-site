@@ -174,3 +174,54 @@
   .roblox-hero .button { order: 6; }
   .rb-hero-skills { order: 7; }
 }
+
+/* Original project recordings from the school page in Tilda. */
+.rb-video-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 25px; margin-bottom: 30px; }
+.rb-video-heading .eyebrow { margin-bottom: 16px; }
+.rb-video-arrows { display: none; gap: 8px; flex-shrink: 0; }
+.rb-video-arrows button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--teal); color: white; }
+.rb-video-arrows svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rb-video-arrows button:disabled { opacity: .3; cursor: default; }
+.rb-video-gallery { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; }
+.rb-film { min-width: 0; border-radius: 26px; overflow: hidden; background: #f3edff; }
+.rb-film-feature { grid-row: 1 / 3; background: #24183d; color: white; }
+.rb-video-screen { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #24183d; }
+.rb-video-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.rb-film-copy { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 21px 24px; }
+.rb-film-copy h3 { font-size: 1.15rem; line-height: 1.3; }
+.rb-film-copy p { margin-top: 9px; font-size: .875rem; line-height: 1.5; color: #776787; }
+.rb-film-copy a { display: inline-flex; align-items: center; min-height: 34px; font-size: .75rem; color: var(--teal); font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+.rb-film-feature .rb-film-copy { padding: 28px; }
+.rb-film-feature h3 { font-size: 1.75rem; }
+.rb-film-feature p { color: #cabbdd; }
+.rb-film-feature a { color: var(--mint); }
+@media (max-width: 850px) {
+  .rb-video-heading { align-items: center; }
+  .rb-video-heading h2 { font-size: clamp(1.7rem, 3.8vw, 2.5rem); }
+  .rb-video-arrows { display: flex; }
+  .rb-video-gallery { display: flex; overflow-x: auto; gap: 12px; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: 22px; }
+  .rb-video-gallery::-webkit-scrollbar { display: none; }
+  .rb-film { flex: 0 0 78%; scroll-snap-align: start; border-radius: 22px; }
+  .rb-film-copy, .rb-film-feature .rb-film-copy { padding: 18px; }
+  .rb-film-copy h3, .rb-film-feature h3 { font-size: 1.15rem; }
+}
+@media (max-width: 560px) {
+  .rb-video-heading { gap: 15px; flex-wrap: wrap; margin-bottom: 22px; }
+  .rb-video-heading h2 { max-width: 22ch; }
+  .rb-film { flex-basis: calc(100% - 24px); }
+  .rb-film-copy p { font-size: .8125rem; }
+}
+
+.rb-video-poster { display: block; overflow: hidden; }
+.rb-video-poster > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rb-video-poster > span { position: absolute; inset: 0; display: grid; place-items: center; }
+.rb-video-poster > span::before { content: ''; position: absolute; width: 62px; height: 62px; border-radius: 50%; background: #ffffffee; box-shadow: 0 3px 20px #0003; }
+.rb-video-poster svg { position: relative; z-index: 1; width: 28px; height: 28px; margin-left: 4px; fill: var(--teal); }
+.rb-video-poster:hover > img { filter: brightness(.9); }
+.rb-film-feature { display: flex; flex-direction: column; }
+.rb-film-feature .rb-film-copy { margin-top: auto; }
+@media (max-width: 850px) { .rb-film-feature { display: block; } }
+
+.rb-film-feature .rb-video-screen { flex: 1; min-height: 320px; aspect-ratio: auto; }
+.rb-film-feature .rb-video-screen > img { position: absolute; inset: 0; }
+@media (max-width: 850px) { .rb-film-feature .rb-video-screen { min-height: 0; aspect-ratio: 16 / 9; } }

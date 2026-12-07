@@ -1,0 +1,30 @@
+{
+  "source": "https://tilda.ru/page/?pageid=70055885&projectid=6605336",
+  "block": "rec1075165036",
+  "projects": [
+    {
+      "id": "-218657127_456239036",
+      "title": "Игровой мир Roblox",
+      "embed": "https://vkvideo.ru/video_ext.php?oid=-218657127&id=456239036&color=ffffff1&hd=2&js_api=1",
+      "url": "https://vkvideo.ru/video-218657127_456239036",
+      "poster": "456239036.jpg",
+      "playback": "opens_original_player"
+    },
+    {
+      "id": "-218657127_456239037",
+      "title": "Проект в Roblox Studio",
+      "embed": "https://vkvideo.ru/video_ext.php?oid=-218657127&id=456239037&color=ffffff1&hd=2&js_api=1",
+      "url": "https://vkvideo.ru/video-218657127_456239037",
+      "poster": "456239037.jpg",
+      "playback": "opens_original_player"
+    },
+    {
+      "id": "-218657127_456239038",
+      "title": "Интерактивная локация",
+      "embed": "https://vkvideo.ru/video_ext.php?oid=-218657127&id=456239038&color=ffffff1&hd=2&js_api=1",
+      "url": "https://vkvideo.ru/video-218657127_456239038",
+      "poster": "456239038.jpg",
+      "playback": "opens_original_player"
+    }
+  ]
+}
