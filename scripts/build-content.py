@@ -6,7 +6,7 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "20261207-4"
+VERSION = "20261207-5"
 ARTICLES = json.loads((ROOT / "content/articles.json").read_text(encoding="utf-8"))
 COURSES = json.loads((ROOT / "content/lessons.json").read_text(encoding="utf-8"))
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>'
