@@ -1,0 +1,26 @@
+[
+  {
+    "id": "family-learning",
+    "prompt": "Use case: ads-marketing. Create a polished wide landscape 16:9 editorial illustration for the Russian online coding school Prestige.code, to illustrate an article for parents. No text, no writing, no logos, no lettering anywhere. Cohesive premium 3D clay and translucent acrylic illustration, soft studio shadows, warm approachable atmosphere, restrained electric purple #6034EE and acid lime #DCFF57 accents on a warm white background #FAF8FF. Strong well-composed focal subject, generous negative space around it, rounded forms with subtle tactile texture, sophisticated playful technology education visual language. Not a real classroom or student photograph. A stylized friendly mother and her school-age child sitting side by side at a rounded desk, looking at a laptop showing simple colorful coding blocks with no text. The child points to a little floating geometric rocket projection, mother listens attentively. Both are simplified fictional clay characters with natural skin tones, comfortable purple and light clothes, expressive warm but not exaggerated faces. Small leafy plant and a lime pencil cup, quiet home learning atmosphere.",
+    "file": "assets/editorial/illustrations/family-learning.png",
+    "mode": "built-in image_gen"
+  },
+  {
+    "id": "creative-workspace",
+    "prompt": "Use case: ads-marketing. Create a polished wide landscape 16:9 editorial illustration for the Russian online coding school Prestige.code, to illustrate an article for parents. No text, no writing, no logos, no lettering anywhere. Cohesive premium 3D clay and translucent acrylic illustration, soft studio shadows, warm approachable atmosphere, restrained electric purple #6034EE and acid lime #DCFF57 accents on a warm white background #FAF8FF. Strong well-composed focal subject, generous negative space around it, rounded forms with subtle tactile texture, sophisticated playful technology education visual language. Not a real classroom or student photograph. A beautifully arranged home coding workspace: a lavender laptop with a simple geometric browser and code brackets on screen, neat headphones, lime desk lamp, three orderly project folders, a small notepad with abstract shape sketches but no letters. A floating cube-built house and tiny purple robot represent creative projects. Isometric 3D view, elegant rounded off-white desk, minimal clutter, rich material detail.",
+    "file": "assets/editorial/illustrations/creative-workspace.png",
+    "mode": "built-in image_gen"
+  },
+  {
+    "id": "project-journey",
+    "prompt": "Use case: ads-marketing. Create a polished wide landscape 16:9 editorial illustration for the Russian online coding school Prestige.code, to illustrate an article for parents. No text, no writing, no logos, no lettering anywhere. Cohesive premium 3D clay and translucent acrylic illustration, soft studio shadows, warm approachable atmosphere, restrained electric purple #6034EE and acid lime #DCFF57 accents on a warm white background #FAF8FF. Strong well-composed focal subject, generous negative space around it, rounded forms with subtle tactile texture, sophisticated playful technology education visual language. Not a real classroom or student photograph. A creative learning journey visualized as three wide rounded white steps rising from left to right. First step has a pencil and simple colored building blocks, middle step has a miniature interactive app window and geometric rover, last step has a beautiful tiny island with purple portal and a well-crafted project portfolio folder. Lime path connects the steps, a magnifying glass and small checkmark tokens imply reflection and progress without awards or claims. Balanced premium 3D illustration.",
+    "file": "assets/editorial/illustrations/project-journey.png",
+    "mode": "built-in image_gen"
+  },
+  {
+    "id": "ai-creative-lab",
+    "prompt": "Use case: ads-marketing. Create a polished wide landscape 16:9 editorial illustration for the Russian online coding school Prestige.code, to illustrate an article for parents. No text, no writing, no logos, no lettering anywhere. Cohesive premium 3D clay and translucent acrylic illustration, soft studio shadows, warm approachable atmosphere, restrained electric purple #6034EE and acid lime #DCFF57 accents on a warm white background #FAF8FF. Strong well-composed focal subject, generous negative space around it, rounded forms with subtle tactile texture, sophisticated playful technology education visual language. Not a real classroom or student photograph. A luminous creative AI workshop on a rounded white tabletop: translucent purple prism transforms a small lime idea spark into three distinct floating cards: a gorgeous stylized landscape picture, a short video storyboard strip without text, and a tiny code window with only geometric brackets. A friendly small purple robot assistant holds a pencil beside the composition. Celebrate human creativity and choosing tools, no brain icon, no humanoid chrome robot, no fake interface text.",
+    "file": "assets/editorial/illustrations/ai-creative-lab.png",
+    "mode": "built-in image_gen"
+  }
+]

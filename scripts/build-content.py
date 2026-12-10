@@ -4,9 +4,11 @@ import math
 import re
 from html import escape
 from pathlib import Path
+from site_footer import FOOTER, STYLE_VERSION
+from blog_images import article_image
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "20261207-5"
+VERSION = STYLE_VERSION
 ARTICLES = json.loads((ROOT / "content/articles.json").read_text(encoding="utf-8"))
 COURSES = json.loads((ROOT / "content/lessons.json").read_text(encoding="utf-8"))
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>'
@@ -27,7 +29,7 @@ def header():
 def footer(active):
     entries = [('index.html', 'Главная'), ('free-courses.html', 'Уроки'), ('blog.html', 'Блог'), ('index.html#trial', 'Пробный урок')]
     dock = ''.join(f'<a href="{href}"'+(' aria-current="page"' if i == active else '')+(' class="dock-cta"' if i == 3 else '')+f'><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[i]}</svg><span>{label}</span></a>' for i, (href, label) in enumerate(entries))
-    return f'''<footer class="scratch-footer wrap"><a class="brand" href="index.html"><img class="brand-mark" src="assets/logo-mark.svg" alt="" width="40" height="40"/><span>prestige<span class="brand-code">.code</span></span></a><div><a href="index.html#courses">Все курсы</a><a href="free-courses.html">Бесплатные уроки</a><a href="blog.html">Блог</a><a href="privacy.html">Политика обработки данных</a></div><span>© 2026 Prestige.code</span></footer><nav class="mobile-dock" aria-label="Основные разделы">{dock}</nav>'''
+    return FOOTER + f'<nav class="mobile-dock" aria-label="Основные разделы">{dock}</nav>'
 
 
 def page(filename, title, description, body, active=2, extra_class=''):
@@ -46,7 +48,8 @@ def minutes(article):
 
 
 def article_card(article, featured=False):
-    return f'''<article class="journal-card{' journal-featured' if featured else ''}" data-category="{escape(article['category'])}" data-search="{escape(article['title']+' '+article['intro'], quote=True)}"><a href="blog-{article['slug']}.html"><div class="journal-cover"><img src="assets/editorial/{article['slug']}.svg" alt="" width="640" height="380" loading="lazy"/></div><div class="journal-card-copy"><div class="journal-meta"><span>{article['category']}</span><small>{minutes(article)} мин чтения</small></div><h2>{article['title']}</h2><p>{article['intro']}</p><span class="journal-read">Читать статью {ARROW}</span></div></a></article>'''
+    image, alt = article_image(article)
+    return f'''<article class="journal-card{' journal-featured' if featured else ''}" data-category="{escape(article['category'])}" data-search="{escape(article['title']+' '+article['intro'], quote=True)}"><a href="blog-{article['slug']}.html"><div class="journal-cover"><img src="{image}" alt="{escape(alt)}" width="1672" height="941" loading="lazy"/></div><div class="journal-card-copy"><div class="journal-meta"><span>{article['category']}</span><small>{minutes(article)} мин чтения</small></div><h2>{article['title']}</h2><p>{article['intro']}</p><span class="journal-read">Читать статью {ARROW}</span></div></a></article>'''
 
 
 def build_art():
@@ -71,8 +74,9 @@ def build_blog():
         toc = ''.join(f'<a href="#part-{j+1}"><span>0{j+1}</span>{escape(title)}</a>' for j, (title, _) in enumerate(article['sections']))
         sections = ''.join(f'<section id="part-{j+1}"><h2>{escape(title)}</h2>'+''.join('<p>'+escape(p)+'</p>' for p in paragraphs)+'</section>' for j, (title, paragraphs) in enumerate(article['sections']))
         next_article = ARTICLES[(i + 1) % len(ARTICLES)]
+        image, image_alt = article_image(article)
         body = breadcrumbs([('blog.html', 'Блог'), (None, article['category'])])
-        body += f'''<article class="parent-article wrap"><header class="article-heading theme-{article['theme']}"><div class="journal-meta"><span>{article['category']}</span><small>{minutes(article)} мин чтения · Материал Prestige.code</small></div><h1>{article['title']}</h1><p>{article['intro']}</p></header><div class="article-layout"><aside class="article-rail"><details class="article-contents" open><summary>В этой статье</summary><nav aria-label="Содержание статьи">{toc}</nav></details><a class="article-rail-link" href="free-courses.html">Попробовать бесплатно {ARROW}</a></aside><div class="article-prose">{sections}<aside class="article-takeaway"><span>МОЖНО ПОПРОБОВАТЬ СЕГОДНЯ</span><p>{article['takeaway']}</p><a href="{article['link']}">{article['linktext']} {ARROW}</a></aside><a class="article-next" href="blog-{next_article['slug']}.html"><small>ЧИТАТЬ ДАЛЬШЕ</small><b>{next_article['title']}</b>{ARROW}</a></div></div></article>'''
+        body += f'''<article class="parent-article wrap"><header class="article-heading theme-{article['theme']}"><div class="journal-meta"><span>{article['category']}</span><small>{minutes(article)} мин чтения · Материал Prestige.code</small></div><h1>{article['title']}</h1><p>{article['intro']}</p></header><figure class="article-illustration"><img src="{image}" alt="{escape(image_alt)}" width="1672" height="941"/></figure><div class="article-layout"><aside class="article-rail"><details class="article-contents" open><summary>В этой статье</summary><nav aria-label="Содержание статьи">{toc}</nav></details><a class="article-rail-link" href="free-courses.html">Попробовать бесплатно {ARROW}</a></aside><div class="article-prose">{sections}<aside class="article-takeaway"><span>МОЖНО ПОПРОБОВАТЬ СЕГОДНЯ</span><p>{article['takeaway']}</p><a href="{article['link']}">{article['linktext']} {ARROW}</a></aside><a class="article-next" href="blog-{next_article['slug']}.html"><small>ЧИТАТЬ ДАЛЬШЕ</small><b>{next_article['title']}</b>{ARROW}</a></div></div></article>'''
         page('blog-'+article['slug']+'.html', article['title'], article['intro'], body, extra_class='article-page')
 
 

@@ -58,6 +58,8 @@
 .article-heading { padding:44px 48px; border-radius:32px; }
 .article-heading h1 { max-width:25ch; margin-top:22px; font-size:clamp(2.2rem,4vw,3.65rem); line-height:1.12; letter-spacing:-.05em; }
 .article-heading > p { max-width:72ch; margin-top:25px; color:#776681; font-size:1rem; line-height:1.75; }
+.article-illustration { margin:24px 0 0; border-radius:30px; overflow:hidden; background:#f1eafa; }
+.article-illustration img { width:100%; height:auto; max-height:540px; object-fit:cover; }
 .article-layout { display:grid; grid-template-columns:260px minmax(0,1fr); align-items:start; gap:70px; padding-block:50px 65px; }
 .article-rail { position:sticky; top:120px; min-width:0; }
 .article-contents { padding:22px; border-radius:22px; background:#f0eaf8; }

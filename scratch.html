@@ -7,9 +7,10 @@
     <title>Scratch для детей — курс из 32 занятий | Prestige.code</title>
     <meta name="description" content="Курс Scratch для детей от 7 лет и учеников 1–4 классов. Создаём анимации, истории и игры. 32 занятия онлайн, индивидуально или в группе до 10 детей. Первый проект — на бесплатном пробном уроке." />
     <link rel="icon" href="assets/favicon.svg?v=20261206-12" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=20261206-12" />
+    <link rel="stylesheet" href="style.css?v=20261210-2" />
     <link rel="stylesheet" href="scratch.css?v=20261206-12" />
-    <script src="enquiry.js?v=20261206-12" defer></script>
+    <script src="enquiry-config.js?v=20261207-8" defer></script>
+    <script src="enquiry.js?v=20261207-8" defer></script>
     <script src="scratch.js?v=20261206-12" defer></script>
   </head>
   <body class="scratch-page has-mobile-dock">
@@ -96,7 +97,7 @@
 
       <section class="trial wrap scratch-trial" id="trial">
         <div class="scratch-trial-head"><div class="trial-copy"><p class="eyebrow">ПЕРВЫЙ ПРОЕКТ С ПРЕПОДАВАТЕЛЕМ</p><h2 id="scratch-trial-title">Попробуйте Scratch <span>бесплатно</span></h2><p>Ребёнок познакомится с программированием и создаст первый проект.</p></div><div class="trial-contact">Напишите в WhatsApp или MAX<br /><a href="https://wa.me/79993992202" target="_blank" rel="noopener noreferrer">+7 (999) 399-22-02</a></div></div>
-        <form id="trial-form" class="trial-form" aria-labelledby="scratch-trial-title">
+        <form method="post" id="trial-form" class="trial-form" aria-labelledby="scratch-trial-title">
           <h3>Попробовать Scratch</h3><p>Первое занятие — бесплатно</p><input type="hidden" name="course" value="Scratch" />
           <label for="parent-name">Ваше имя<input id="parent-name" name="name" autocomplete="given-name" placeholder="Имя" maxlength="60" required /></label>
           <label for="contact-email">Электронная почта<input id="contact-email" name="email" type="email" autocomplete="email" placeholder="mail@example.ru" maxlength="160" required /></label>
@@ -105,11 +106,63 @@
           <label for="scratch-format">Формат занятий<span class="select-wrap"><select id="scratch-format" name="format"><option value="help">Помогите выбрать</option><option value="individual">Индивидуально</option><option value="group">В группе</option></select></span></label>
           <button class="button form-submit" type="submit" aria-describedby="form-consent" disabled>Записаться бесплатно</button>
           <p class="form-consent" id="form-consent">Нажимая «Записаться бесплатно», вы соглашаетесь с <a href="privacy.html" target="_blank" rel="noopener noreferrer">политикой обработки персональных данных</a>.</p>
-          <p class="form-status" id="form-status" role="status" hidden>Запись через форму скоро откроется.</p>
+          <p class="form-status" id="form-status" role="status" hidden></p>
         </form>
       </section>
     </main>
-    <footer class="scratch-footer wrap"><a class="brand" href="index.html"><img class="brand-mark" src="assets/logo-mark.svg" alt="" width="40" height="40" /><span>prestige<span class="brand-code">.code</span></span></a><div><a href="index.html#courses">Все курсы</a><a href="free-scratch.html">Бесплатный мини-курс Scratch</a><a href="blog.html">Блог для родителей</a><a href="privacy.html">Политика обработки данных</a></div><span>© 2026 Prestige.code</span></footer>
+    <footer class="footer site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand footer-brand" href="index.html" aria-label="Prestige.code — на главную">
+          <img class="brand-mark" src="assets/logo-mark.svg" alt="" width="44" height="44" />
+          <span>prestige<span class="brand-code">.code</span></span>
+        </a>
+        <p>Из любопытства — в творчество.<br />Из первой строчки — в целый мир.</p>
+      </div>
+      <div>
+        <h3>Познакомимся</h3>
+        <a href="index.html#about">О школе</a>
+        <a href="index.html#how">Как учимся</a>
+        <a href="free-courses.html">Бесплатные курсы</a>
+        <a href="blog.html">Блог</a>
+        <a href="index.html#faq">Частые вопросы</a>
+      </div>
+      <div>
+        <h3>Наши курсы</h3>
+        <a href="scratch.html">Scratch</a>
+        <a href="minecraft.html">Minecraft</a>
+        <a href="roblox.html">Roblox Studio</a>
+        <a href="unity.html">Unity</a>
+        <a href="ai-programming.html">ИИ в программировании</a>
+        <a href="ai-games.html">Разработка игр с ИИ</a>
+      </div>
+      <div>
+        <h3>Всегда на связи</h3>
+        <a class="footer-phone" href="https://wa.me/79993992202" target="_blank" rel="noopener noreferrer">WhatsApp · +7 (999) 399-22-02</a>
+        <nav class="footer-socials" aria-label="Социальные сети школы">
+          <a href="https://t.me/prestigecodeschool" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-4 18-6-5-4 3 1-6L21 3ZM8 13l9-7M3 10l18-7-10 13-3-3-5-3Z" /></svg>
+            <span>Telegram</span>
+          </a>
+          <a href="https://www.instagram.com/prestigecodeschool/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" class="social-dot" /></svg>
+            <span>Instagram</span>
+          </a>
+          <a href="https://m.vk.ru/prestigecode" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7c1 6 4 10 9 10V7m0 7c3-1 5-4 7-7m-7 6c4 0 6 2 9 4" /></svg>
+            <span>VK</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Prestige.code</span>
+      <a href="privacy.html">Политика обработки данных</a>
+      <a href="index.html#trial">Начать с пробного урока</a>
+    </div>
+  </div>
+</footer>
     <nav class="mobile-dock" aria-label="Навигация по курсу">
       <a href="#scratch-main" data-scratch-dock="scratch-main" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z" /></svg><span>О курсе</span></a>
       <a href="#program" data-scratch-dock="program"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Программа</span></a>
