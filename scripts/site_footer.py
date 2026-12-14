@@ -1,6 +1,7 @@
 """Keep the shared footer embedded in every public page, including without JavaScript."""
 from pathlib import Path
 import re
+from site_metrics import with_metrics
 
 ROOT = Path(__file__).resolve().parents[1]
 STYLE_VERSION = '20261214-5'
@@ -22,6 +23,7 @@ def sync_footers():
             html = html.replace('</main>', '</main>\n    ' + FOOTER, 1)
         else:
             raise ValueError(f'{path.name}: expected one site footer, found {count}')
+        html = with_metrics(html)
         html = re.sub(r'href="style\.css(?:\?[^"\s]*)?"', f'href="style.css?v={STYLE_VERSION}"', html)
         if html != original:
             path.write_text(html, encoding='utf-8', newline='')

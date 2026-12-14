@@ -8,6 +8,8 @@ var COURSES = ['Помогите выбрать','Unity','Minecraft','ИИ в п
 var WEBSITE = 'https://prestige-code.ru';
 var SPREADSHEET_ID = '11GS8W58_9e7jgoXTRkM2glg8rroITDySr4kNomgRpAY';
 var MAX_ATTEMPTS = 12;
+var ATTRIBUTION = ['source','utm_source','utm_medium','utm_campaign','utm_content','utm_term','landing_page','referrer_host'];
+HEADERS = HEADERS.concat(['Источник','UTM source','UTM medium','Кампания','Объявление / ссылка','Ключевое слово','Первая страница','Сайт перехода']);
 
 function properties_() { return PropertiesService.getScriptProperties(); }
 function sheet_() {
@@ -47,6 +49,11 @@ function validate_(input) {
   if (data.contact.length>80 || (!phone && !handle) || COURSES.indexOf(data.course)<0) throw new Error('INVALID');
   if (!/^\/(?:prestige-code(?:-site)?\/)?(?:index\.html|scratch\.html|minecraft\.html|roblox\.html|unity\.html|ai-programming\.html|ai-games\.html)?$/.test(data.page)) throw new Error('INVALID');
   data.page=data.page.replace(/^\/prestige-code(?:-site)?\//,'/');
+  ATTRIBUTION.forEach(function(key) {
+    var value=input[key] == null ? '' : input[key];
+    if (typeof value !== 'string' || value.length>(key==='landing_page' ? 240 : 160) || /[\x00-\x1f\x7f]/.test(value)) throw new Error('INVALID');
+    data[key]=value;
+  });
   return data;
 }
 
@@ -70,6 +77,7 @@ function doPost(event) {
     row=Math.max(HEADER_ROW+1,sheet.getLastRow()+1);
     if (row>sheet.getMaxRows()) sheet.insertRowsAfter(sheet.getMaxRows(),100);
     var values=[now,literal_(data.name),literal_(data.email),METHODS[data.method],literal_(data.contact),data.course,FORMATS[data.format],'Новая','Ожидает',WEBSITE+data.page,data.requestId,0,now,'','',now,hash_(data.receipt)];
+    values=values.concat(ATTRIBUTION.map(function(key) { return literal_(data[key]); }));
     sheet.getRange(row,START_COLUMN,1,HEADERS.length).setValues([values]);
     sheet.getRange(row,2).setNumberFormat('dd.MM.yyyy HH:mm');
     sheet.getRange(row,17).setNumberFormat('dd.MM.yyyy HH:mm');
@@ -120,6 +128,9 @@ function deliverTelegram_(sheet,row) {
   try {
     if (!chatId) throw new Error('TG_CONFIG');
     var message=['Новая заявка Prestige.code','ID: '+values[10],'Дата: '+Utilities.formatDate(new Date(values[0]),'Europe/Moscow','dd.MM.yyyy HH:mm'),'Имя: '+text_(values[1]),'Почта: '+text_(values[2]),'Как связаться: '+values[3],'Контакт: '+text_(values[4]),'Курс: '+values[5],'Формат: '+values[6],'Страница: '+values[9]].join('\n');
+    message+='\nИсточник: '+text_(values[17] || 'direct_or_unknown');
+    if (values[20]) message+='\nКампания: '+text_(values[20]);
+    if (values[21]) message+='\nОбъявление / ссылка: '+text_(values[21]);
     var result=telegram_('sendMessage',{chat_id:chatId,text:message,link_preview_options:{is_disabled:true}});
     sheet.getRange(row,10).setValue('Отправлено');
     sheet.getRange(row,13,1,4).setValues([[attempts+1,'',String(result.message_id),'']]);

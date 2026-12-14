@@ -5,6 +5,7 @@ import re
 from html import escape
 from pathlib import Path
 from site_footer import FOOTER, STYLE_VERSION
+from site_metrics import with_metrics
 from blog_images import article_image
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,7 +36,7 @@ def footer(active):
 def page(filename, title, description, body, active=2, extra_class=''):
     html = f'''<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/><meta name="theme-color" content="#6034ee"/><title>{escape(title)} | Prestige.code</title><meta name="description" content="{escape(description, quote=True)}"/><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/><link rel="stylesheet" href="style.css?v={VERSION}"/><link rel="stylesheet" href="scratch.css?v={VERSION}"/><link rel="stylesheet" href="content-pages.css?v={VERSION}"/><script src="content-pages.js?v={VERSION}" defer></script></head><body class="content-page has-mobile-dock {extra_class}">{header()}<main id="content-main">{body}</main>{footer(active)}</body></html>'''
-    (ROOT / filename).write_text(html, encoding="utf-8")
+    (ROOT / filename).write_text(with_metrics(html), encoding="utf-8")
 
 
 def breadcrumbs(items):

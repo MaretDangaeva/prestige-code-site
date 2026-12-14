@@ -1,6 +1,7 @@
 (() => {
   const form = document.getElementById('trial-form');
   if (!form) return;
+  form.querySelectorAll('input, textarea').forEach(input => input.classList.add('ym-disable-keys'));
   const contactField = document.getElementById('contact-value');
   const contactLabel = document.getElementById('contact-label');
   const status = document.getElementById('form-status');
@@ -61,6 +62,10 @@
       course:String(data.get('course') || 'Помогите выбрать'), format:String(data.get('format') || 'help'),
       page:location.pathname, requestId:request.id, receipt:request.receipt, consent:'yes', website:trap.value,
     });
+    const visit = window.PRESTIGE_VISIT || {};
+    ['source','utm_source','utm_medium','utm_campaign','utm_content','utm_term','landing_page','referrer_host'].forEach(key => {
+      payload.set(key, String(visit[key] || '').slice(0, key === 'landing_page' ? 240 : 160));
+    });
     pending = true;
     const controls = [...form.elements].map(element => [element, element.disabled]);
     controls.forEach(([element]) => { element.disabled = true; });
@@ -75,6 +80,11 @@
         result = await response.json();
         if (!response.ok || result?.ok !== true || result.accepted !== true || result.id !== request.id) throw new Error('NOT_CONFIRMED');
       } finally { clearTimeout(timeout); }
+      try {
+        window.ym?.(115082305, 'reachGoal', 'lead_success', {
+          course:payload.get('course'), format:payload.get('format'), page:location.pathname, source:payload.get('source'),
+        });
+      } catch { /* Analytics must never interrupt a confirmed application. */ }
       form.reset(); request = null; updateContactMethod(false);
       show('Заявка принята! Мы свяжемся с вами выбранным способом.', 'success');
     } catch {

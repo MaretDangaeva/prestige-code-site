@@ -40,6 +40,11 @@ if (!preg_match('/\A[a-f0-9]{32}\z/', $data['requestId']) || !preg_match('/\A[a-
     reply(400, ['ok' => false, 'code' => 'INVALID']);
 }
 if ($data['website'] !== '' || $data['consent'] !== 'yes') reply(400, ['ok' => false, 'code' => 'INVALID']);
+foreach (['source', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'landing_page', 'referrer_host'] as $key) {
+    $value = $input[$key] ?? '';
+    if (!is_string($value) || strlen($value) > 960 || preg_match('/[\x00-\x1f\x7f]/', $value)) reply(400, ['ok' => false, 'code' => 'INVALID']);
+    $data[$key] = $value;
+}
 if (!function_exists('curl_init')) reply(503, ['ok' => false, 'code' => 'NOT_CONFIGURED']);
 
 $body = '';

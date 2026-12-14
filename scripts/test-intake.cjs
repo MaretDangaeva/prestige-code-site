@@ -56,6 +56,11 @@ function checkBackend() {
   assert.equal(b.rows[5][9], 'Отправлено');
   assert.equal(b.rows[5][10], 'https://prestige-code.ru/scratch.html');
   assert.equal(b.rows[5][17].length, 64);
+  const attributed = backend();
+  assert.equal(attributed.post({ ...attributed.payload, source:'instagram', utm_source:'instagram', utm_campaign:'winter', utm_content:'=test' }).accepted, true);
+  assert.equal(attributed.rows[5][18], 'instagram');
+  assert.equal(attributed.rows[5][21], 'winter');
+  assert.equal(attributed.rows[5][22], "'=test", 'Attribution must not inject sheet formulas');
   assert.equal(b.post().accepted, true);
   assert.equal(b.rows.length, 6, 'Retry must not create another row');
   assert.equal(b.telegramCalls, 1, 'Retry must not resend a confirmed Telegram message');
@@ -95,7 +100,10 @@ async function checkFrontend() {
     const html = fs.readFileSync(path.join(root, page + '.html'), 'utf8');
     assert.match(html, /enquiry-config\.js.*[\s\S]*enquiry\.js/);
     const dom = new JSDOM(html, { url: 'https://prestige-code.ru/' + page + '.html', runScripts: 'outside-only' });
-    const w = dom.window, form = w.document.getElementById('trial-form'), calls = [];
+    const w = dom.window, form = w.document.getElementById('trial-form'), calls = [], goals = [];
+    w.ym = (...args) => goals.push(args);
+    w.PRESTIGE_VISIT = {source:'vk', utm_source:'vk', utm_campaign:'winter'};
+    assert.equal(form.querySelector('[name=format]').tagName, 'SELECT', 'Every form needs a visible format selector');
     w.PRESTIGE_ENQUIRY = { endpoint: '/api/enquiry.php' };
     let accepted = false;
     w.fetch = async (url, options) => {
@@ -114,6 +122,7 @@ async function checkFrontend() {
     };
     submit();
     assert.equal(calls.length, 0, 'Invalid empty forms must not send');
+    assert.equal(goals.length, 0);
     const name = w.document.getElementById('parent-name');
     name.value = 'Тест'; name.dispatchEvent(new w.Event('input', { bubbles: true }));
     form.querySelector('[name=email]').value = 'test@example.com';
@@ -126,11 +135,19 @@ async function checkFrontend() {
     await settled();
     assert.equal(w.document.getElementById('form-status').dataset.state, 'error', 'An unconfirmed response must never show success');
     assert.equal(name.value, 'Тест', 'A failed request must retain input');
+    assert.equal(goals.length, 0, 'Unconfirmed applications must not fire analytics goals');
     const id = calls[0].get('requestId');
     accepted = true; submit();
     await settled();
     assert.equal(calls[1].get('requestId'), id, 'Retry must reuse the request ID');
     assert.equal(calls[1].get('page'), '/' + page + '.html');
+    assert.equal(calls[1].get('format'), 'group');
+    assert.equal(calls[1].get('utm_source'), 'vk');
+    assert.equal(goals.length, 1);
+    assert.equal(goals[0][0], 115082305);
+    assert.equal(goals[0][2], 'lead_success');
+    assert.deepEqual(Object.keys(goals[0][3]).sort(), ['course','format','page','source']);
+    assert.ok(form.querySelector('#parent-name').classList.contains('ym-disable-keys'));
     assert.equal(w.document.getElementById('form-status').dataset.state, 'success');
     assert.equal(name.value, '');
     assert.ok(!form.querySelector('[type=submit]').disabled);
