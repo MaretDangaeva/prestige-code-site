@@ -1,4 +1,4 @@
-"""Editorial illustration mapping shared by blog cards and article pages."""
+"""Illustration mapping for individual article pages; catalog covers use SVG."""
 ARTICLE_IMAGES = {
     'choose-course': ('family-learning', 'Ребёнок обсуждает свой проект со взрослым'),
     'first-lesson': ('creative-workspace', 'Подготовленное рабочее место для онлайн-занятия'),

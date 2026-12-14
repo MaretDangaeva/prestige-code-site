@@ -48,8 +48,7 @@ def minutes(article):
 
 
 def article_card(article, featured=False):
-    image, alt = article_image(article)
-    return f'''<article class="journal-card{' journal-featured' if featured else ''}" data-category="{escape(article['category'])}" data-search="{escape(article['title']+' '+article['intro'], quote=True)}"><a href="blog-{article['slug']}.html"><div class="journal-cover"><img src="{image}" alt="{escape(alt)}" width="1672" height="941" loading="lazy"/></div><div class="journal-card-copy"><div class="journal-meta"><span>{article['category']}</span><small>{minutes(article)} мин чтения</small></div><h2>{article['title']}</h2><p>{article['intro']}</p><span class="journal-read">Читать статью {ARROW}</span></div></a></article>'''
+    return f'''<article class="journal-card{' journal-featured' if featured else ''}" data-category="{escape(article['category'])}" data-search="{escape(article['title']+' '+article['intro'], quote=True)}"><a href="blog-{article['slug']}.html"><div class="journal-cover"><img src="assets/editorial/{article['slug']}.svg" alt="" width="640" height="380" loading="lazy"/></div><div class="journal-card-copy"><div class="journal-meta"><span>{article['category']}</span><small>{minutes(article)} мин чтения</small></div><h2>{article['title']}</h2><p>{article['intro']}</p><span class="journal-read">Читать статью {ARROW}</span></div></a></article>'''
 
 
 def build_art():
