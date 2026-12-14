@@ -354,7 +354,6 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 [
   [".about", "{ }", "object-code"],
   [".courses-section > .wrap", "✳", "object-star"],
-  [".blog", "&lt;/&gt;", "object-code"],
 ].forEach(([selector, symbol, className]) => {
   const section = document.querySelector(selector);
   if (!section) return;
