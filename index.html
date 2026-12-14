@@ -17,10 +17,10 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css?v=20261210-2" />
+    <link rel="stylesheet" href="style.css?v=20261214-4" />
     <script src="enquiry-config.js?v=20261207-8" defer></script>
     <script src="enquiry.js?v=20261207-8" defer></script>
-    <script src="app.js?v=20261207-3" defer></script>
+    <script src="app.js?v=20261214-4" defer></script>
   </head>
   <body class="has-mobile-dock">
     <a class="skip" href="#main">Перейти к содержимому</a>
@@ -206,55 +206,23 @@
         </div>
       </section>
 
-      <section class="how wrap section" id="how">
-        <div class="section-heading">
-          <div>
-            <h2>
-              Как проходят <span class="text-teal">занятия</span>
-            </h2>
-          </div>
-          <div class="format-tabs" role="tablist" aria-label="Формат обучения">
-            <button
-              id="tab-individual"
-              role="tab"
-              aria-selected="true"
-              aria-controls="format-panel"
-              data-format="individual"
-            >
-              Индивидуально</button
-            ><button
-              id="tab-group"
-              role="tab"
-              aria-selected="false"
-              aria-controls="format-panel"
-              data-format="group"
-              tabindex="-1"
-            >
-              В группе
-            </button>
-          </div>
-        </div>
-        <div class="lesson-layout">
-          <div class="lesson-visual" aria-label="Пишем код и создаём свой проект">
-            <div class="lesson-window-bar"><span aria-hidden="true">● ● ●</span><span>Ваша мастерская проектов</span></div>
-            <div class="lesson-board">
-              <div class="lesson-code-panel">
-                <span class="code-panel-label">Пишем код</span>
-                <pre><span>project</span> = []
-project.append(<b>"Идея"</b>)
-project.append(<b>"Код"</b>)
-print(<b>"Готово!"</b>)</pre>
-              </div>
-              <div class="lesson-project-card">
-                <img src="assets/logo-mark.svg" alt="" width="56" height="56" loading="lazy" />
-                <span>Мой проект</span>
-                <strong>Получилось!</strong>
-                <div class="project-preview-bars" aria-hidden="true"><i></i><i></i><i></i></div>
-              </div>
-              <span class="lesson-support">Есть вопрос? Разберём вместе.</span>
-            </div>
-          </div>
-          <div id="format-panel" class="format-panel" role="tabpanel" aria-labelledby="tab-individual" tabindex="0"></div>
+      <section class="how wrap section" id="how" aria-labelledby="how-title">
+        <div class="section-heading"><h2 id="how-title">Как проходят <span class="text-teal">занятия</span></h2></div>
+        <div class="learning-formats">
+          <article class="format-option format-option-group">
+            <div class="format-option-top"><span class="format-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="11" cy="10" r="4"/><circle cx="23" cy="11" r="3"/><path d="M3 26v-3a8 8 0 0 1 16 0v3m2-9a7 7 0 0 1 8 7v2"/></svg></span><span class="format-size">До 10 детей</span></div>
+            <h3>В группе</h3><p>Обсуждаем идеи, пишем код и учимся находить решения вместе.</p>
+            <ul><li>Занятия 2 раза в неделю</li><li>Практика и помощь преподавателя</li><li>Собственные проекты по программе курса</li></ul>
+            <div class="format-option-price"><strong>900 ₽</strong><span>за занятие с ребёнка</span></div>
+            <a class="button" href="#trial" data-home-format="group">Попробовать бесплатно</a>
+          </article>
+          <article class="format-option format-option-individual">
+            <div class="format-option-top"><span class="format-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="10" r="5"/><path d="M5 28v-4a11 11 0 0 1 22 0v4"/></svg></span><span class="format-size">Свой темп</span></div>
+            <h3>Индивидуально</h3><p>Больше времени на вопросы, личные интересы и сложные темы.</p>
+            <ul><li>55 минут с преподавателем</li><li>Задания под уровень ребёнка</li><li>Обратная связь по каждому проекту</li></ul>
+            <div class="format-option-price"><strong>1 900 ₽</strong><span>за занятие</span></div>
+            <a class="button" href="#trial" data-home-format="individual">Попробовать бесплатно</a>
+          </article>
         </div>
         <div class="learning-steps">
           <article><span aria-hidden="true">{ }</span><div><h3>Разбираем тему</h3><p>На понятных примерах.</p></div></article>
@@ -620,7 +588,7 @@ print(<b>"Готово!"</b>)</pre>
         <h3>Всегда на связи</h3>
         <a class="footer-phone" href="https://wa.me/79993992202" target="_blank" rel="noopener noreferrer">WhatsApp · +7 (999) 399-22-02</a>
         <nav class="footer-socials" aria-label="Социальные сети школы">
-          <a href="https://t.me/prestigecodeschool" target="_blank" rel="noopener noreferrer">
+          <a href="https://t.me/prestigecodee" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-4 18-6-5-4 3 1-6L21 3ZM8 13l9-7M3 10l18-7-10 13-3-3-5-3Z" /></svg>
             <span>Telegram</span>
           </a>

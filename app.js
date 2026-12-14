@@ -150,16 +150,14 @@ const courses = [
 ];
 
 function courseAction(course) {
-  const tag = course.page ? "a" : "button";
-  const target = course.page ? `href="${course.page}"` : `data-course="${course.id}"`;
-  return `<${tag} class="button" ${target} aria-label="Программа курса ${course.title}"><span class="course-button-label">Смотреть программу</span><span class="course-button-short">Программа ↗</span></${tag}>`;
+  return `<span class="button" aria-hidden="true"><span class="course-button-label">Смотреть программу</span><span class="course-button-short">Программа ↗</span></span>`;
 }
 
 const grid = document.getElementById("course-grid");
 grid.innerHTML = courses
   .map(
     (c) =>
-      `<article class="course-card ${c.className}" id="course-${c.id}" data-id="${c.id}" tabindex="-1"><div class="course-meta"><span>${c.age}</span>${c.isNew ? '<span class="new-badge">Новое направление</span>' : ""}</div><div class="course-visual" aria-hidden="true">${c.image ? `<img src="assets/${c.image}" alt="" loading="lazy">` : c.gamepad ? '<div class="gamepad"><span>✳</span></div>' : `<span class="ai-glyph">${c.glyph}</span>`}</div><div class="course-content"><h3>${c.title.replace("программировании", "программи&shy;ровании")}</h3><p class="course-description">${c.description}</p><p class="course-summary">${c.summary}</p><div class="course-tags">${c.tags.map((t) => `<span>${t}</span>`).join("")}</div>${courseAction(c)}</div></article>`,
+      `<a class="course-card ${c.className}" href="${c.page}" id="course-${c.id}" data-id="${c.id}" aria-labelledby="course-title-${c.id}"><div class="course-meta"><span>${c.age}</span>${c.isNew ? '<span class="new-badge">Новое направление</span>' : ""}</div><div class="course-visual" aria-hidden="true">${c.image ? `<img src="assets/${c.image}" alt="" loading="lazy">` : c.gamepad ? '<div class="gamepad"><span>✳</span></div>' : `<span class="ai-glyph">${c.glyph}</span>`}</div><div class="course-content"><h3 id="course-title-${c.id}">${c.title.replace("программировании", "программи&shy;ровании")}</h3><p class="course-description">${c.description}</p><p class="course-summary">${c.summary}</p><div class="course-tags">${c.tags.map((t) => `<span>${t}</span>`).join("")}</div>${courseAction(c)}</div></a>`,
   )
   .join("");
 
@@ -225,53 +223,14 @@ dialog.addEventListener("close", () => {
   focusTarget?.focus({ preventScroll: true });
 });
 
-const formats = {
-  individual: {
-    title: "Индивидуальный формат",
-    text: "Свой темп, вопросы без стеснения и практика на каждом уроке.",
-    points: [
-      "55 минут онлайн",
-      "Программа под уровень ребёнка",
-      "Свой проект и обратная связь",
-    ],
-  },
-  group: {
-    title: "Учимся вместе",
-    text: "Обсуждаем идеи, пишем код и показываем друг другу свои проекты.",
-    points: [
-      "До 10 учеников в группе",
-      "Преподаватель помогает каждому",
-      "Расписание подбираем при записи",
-    ],
-  },
-};
-const tabs = [...document.querySelectorAll("[data-format]")];
-function selectFormat(tab) {
-  tabs.forEach((t) => {
-    const active = t === tab;
-    t.setAttribute("aria-selected", String(active));
-    t.tabIndex = active ? 0 : -1;
-  });
-  const data = formats[tab.dataset.format];
-  const panel = document.getElementById("format-panel");
-  panel.setAttribute("aria-labelledby", tab.id);
-  panel.innerHTML = `<h3>${data.title}</h3><p>${data.text}</p><ul>${data.points.map((p) => `<li>${p}</li>`).join("")}</ul><a href="#trial" class="button button-mint">На пробный урок</a>`;
-}
-tabs.forEach((tab, i) => {
-  tab.addEventListener("click", () => selectFormat(tab));
-  tab.addEventListener("keydown", (e) => {
-    let index;
-    if (e.key === "ArrowRight") index = (i + 1) % tabs.length;
-    else if (e.key === "ArrowLeft") index = (i + tabs.length - 1) % tabs.length;
-    else if (e.key === "Home") index = 0;
-    else if (e.key === "End") index = tabs.length - 1;
-    else return;
-    e.preventDefault();
-    selectFormat(tabs[index]);
-    tabs[index].focus();
+document.querySelectorAll('[data-home-format]').forEach(link => {
+  link.addEventListener('click', () => {
+    const form = document.getElementById('trial-form');
+    let input = form.querySelector('[name="format"]');
+    if (!input) { input = document.createElement('input'); input.type = 'hidden'; input.name = 'format'; form.append(input); }
+    input.value = link.dataset.homeFormat;
   });
 });
-selectFormat(tabs[0]);
 
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.getElementById("site-nav");
@@ -369,7 +328,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 });
 
 const revealTargets = [...document.querySelectorAll(
-  ".scroll-object, .benefits article, .course-card, .course-help, .lesson-visual, .format-panel, .teacher-card, .resource-card, .blog-card, .review, .trial",
+  ".scroll-object, .benefits article, .course-card, .course-help, .format-option, .teacher-card, .resource-card, .blog-card, .review, .trial",
 )];
 let revealObserver;
 function showAllObjects() {

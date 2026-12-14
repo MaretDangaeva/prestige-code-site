@@ -35,27 +35,23 @@
   window.addEventListener("resize", updateStageOrientation);
   updateStageOrientation();
   selectStage(0);
-  const discount = document.getElementById("course-discount");
   const lessons = 48;
-  const rates = { individual: 1900, group: 1200 };
+  const rates = { individual: 1900, group: 900 };
   function updateSplit() {
     const format = document.querySelector('[name="split-format"]:checked').value;
     const months = 6;
-    const total = rates[format] * lessons * (discount.checked ? 0.95 : 1);
+    const total = rates[format] * lessons;
     document.getElementById("split-monthly").textContent = "≈ " + (total / months).toLocaleString("ru-RU", { maximumFractionDigits: 0 }) + " ₽";
-    document.getElementById("split-total").textContent = `Курс — ${total.toLocaleString("ru-RU")} ₽${format === "group" ? " с ребёнка" : ""} · ${months} месяцев${discount.checked ? " · скидка 5%" : ""}`;
+    document.getElementById("split-total").textContent = `Курс — ${total.toLocaleString("ru-RU")} ₽${format === "group" ? " с ребёнка" : ""} · ${months} месяцев`;
   }
   function updatePrices() {
-    const multiplier = discount.checked ? 0.95 : 1;
     Object.entries(rates).forEach(([format, price]) => {
-      const lesson = price * multiplier;
+      const lesson = price;
       document.querySelector(`[data-price-lesson="${format}"]`).textContent = lesson.toLocaleString("ru-RU") + " ₽";
       document.querySelector(`[data-price-total="${format}"]`).textContent = (lesson * lessons).toLocaleString("ru-RU") + " ₽";
     });
-    document.querySelectorAll("[data-old-price]").forEach((element) => { element.hidden = !discount.checked; });
     updateSplit();
   }
-  discount.addEventListener("change", updatePrices);
   updatePrices();
   document.querySelectorAll('[name="split-format"]').forEach((radio) => radio.addEventListener("change", updateSplit));
   document.getElementById("split-enquiry").addEventListener("click", () => {

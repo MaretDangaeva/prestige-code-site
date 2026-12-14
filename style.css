@@ -276,6 +276,7 @@ textarea:focus-visible {
 .course-card:hover {
   transform: translateY(-5px);
 }
+.course-card:focus-visible { outline: 4px solid var(--teal); outline-offset: 5px; }
 .course-card[hidden] {
   display: none;
 }
@@ -3949,3 +3950,37 @@ body.dialog-open {
 .trial-form .form-status[data-state="error"] { color: #8c203c; background: #fff0f3; }
 .trial-form .form-status[data-state="success"] { color: #245c3e; background: #eaf8ed; }
 .trial-form[aria-busy="true"] .form-submit { cursor: progress; opacity: .75; }
+
+/* Clear comparison of learning formats, without the decorative editor mockup. */
+.learning-formats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.format-option { display:flex; flex-direction:column; min-width:0; padding:36px; border-radius:30px; border:1px solid #e4d8f3; background:#f3edff; }
+.format-option-group { background:var(--mint); border-color:var(--mint); }
+.format-option-top { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:28px; }
+.format-icon { display:grid; place-items:center; width:54px; height:54px; border-radius:17px; background:#fff9; color:var(--teal); }
+.format-icon svg { width:32px; height:32px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.format-size { padding:8px 13px; border-radius:30px; border:1px solid #24183d26; font-size:.875rem; font-weight:750; line-height:1.5; }
+.format-option h3 { font-size:clamp(1.7rem,3vw,2.4rem); line-height:1.15; letter-spacing:-.04em; }
+.format-option > p { max-width:42ch; margin-top:17px; font-size:1rem; line-height:1.7; color:#514364; }
+.format-option ul { display:grid; gap:13px; padding:0; list-style:none; margin:25px 0 30px; font-size:.9375rem; line-height:1.65; }
+.format-option li { display:flex; gap:11px; align-items:flex-start; }
+.format-option li::before { content:'✓'; color:var(--teal); font-weight:800; }
+.format-option-price { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 13px; margin-top:auto; padding-top:9px; }
+.format-option-price strong { font-size:2.5rem; letter-spacing:-.04em; line-height:1.2; }
+.format-option-price > span { font-size:.875rem; color:#514364; }
+.format-option > .button { display:flex; justify-content:center; width:100%; min-height:50px; margin-top:24px; padding:14px 18px; border:1px solid var(--teal); border-radius:16px; color:var(--teal); background:transparent; font-size:.9375rem; line-height:1.5; text-align:center; }
+.format-option-group > .button { color:white; background:var(--teal); }
+.format-option > .button:focus-visible { outline:3px solid var(--teal); outline-offset:4px; }
+@media(max-width:850px) {
+  .learning-formats { gap:16px; }
+  .format-option { padding:28px; }
+}
+@media(max-width:600px) {
+  .learning-formats { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .format-option { padding:25px; border-radius:26px; }
+  .format-option-top { margin-bottom:23px; }
+  .format-option h3 { font-size:1.9rem; }
+  .format-option > p { font-size:1rem; }
+  .format-option ul { font-size:.9375rem; margin-block:22px; }
+  .format-option-price strong { font-size:2.2rem; }
+  .course-card .course-summary { font-size:.875rem; }
+}
