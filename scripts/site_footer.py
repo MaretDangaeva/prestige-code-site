@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-STYLE_VERSION = '20261214-4'
+STYLE_VERSION = '20261214-5'
 FOOTER = (ROOT / 'components/footer.html').read_text(encoding='utf-8').strip()
 PATTERN = re.compile(r'<footer\b[^>]*class="(?:footer(?:\s[^"]*)?|scratch-footer wrap)"[^>]*>.*?</footer>', re.S)
 

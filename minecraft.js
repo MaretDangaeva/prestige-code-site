@@ -8,22 +8,26 @@
       menu.querySelector("summary").focus();
     }
   });
-  const rates = { individual: 1900, group: 900 };
+  const discount = document.getElementById("minecraft-discount");
+  const rates = { individual: 1800, group: 950 };
   function updateSplit() {
     const format = document.querySelector('[name="split-format"]:checked').value;
     const months = 6;
-    const total = rates[format] * 32;
+    const total = rates[format] * 32 * (discount.checked ? 0.95 : 1);
     document.getElementById("split-monthly").textContent = "≈ " + (total / months).toLocaleString("ru-RU", { maximumFractionDigits: 0 }) + " ₽";
-    document.getElementById("split-total").textContent = `Курс — ${total.toLocaleString("ru-RU")} ₽${format === "group" ? " с ребёнка" : ""} · ${months} месяцев`;
+    document.getElementById("split-total").textContent = `Курс — ${total.toLocaleString("ru-RU")} ₽${format === "group" ? " с ребёнка" : ""} · ${months} месяцев${discount.checked ? " · скидка 5%" : ""}`;
   }
   function updatePrices() {
+    const multiplier = discount.checked ? 0.95 : 1;
     Object.entries(rates).forEach(([format, price]) => {
-      const lesson = price;
+      const lesson = price * multiplier;
       document.querySelector(`[data-price-lesson="${format}"]`).textContent = lesson.toLocaleString("ru-RU") + " ₽";
       document.querySelector(`[data-price-total="${format}"]`).textContent = (lesson * 32).toLocaleString("ru-RU") + " ₽";
     });
+    document.querySelectorAll("[data-old-price]").forEach((element) => { element.hidden = !discount.checked; });
     updateSplit();
   }
+  discount.addEventListener("change", updatePrices);
   updatePrices();
   document.querySelectorAll('[name="split-format"]').forEach((radio) => radio.addEventListener("change", updateSplit));
   document.getElementById("split-enquiry").addEventListener("click", () => {

@@ -7,13 +7,13 @@
     <title>Unity — курс из 48 уроков | Prestige.code</title>
     <meta name="description" content="Unity для детей от 10 лет. 48 уроков, собственные проекты и занятия с преподавателем. Индивидуально или в группе до 10 детей. Первый проект — на бесплатном пробном уроке." />
     <link rel="icon" href="assets/favicon.svg?v=20261207-1" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=20261214-4" />
+    <link rel="stylesheet" href="style.css?v=20261214-5" />
     <link rel="stylesheet" href="scratch.css?v=20261207-1" />
     <link rel="stylesheet" href="course-pages.css?v=20261207-1" />
     <link rel="stylesheet" href="course-refresh.css?v=20261214-4" />
     <script src="enquiry-config.js?v=20261207-8" defer></script>
     <script src="enquiry.js?v=20261207-8" defer></script>
-    <script src="course-pages.js?v=20261214-4" defer></script>
+    <script src="course-pages.js?v=20261214-5" defer></script>
     <script src="course-motion.js?v=20261207-2" defer></script>
   </head>
   <body class="scratch-page suite-page theme-unity has-mobile-dock">
@@ -41,14 +41,14 @@
 
       <section class="scratch-prices wrap scratch-section" id="prices" aria-labelledby="scratch-prices-title">
         <div class="section-heading"><h2 id="scratch-prices-title">Выберите <span class="text-teal">свой формат</span></h2></div>
-
+        <label class="scratch-discount"><input type="checkbox" id="course-discount" /><span class="scratch-switch" aria-hidden="true"></span><span>Покупка сразу после пробного <b>−5%</b></span></label>
         <div class="scratch-price-grid" aria-live="polite">
-          <article><h3>Индивидуально</h3><p>Преподаватель подбирает задания под уровень ребёнка и помогает разобраться с каждой темой.</p><ul><li>Задания под уровень ребёнка</li><li>Внимание преподавателя — ребёнку</li><li>48 уроков в курсе</li></ul><div class="scratch-price"><strong data-price-total="individual">91 200 ₽</strong><span>за весь курс · <b data-price-lesson="individual">1 900 ₽</b> за занятие</span></div><a class="button" href="#trial" data-format-choice="individual">Выбрать индивидуально</a></article>
-          <article class="scratch-price-group"><h3>В группе</h3><p>Обсуждаем идеи, пробуем решения и показываем друг другу свои проекты.</p><ul><li>До 10 детей в группе</li><li>Обратная связь преподавателя</li><li>48 уроков в курсе</li></ul><div class="scratch-price"><strong data-price-total="group">43 200 ₽</strong><span>за весь курс с ребёнка · <b data-price-lesson="group">900 ₽</b> за занятие</span></div><a class="button" href="#trial" data-format-choice="group">Выбрать группу</a></article>
+          <article><span class="scratch-price-label">Индивидуально</span><h3>В своём темпе</h3><p>Преподаватель подбирает задания под уровень ребёнка и помогает разобраться с каждой темой.</p><ul><li>Задания под уровень ребёнка</li><li>Внимание преподавателя — ребёнку</li><li>48 уроков в курсе</li></ul><div class="scratch-price"><s data-old-price hidden>86 400 ₽</s><strong data-price-total="individual">86 400 ₽</strong><span>за весь курс · <b data-price-lesson="individual">1 800 ₽</b> за занятие</span></div><a class="button" href="#trial" data-format-choice="individual">Выбрать индивидуально</a></article>
+          <article class="scratch-price-group"><span class="scratch-price-label">В группе</span><h3>Вместе интереснее</h3><p>Обсуждаем идеи, пробуем решения и показываем друг другу свои проекты.</p><ul><li>До 10 детей в группе</li><li>Обратная связь преподавателя</li><li>48 уроков в курсе</li></ul><div class="scratch-price"><s data-old-price hidden>45 600 ₽</s><strong data-price-total="group">45 600 ₽</strong><span>за весь курс с ребёнка · <b data-price-lesson="group">950 ₽</b> за занятие</span></div><a class="button" href="#trial" data-format-choice="group">Выбрать группу</a></article>
         </div>
         <section class="scratch-split" aria-labelledby="scratch-split-title">
-          <div class="scratch-split-copy"><span class="split-brand">Яндекс Сплит</span><h3 id="scratch-split-title">Разделите стоимость<br /> на удобные платежи</h3><p>Рассчитайте платежи на 6 месяцев для выбранного формата обучения.</p><details class="split-terms"><summary>Как определяется платёж?</summary><p>В расчёте стоимость курса делится на выбранное число месяцев. Проценты и доплаты Яндекса не учтены. Доступный срок, точные суммы и график определяет Яндекс при оформлении.</p><a href="https://pay.yandex.ru/help/business/kakuyu-summu-i-na-kakoi-srok-mozhno-delit-so-splitom" target="_blank" rel="noopener noreferrer">Сроки и условия Яндекс Сплита</a></details></div>
-          <div class="scratch-split-calc"><fieldset><legend>Формат занятий</legend><div class="split-options"><label><input type="radio" name="split-format" value="group" checked /><span>В группе</span></label><label><input type="radio" name="split-format" value="individual" /><span>Индивидуально</span></label></div></fieldset><span class="split-six-months">На 6 месяцев</span><div class="split-result" role="status"><span>Предварительно, без процентов и доплат</span><p><strong id="split-monthly">≈ 7 200 ₽</strong> <span>в месяц</span></p><span id="split-total">Курс — 43 200 ₽ с ребёнка · 6 месяцев</span></div><a class="button" href="#trial" id="split-enquiry">На бесплатный пробный урок</a></div>
+          <div class="scratch-split-copy"><span class="split-brand">Яндекс Сплит</span><h3 id="scratch-split-title">Разделите стоимость<br /> на удобные платежи</h3><p>Посмотрите предварительный расчёт на 6 месяцев. Скидка после пробного учитывается, если включена выше.</p><details class="split-terms"><summary>Как определяется платёж?</summary><p>В расчёте стоимость курса делится на выбранное число месяцев. Проценты и доплаты Яндекса не учтены. Доступный срок, точные суммы и график определяет Яндекс при оформлении.</p><a href="https://pay.yandex.ru/help/business/kakuyu-summu-i-na-kakoi-srok-mozhno-delit-so-splitom" target="_blank" rel="noopener noreferrer">Сроки и условия Яндекс Сплита</a></details></div>
+          <div class="scratch-split-calc"><fieldset><legend>Формат занятий</legend><div class="split-options"><label><input type="radio" name="split-format" value="group" checked /><span>В группе</span></label><label><input type="radio" name="split-format" value="individual" /><span>Индивидуально</span></label></div></fieldset><span class="split-six-months">На 6 месяцев</span><div class="split-result" role="status"><span>Предварительно, без процентов и доплат</span><p><strong id="split-monthly">≈ 7 600 ₽</strong> <span>в месяц</span></p><span id="split-total">Курс — 45 600 ₽ с ребёнка · 6 месяцев</span></div><a class="button" href="#trial" id="split-enquiry">На бесплатный пробный урок</a></div>
         </section>
       </section>
 
