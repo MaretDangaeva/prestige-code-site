@@ -4,7 +4,7 @@ import re
 from site_metrics import with_metrics
 
 ROOT = Path(__file__).resolve().parents[1]
-STYLE_VERSION = '20261215-2'
+STYLE_VERSION = '20261216-1'
 FOOTER = (ROOT / 'components/footer.html').read_text(encoding='utf-8').strip()
 PATTERN = re.compile(r'<footer\b[^>]*class="(?:footer(?:\s[^"]*)?|scratch-footer wrap)"[^>]*>.*?</footer>', re.S)
 

@@ -435,3 +435,38 @@ pre {clear:both;padding-top:14px;overflow:auto;line-height:1.55}
   .course-card h3,.course-card.ai-programming h3 {font-size:21px}
   .hero h1,.study h1 {font-size:8vw}
 }
+
+.constructor-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.constructor-card {border-radius:20px;overflow:hidden;background:var(--soft)}
+.constructor-card img {width:100%;height:130px;object-fit:cover}
+.constructor-card>div {padding:18px}
+.constructor-card h3 {font-size:22px}
+.constructor-card p {margin:10px 0;font-size:15px;font-weight:500}
+.constructor-card span {display:flex;align-items:center;gap:12px;color:var(--accent)}
+#courses .course-card {padding:20px}
+.free-top {padding-top:28px}
+@media(max-width:850px) {
+ .constructor-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .constructor-card h3 {font-size:19px}
+ .constructor-card img {height:110px}
+ .constructor-card>div {padding:14px}
+}
+@media(max-width:380px) {
+ .constructor-card p {display:none}
+ .constructor-card h3 {font-size:17px}
+}
+
+.hero.detail {gap:4%;padding-top:24px}
+.hero.detail .media {height:clamp(245px,27vw,350px)}
+.hero.detail p {font-size:18px;margin:18px 0 24px}
+.scratch-lab {padding:24px}
+.hero.detail~section {margin-top:64px}
+.invite {padding:28px 34px}
+.invite h2 {font-size:30px}
+#courses .course-card {border-radius:20px}
+@media(max-width:640px) {
+ .hero.detail p {font-size:16px}
+ .hero.detail~section {margin-top:44px}
+ .invite {padding:22px}
+ #courses .course-card {padding:14px}
+}

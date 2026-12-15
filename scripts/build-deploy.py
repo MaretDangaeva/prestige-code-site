@@ -13,6 +13,7 @@ output = root / 'outputs' / 'hosting'
 output.mkdir(parents=True, exist_ok=True)
 files = sorted(p for p in root.iterdir() if p.is_file() and p.suffix in {'.html', '.css', '.js'})
 files += sorted(p for p in (root / 'assets').rglob('*') if p.is_file())
+files += sorted(p for p in (root / 'games').rglob('*.html'))
 files += sorted(p for p in (root / 'api').rglob('*.php') if p.is_file())
 archive = output / 'prestige-code-deploy.zip'
 manifest = {}

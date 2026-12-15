@@ -4,10 +4,10 @@
   if (legacy[location.hash]) document.getElementById(legacy[location.hash])?.scrollIntoView();
   const menu = document.querySelector('.menu');
   document.addEventListener('click', e => {
-    if (!menu.contains(e.target) || e.target.closest('a')) menu.open = false;
+    if (menu && (!menu.contains(e.target) || e.target.closest('a'))) menu.open = false;
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && menu.open) {
+    if (e.key === 'Escape' && menu?.open) {
       menu.open = false;
       menu.querySelector('summary').focus();
     }

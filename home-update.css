@@ -1,0 +1,88 @@
+
+.production-home .section {padding-top:48px;padding-bottom:48px}
+.production-home .courses-section {padding-block:46px}
+.production-home .benefits {gap:18px}
+.production-home .benefits article {padding:24px;min-height:0}
+.production-home .benefits h3 {font-size:21px;margin-bottom:12px}
+.production-home .benefits p {font-size:15px;line-height:1.55;display:block}
+.production-home .benefit-cta {margin-top:24px}
+.production-home .course-card {min-height:0;padding:24px;border-radius:26px}
+.production-home .course-visual {height:112px;flex-basis:112px;margin:6px 0 12px}
+.production-home .course-visual img {max-height:106px;width:106px;object-fit:contain}
+.production-home .unity-card .course-visual img {width:90px;max-height:96px}
+.production-home .course-description,.production-home .course-tags {display:none}
+.production-home .course-card .course-summary {display:block;font-size:15px;line-height:1.5;margin:12px 0 18px}
+.production-home .course-content h3 {font-size:25px}
+.production-home .course-card .button {min-height:45px;padding:12px 16px}
+.production-home .blog-cover {height:155px}
+.production-home .blog-card-body {padding:20px}
+.production-home .blog-card h3 {font-size:22px}
+.production-home .blog-card-body p {display:none}
+.production-home .resource-card {padding:24px}
+.production-home .free-teaser img {width:64px;height:64px;object-fit:contain;margin-bottom:12px}
+.production-home .free-teaser h3 {font-size:23px}
+.production-home .free-teaser p,.production-home .free-teaser .blog-category {display:none}
+.production-home .free-teaser .resource-link {margin-top:12px}
+.production-home .home-prices {--edge:#e5e3eb;--quiet:#605c71;--accent:#6034ee}
+.home-prices .heading {margin-bottom:26px}
+.home-prices .package {display:flex;justify-content:space-between}
+.home-prices .switch {display:flex;padding:5px;border-radius:15px}
+.home-prices .switch button {padding:10px 16px;border:0;border-radius:11px;font:700 15px Manrope}
+.home-prices .switch button[aria-pressed=true] {background:#6034ee;color:white}
+.home-prices .arrow {width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.home-prices p {line-height:1.5}
+
+.prices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.prices article {padding:clamp(22px,2.6vw,36px);border:1px solid var(--edge);border-radius:24px;display:flex;flex-direction:column}
+.prices article:first-child {background:#f2efff;border-color:transparent}
+.rate {display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;line-height:1.28;font-size:38px;font-weight:800;letter-spacing:-.04em;color:var(--ink);margin:14px 0 20px}
+.rate span {font-size:16px;letter-spacing:0;font-weight:550;color:var(--quiet)}
+.package {flex-wrap:wrap;gap:6px;padding-top:18px;border-top:1px solid #251d4920}
+.package strong {font-size:24px;letter-spacing:-.035em}
+.terms {margin:10px 0 24px}
+.terms b {white-space:nowrap}
+.prices .button {margin-top:auto}
+.prices .switch {width:fit-content;background:white;margin:4px 0 20px}
+.prices table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:18px 0 24px;text-align:right}
+.prices th,.prices td {padding:9px 0;border-bottom:1px solid var(--edge);font-weight:600;white-space:nowrap}
+.prices tr th:first-child {text-align:left}
+.prices thead th {font-size:14px;color:var(--quiet)}
+.prices td:last-child {font-weight:800}
+.prices tr:last-child td,.prices tbody tr:last-child th {border:none}
+.prices .terms {margin-top:14px}
+.prices .package {font-size:18px;color:var(--ink)}
+.prices .amounts {margin-block:auto}
+
+
+@media(max-width:850px) {
+ .production-home .section {padding-block:30px}
+ .production-home .course-card {padding:16px}
+ .production-home .course-content h3 {font-size:20px}
+ .production-home .course-visual {height:76px;flex-basis:76px}
+ .production-home .course-visual img {max-height:76px;width:76px}
+ .production-home .course-card .course-summary {font-size:14px}
+ .production-home .benefits article {padding:18px}
+ .production-home .benefits h3 {font-size:18px}
+ .production-home .benefits p {font-size:14px}
+ .home-prices .prices {grid-template-columns:1fr}
+ .home-prices table {font-size:15px}
+ .home-prices .prices article {padding:22px}
+ .home-prices h3 {font-size:24px}
+ .production-home .blog-cover {height:125px}
+ .production-home .blog-card-body {padding:16px}
+ .production-home .blog-card h3 {font-size:19px}
+}
+
+.production-home .course-card h3 {min-height:0}
+.production-home .course-content {justify-content:flex-start}
+.production-home .benefits h3 {overflow-wrap:normal;hyphens:manual}
+.production-home .home-prices .button {background:#6034ee;color:white;border:0}
+.production-home .home-prices .rate {font-size:38px}
+@media(max-width:850px) {
+ .production-home .course-card {min-height:0}
+ .production-home .course-card h3 {min-height:0}
+ .production-home .course-visual {margin-block:4px 10px}
+ .production-home .benefits article {padding:17px}
+ .production-home .benefits h3 {font-size:17px}
+ .production-home .home-prices .rate {font-size:34px}
+}

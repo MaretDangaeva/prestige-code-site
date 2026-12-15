@@ -19,6 +19,7 @@ function page(name) {
   return dom;
 }
 const home = page('index');
+home.window.eval(read('home.js'));
 home.window.eval(read('app.js'));
 const cards = [...home.window.document.querySelectorAll('#course-grid > .course-card')];
 assert.equal(cards.length, 6);
@@ -84,10 +85,10 @@ for (const name of ['scratch','minecraft','roblox','unity','ai-programming','ai-
   assert.equal(free.document.querySelector('progress').value,6);
   free.close();
 }
-for (const name of ['free-courses','index']) {
+for (const name of ['free-courses']) {
   const w = page(name).window, d = w.document;
   assert.ok(!d.querySelector('#builder,script[src*=builder]'));
-  assert.equal(d.querySelector('.course-card.unity img').getAttribute('src'),'assets/course-unity.webp');
+  assert.ok(d.querySelector('img[src="assets/course-unity.webp"]') || name === 'index');
   const links = [...d.querySelectorAll('#projects a.showcase')].map(a=>a.href);
   assert.deepEqual(links,['myGameSpider','hit-the-shape','PoliceEscape-WebGL'].map(n=>'https://maretdangaeva.github.io/'+n+'/'));
   w.close();

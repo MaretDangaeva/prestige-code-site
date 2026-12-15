@@ -276,3 +276,17 @@
   .lesson-next { font-size:.8125rem; }
 }
 @media (prefers-reduced-motion:reduce) { .journal-card { transition:none; } .journal-card:hover { transform:none; } }
+
+/* Compact parent blog catalog. */
+.journal-hero {padding:30px;margin-block:22px 28px}
+.journal-hero h1 {font-size:clamp(2.2rem,4vw,3.4rem)}
+.journal-hero-art {min-height:210px}
+.journal-hero p:not(.content-eyebrow) {margin-top:16px}
+.journal-card-copy {padding:20px}
+.journal-card p {margin-block:10px 16px}
+.journal-featured .journal-card-copy {padding:25px}
+@media(max-width:640px) {
+ .journal-hero {padding:24px}
+ .journal-hero-art {display:none}
+ .journal-card-copy {padding:17px}
+}

@@ -220,7 +220,18 @@ def gallery(home=False):
 def hub():
     body = '''<section class="free-top"><h1>Бесплатные уроки</h1>
 <nav><a href="#courses">12 уроков по курсам ↓</a><a href="#projects">Готовые проекты ↓</a></nav></section>'''
-    shell('free-courses','Бесплатные уроки и готовые проекты','Два пошаговых урока по каждому курсу и готовые проекты, которые можно открыть в браузере.',body+catalog(True)+gallery())
+    constructors = '<section id="constructors"><div class="heading"><h2>Игровые конструкторы</h2></div><div class="constructor-grid">'
+    games = [
+        ('spider-man-platformer', 'Платформер с паутиной', 'Прыжки по крышам и полёты на паутине.', 'spider-man-platformer.png'),
+        ('doodle-jump', 'Doodle Jump', 'Прыжки по платформам и собственные правила.', 'doodle-jump.png'),
+        ('shooter-2d', '2D-шутер', 'Своя арена, противники и настройки игры.', 'shooter-2d.png'),
+        ('zombie-maze', 'Зомби-лабиринт', 'Поиск ключей и выход из лабиринта.', 'zombie-maze.png'),
+    ]
+    for slug, title, description, image in games:
+        constructors += f'<a class="constructor-card" href="games/{slug}/"><img src="assets/gallery/{image}" alt="" loading="lazy"><div><h3>{title}</h3><p>{description}</p><span>Играть {arrow}</span></div></a>'
+    constructors += '</div></section>'
+    body = body.replace('<a href="#projects">Готовые проекты ↓</a>', '<a href="#constructors">Играть в конструкторы ↓</a>')
+    shell('free-courses','Бесплатные уроки и игровые конструкторы','Два урока по каждому курсу и четыре игровых конструктора.',body+catalog(True)+constructors+gallery())
 
 
 def lesson_page(c):
@@ -249,7 +260,8 @@ def lesson_page(c):
 
 
 def build_school():
-    home()
+    from home_page import build_home
+    build_home(pricing, V)
     hub()
     for c in courses:
         course(c)
