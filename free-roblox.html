@@ -5,9 +5,9 @@
 <meta name="description" content="Маршрут из закреплённых платформ, который можно пройти своим персонажем.">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="school.css?v=20261215-1">
-<script defer src="app.js?v=20261215-1"></script>
-<script defer src="content-pages.js?v=20261215-1"></script>
+<link rel="stylesheet" href="school.css?v=20261215-2">
+<script defer src="app.js?v=20261215-2"></script>
+<script defer src="content-pages.js?v=20261215-2"></script>
 </head><body>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -28,7 +28,7 @@ ym(115082305,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 <p>Установите Roblox Studio на компьютер с Windows или macOS и войдите в аккаунт Roblox.</p><a class="plain" href="https://create.roblox.com/docs/studio/setup" target="_blank" rel="noopener">Подготовить Roblox Studio ↗</a></section>
 <div class="reader"><aside><nav><a href="#lesson-1">1. Первый 3D-уровень</a><a href="#lesson-2">2. Деталь меняет цвет</a>
 </nav><progress id="learning-progress" max="6" value="0" aria-label="Прогресс"></progress><p id="learning-status" role="status"></p>
-<a class="plain" href="free-courses.html#builder">Конструкторы игр →</a></aside><div><article id="lesson-1"><div class="meta">Урок 1 · 25–35 минут</div>
+<a class="plain" href="free-courses.html#projects">Готовые проекты →</a></aside><div><article id="lesson-1"><div class="meta">Урок 1 · 25–35 минут</div>
 <h2>Первый 3D-уровень</h2><p>Маршрут из закреплённых платформ, который можно пройти своим персонажем.</p><ol class="steps"><li><h3>Соберите первую платформу</h3><p>Создайте проект с шаблоном Baseplate. Найдите Explorer и Properties. Добавьте Part и с помощью Scale сделайте его широким и плоским.</p><p>В Properties включите Anchored. Так платформа останется на месте во время теста. Выберите цвет, чтобы её было видно на фоне основания.</p></li><li><h3>Постройте маршрут</h3><p>Сделайте несколько копий платформы и переместите их на небольшие расстояния. Начните с коротких прыжков без резкого изменения высоты.</p><p>Расположите начало рядом со SpawnLocation, а финиш выделите другим цветом. Проверьте, что все платформы закреплены.</p></li><li><h3>Пройдите уровень</h3><p>Запустите тест с персонажем. Попробуйте пройти до финиша. Если прыжок не получается, остановите тест и приблизьте следующую платформу.</p><p>Изменения уровня делайте после остановки теста. Сохраните проект локально через меню File, выбрав сохранение в файл, и запишите путь к нему.</p></li></ol>
 <fieldset><legend>Проверьте результат</legend><label><input type="checkbox" data-lesson-check>Все платформы закреплены</label><label><input type="checkbox" data-lesson-check>Начало доступно от места появления персонажа</label><label><input type="checkbox" data-lesson-check>Маршрут можно пройти до финиша</label></fieldset><p><strong>Ещё задание. </strong>Добавьте два пути к финишу: короткий сложный и длинный удобный. Попросите другого человека сравнить их.</p><a class="plain" href="https://create.roblox.com/docs/parts" target="_blank" rel="noopener">Детали и свойства: документация Roblox ↗</a></article><article id="lesson-2"><div class="meta">Урок 2 · 20–30 минут</div>
 <h2>Деталь меняет цвет</h2><p>Скрипт по очереди окрашивает деталь в два цвета с паузой.</p><ol class="steps"><li><h3>Подготовьте объект</h3><p>В сцене добавьте Part и включите Anchored. В Explorer добавьте внутрь этой детали объект Script. Важно, чтобы Script был дочерним объектом детали.</p><p>Откройте скрипт. Запись script.Parent означает объект, внутри которого лежит скрипт: в этом примере это наша деталь.</p></li><li><h3>Добавьте цикл</h3><p>Замените содержимое Script кодом ниже. Цикл while true do повторяет действия, а task.wait оставляет паузу между сменами цвета.</p><p>Нажмите Play и найдите деталь. Она должна менять цвет каждые две секунды. Перед правкой кода остановите тест.</p><div class="lesson-snippet"><button data-copy="code-2" hidden>Скопировать</button>Luau<pre><code id="code-2">local part = script.Parent

@@ -5,10 +5,8 @@
 <meta name="description" content="Онлайн-занятия в группе и индивидуально. Scratch, Minecraft, Roblox Studio, Unity и проекты с ИИ. Первый урок бесплатно.">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="school.css?v=20261215-1">
-<script defer src="app.js?v=20261215-1"></script>
-<script defer src="enquiry-config.js?v=20261215-1"></script>
-<script defer src="enquiry.js?v=20261215-1"></script>
+<link rel="stylesheet" href="school.css?v=20261215-2">
+<script defer src="app.js?v=20261215-2"></script>
 </head><body>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -25,12 +23,12 @@ ym(115082305,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
         </a><nav aria-label="Основное меню"><a href="#courses">Курсы</a><a href="free-courses.html">Бесплатные уроки</a><a href="#prices">Стоимость</a><a href="#reviews">Отзывы</a><a href="blog.html">Блог</a></nav>
 <a class="button" href="#trial">Пробный урок</a>
 <details class="menu"><summary aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6H21M3 12H21M3 18H21"/></svg></summary><nav aria-label="Меню"><a href="index.html">На главную</a><a href="#courses">Курсы</a><a href="free-courses.html">Бесплатные уроки</a><a href="#prices">Стоимость</a><a href="#reviews">Отзывы</a><a href="blog.html">Блог</a></nav></details></header>
-<main id="main" class="wrap"><section class="hero" id="about"><div>
-<div class="meta">Онлайн-школа для 1–9 классов</div>
-<h1>Программирование<br><em>и ИИ для детей</em></h1>
-<p>Дети создают игры, пишут код и учатся работать с нейросетями. Занятия с преподавателем онлайн два раза в неделю.</p>
-<div class="actions"><a class="button" href="#trial">Бесплатный пробный урок <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="#courses">Выбрать курс</a></div>
-</div><div class="portrait"><img src="assets/hero-student.webp" alt="Ученик за ноутбуком" fetchpriority="high"><img src="assets/pilot.svg" alt=""></div></section><section id="courses"><div class="heading"><h2>Курсы</h2>
+<main id="main" class="wrap"><section class="hero" id="about"><div class="intro">
+<div class="meta">1–9 классы · Онлайн дважды в неделю</div>
+<h1>Школа<br>программирования<br><em>и ИИ для детей</em></h1>
+<p>Дети пишут код, создают сайты и игры, генерируют изображения и видео. Первый проект сделают на бесплатном уроке с преподавателем.</p>
+<div class="actions"><a class="button" href="#trial">Попробовать бесплатно <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="#courses">Выбрать курс</a></div>
+</div><div class="portrait"><img src="assets/hero-student-cutout.png" alt="Ученик за ноутбуком" fetchpriority="high"><span aria-hidden="true">&lt;/&gt;</span></div></section><section id="courses"><div class="heading"><h2>Курсы</h2>
 <div class="switch" role="group" aria-label="Класс ребёнка"><button data-grade="all" aria-pressed="true">Все</button><button data-grade="junior" aria-pressed="false">1–4 класс</button><button data-grade="middle" aria-pressed="false">5–9 класс</button></div></div>
 <div id="course-grid"><a href="scratch.html" id="scratch" aria-labelledby="name-scratch" class="course-card scratch" data-grades="junior">
 <div class="card-top"><span>от 7 лет · 32 урока</span><img src="assets/course-scratch.webp" alt=""></div>
@@ -39,29 +37,43 @@ ym(115082305,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 <h3 id="name-minecraft">Minecraft</h3><p>Построить мир по алгоритму</p><span class="go">Программа <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a><a href="roblox.html" id="roblox" aria-labelledby="name-roblox" class="course-card roblox" data-grades="junior middle">
 <div class="card-top"><span>от 9 лет · 48 уроков</span><img src="assets/roblox/school-studio.png" alt=""></div>
 <h3 id="name-roblox">Roblox Studio</h3><p>Создать 3D-игру на Luau</p><span class="go">Программа <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a><a href="unity.html" id="unity" aria-labelledby="name-unity" class="course-card unity" data-grades="middle">
-<div class="card-top"><span>от 10 лет · 48 уроков</span><img src="assets/unity-official.png" alt=""></div>
+<div class="card-top"><span>от 10 лет · 48 уроков</span><img src="assets/course-unity.webp" alt=""></div>
 <h3 id="name-unity">Unity</h3><p>Написать игру на C#</p><span class="go">Программа <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a><a href="ai-programming.html" id="ai-programming" aria-labelledby="name-ai-programming" class="course-card ai-programming" data-grades="middle">
 <div class="card-top"><span>от 10 лет · 48 уроков</span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M28 4Q28 30 3 33Q27 34 28 61Q31 34 54 33Q31 30 28 4M51 2Q51 14 40 14Q51 15 51 26Q52 15 63 14Q52 14 51 2"/></svg></div>
 <h3 id="name-ai-programming">ИИ в программи&shy;ровании</h3><p>Создать сайт, иллюстрации и видео</p><span class="go">Программа <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a><a href="ai-games.html" id="ai-games" aria-labelledby="name-ai-games" class="course-card ai-games" data-grades="middle">
 <div class="card-top"><span>от 10 лет · 48 уроков</span><img src="assets/pilot.svg" alt=""></div>
-<h3 id="name-ai-games">Разработка игр с ИИ</h3><p>Придумать правила и проверить их в игре</p><span class="go">Программа <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a></div></section><section id="free-courses" class="feature"><div><h2>Конструкторы игр</h2>
-<p>Постройте лабиринт или придумайте свой звёздный дождь. В редакторе можно менять уровень и сразу проверять их в игре.</p>
-<a class="button" href="free-courses.html#builder">Собрать игру <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-<a class="plain" href="free-courses.html#courses">Все бесплатные уроки</a></div>
-<a class="preview" href="free-courses.html#builder" aria-label="Открыть редактор лабиринта"><i class=""></i><i class=""></i><i class=""></i><i class="wall"></i><i class=""></i><i class="wall"></i><i class=""></i><i class="star"></i><i class=""></i><i class=""></i><i class=""></i><i class="wall"></i><i class=""></i><i class="wall"></i><i class=""></i><i class=""></i><i class="wall"></i><i class=""></i><i class="star"></i><i class=""></i><i class=""></i><i class="wall"></i><i class=""></i><i class=""></i><i class="wall"></i><i class="wall"></i><i class="wall"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="wall"></i><i class=""></i><i class="wall"></i><i class="star"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="pilot"></i><i class=""></i><i class="wall"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="wall"></i><i class=""></i><i class=""></i></a></section>
+<h3 id="name-ai-games">Разработка игр с ИИ</h3><p>Придумать правила и проверить их в игре</p><span class="go">Программа <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a></div></section><div id="free-courses"><section class="gallery" id="projects"><div class="heading"><h2>Готовые проекты</h2><a class="plain" href="free-courses.html">Бесплатные уроки <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+<div class="gallery-grid">
+  <a class="showcase" href="https://maretdangaeva.github.io/myGameSpider/" target="_blank" rel="noopener">
+    <div class="shot spider"><img src="assets/gallery/spider.png" loading="lazy" alt="Герой на паутине между крышами на закате"></div>
+    <h3>Spider Lab <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
+    <p>Веб-приложение с 2D-сценой. Меняйте погоду и время суток, чтобы увидеть, как выглядит город.</p>
+  </a>
+  <a class="showcase" href="https://maretdangaeva.github.io/hit-the-shape/" target="_blank" rel="noopener">
+    <div class="shot"><img src="assets/gallery/shape.svg" loading="lazy" alt="Hit The Shape"></div>
+    <h3>Hit The Shape <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
+    <p>Головоломка на Unity. Рассчитайте траекторию шарика, чтобы одним броском задеть все фигуры.</p>
+  </a>
+  <a class="showcase" href="https://maretdangaeva.github.io/PoliceEscape-WebGL/" target="_blank" rel="noopener">
+    <div class="shot"><img src="assets/gallery/escape.svg" loading="lazy" alt="Police Escape"></div>
+    <h3>Police Escape <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
+    <p>Игра на Unity о полицейской погоне. Откройте её в браузере на компьютере.</p>
+  </a>
+</div></section></div>
 <section id="how" class="how"><h2>Как проходит урок</h2>
 <div><h3>Разбираем задачу</h3><p>Как сделать, чтобы дверь в игре открывалась только у того, кто нашёл ключ?</p></div>
 <div><h3>Пишем код</h3><p>Ребёнок добавляет ключ и условие открытия двери. Преподаватель подсказывает, где искать ошибку.</p></div>
-<div><h3>Проверяем игру</h3><p>Запускаем оба сценария, с ключом и без него. Если дверь открылась раньше времени, исправляем условие.</p></div></section><section id="prices"><div class="heading"><h2>Стоимость занятий</h2><div class="switch" aria-label="Размер пакета" role="group">
-<button data-count="32" aria-pressed="true">32 урока</button><button data-count="48" aria-pressed="false">48 уроков</button></div></div>
+<div><h3>Проверяем игру</h3><p>Запускаем оба сценария, с ключом и без него. Если дверь открылась раньше времени, исправляем условие.</p></div></section><section id="prices"><div class="heading"><h2>Стоимость занятий</h2></div>
 <div class="prices">
-<article><h3>В группе до 10 детей</h3><p class="rate">950 ₽ <span>за урок с ребёнка</span></p>
-<div class="package"><span><b data-size>32 урока</b> со скидкой 5%</span><strong data-total="group">28 880 ₽</strong></div>
-<p class="terms"><a href="https://dolyame.ru/" target="_blank" rel="noopener">Долями</a> · 4 платежа по <b data-part>7 220 ₽</b></p>
+<article><h3>В группе до 10 детей</h3><p class="rate">900 ₽ <span>за урок с ребёнка</span></p>
+<div class="switch" aria-label="Длительность курса в группе" role="group"><button data-count="32" aria-pressed="true">32 урока</button><button data-count="48" aria-pressed="false">48 уроков</button></div><div class="amounts" aria-live="polite"><div data-package="32" >
+<p class="package">32 урока <strong data-total="group">28 800 ₽</strong></p>
+<p class="terms"><a href="https://dolyame.ru/" target="_blank" rel="noopener">Долями</a> · 4 платежа по <b data-part>7 200 ₽</b></p></div><div data-package="48" hidden>
+<p class="package">48 уроков <strong data-total="group">43 200 ₽</strong></p>
+<p class="terms"><a href="https://dolyame.ru/" target="_blank" rel="noopener">Долями</a> · 4 платежа по <b data-part>10 800 ₽</b></p></div></div>
 <a class="button" href="#trial" data-choice="group">Выбрать группу <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article>
-<article><h3>Индивидуально</h3><p class="rate">1 800 ₽ <span>за урок</span></p>
-<div class="package"><span><b data-size>32 урока</b> со скидкой 5%</span><strong data-total="individual">54 720 ₽</strong></div>
-<p class="terms">Можно купить любое число уроков. Скидка действует только на полный пакет.</p>
+<article><h3>Индивидуально</h3>
+<table aria-label="Пакеты индивидуальных занятий"><thead><tr><th scope="col">Уроков</th><th scope="col">За урок</th><th scope="col">За пакет</th></tr></thead><tbody><tr><th scope="row">4</th><td>2 000 ₽</td><td>8 000 ₽</td></tr><tr><th scope="row">8</th><td>1 900 ₽</td><td>15 200 ₽</td></tr><tr><th scope="row">18</th><td>1 800 ₽</td><td>32 400 ₽</td></tr><tr><th scope="row">32</th><td>1 700 ₽</td><td>54 400 ₽</td></tr><tr><th scope="row">48</th><td>1 600 ₽</td><td>76 800 ₽</td></tr></tbody></table>
 <a class="button" href="#trial" data-choice="individual">Выбрать индивидуально <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></div></section><section id="reviews"><div class="heading"><h2>Отзывы учеников и родителей</h2>
 <div class="scroll-buttons"><button data-scroll="-1" aria-label="Предыдущий отзыв"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button data-scroll="1" aria-label="Следующий отзыв"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
 <div class="reviews" role="list" tabindex="0"><article class="review" role="listitem">
@@ -180,34 +192,65 @@ ym(115082305,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 </div></section>
 <section id="blog"><div class="heading"><h2>Блог для родителей</h2><a class="plain" href="blog.html">Все статьи <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
 <div class="articles"><a href="blog-choose-course.html"><img loading="lazy" src="assets/editorial/choose-course.svg" alt="">Как выбрать первый курс программирования</a>
-<a href="blog-first-lesson.html"><img loading="lazy" src="assets/editorial/first-lesson.svg" alt="">Что подготовить к онлайн-уроку</a></div></section><section class="trial" id="trial"><div><h2>Бесплатный пробный урок</h2>
-<p>Ребёнок создаст первый проект с преподавателем. Мы свяжемся с вами и подберём время.</p>
-<div class="contact">WhatsApp или MAX<br><a href="https://wa.me/79993992202">+7 (999) 399-22-02</a></div></div><form method="post" id="trial-form" class="trial-form">
+<a href="blog-first-lesson.html"><img loading="lazy" src="assets/editorial/first-lesson.svg" alt="">Что подготовить к онлайн-уроку</a></div></section><section class="trial" id="trial"><div class="trial-copy">
+  <p class="eyebrow">БЕСПЛАТНЫЙ ПРОБНЫЙ УРОК</p>
+  <h2>
+    Создадим проект<br /><span>уже на пробном<br /> занятии.</span>
+  </h2>
+  <p>
+    Вместе с преподавателем ребёнок создаст свой первый проект.
+    Занятие — бесплатно.
+  </p>
+  <div class="trial-scene" aria-hidden="true">
+    <div class="trial-orbit"></div>
+    <div class="trial-project">
+      <div class="trial-window-bar"><span></span><span></span><span></span><i>первый-проект</i></div>
+      <div class="trial-project-art">
+        <span class="trial-art-star">✳</span>
+        <span class="trial-art-ring"></span>
+        <span class="trial-art-block"></span>
+        <span class="trial-art-cursor"><svg viewBox="0 0 32 40"><path d="M4 3 27 23 16 24 11 35Z" fill="#fff" stroke="#24183d" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
+      </div>
+      <div class="trial-project-footer"><span>Мой первый проект</span><b>Готово ✓</b></div>
+    </div>
+    <span class="trial-float trial-code">&lt;/&gt;</span>
+    <span class="trial-float trial-ai">ИИ <i>✦</i></span>
+    <span class="trial-float trial-result"><i>✓</i> Получилось!</span>
+    <span class="trial-tiny-star">✧</span>
+  </div>
+  <div class="trial-contact">
+    Напишите в WhatsApp или MAX<br /><a href="https://wa.me/79993992202" target="_blank" rel="noopener noreferrer"
+      >+7 (999) 399-22-02</a
+    >
+  </div>
+</div><form method="dialog" id="trial-form" class="trial-form ym-disable-keys" data-preview>
+  <h3>Записаться на урок</h3>
+  <p>Первое занятие — бесплатно</p>
   <label for="parent-name">Ваше имя
-    <input id="parent-name" name="name" autocomplete="given-name" placeholder="Имя" maxlength="60" required="">
+    <input class="ym-disable-keys" id="parent-name" name="name" autocomplete="given-name" placeholder="Имя" maxlength="60" required="">
   </label>
   <label for="contact-email">Электронная почта
-    <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="mail@example.ru" maxlength="160" required="">
+    <input class="ym-disable-keys" id="contact-email" name="email" type="email" autocomplete="email" placeholder="mail@example.ru" maxlength="160" required="">
   </label>
   <fieldset class="contact-methods">
     <legend>Как с вами связаться?</legend>
     <div class="contact-options">
-      <label><input type="radio" name="contact-method" value="call" checked=""><span>Звонок</span></label>
-      <label><input type="radio" name="contact-method" value="max"><span>MAX</span></label>
-      <label><input type="radio" name="contact-method" value="whatsapp"><span>WhatsApp</span></label>
-      <label><input type="radio" name="contact-method" value="telegram"><span>Telegram</span></label>
+      <label><input class="ym-disable-keys" type="radio" name="contact-method" value="call" checked=""><span>Звонок</span></label>
+      <label><input class="ym-disable-keys" type="radio" name="contact-method" value="max"><span>MAX</span></label>
+      <label><input class="ym-disable-keys" type="radio" name="contact-method" value="whatsapp"><span>WhatsApp</span></label>
+      <label><input class="ym-disable-keys" type="radio" name="contact-method" value="telegram"><span>Telegram</span></label>
     </div>
   </fieldset>
   <label for="contact-value"><span id="contact-label">Номер телефона</span>
-    <input id="contact-value" name="contact" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (999) 000-00-00" maxlength="80" required="">
+    <input class="ym-disable-keys" id="contact-value" name="contact" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (999) 000-00-00" maxlength="80" required="">
   </label>
   <label>Курс<select id="course-select" name="course"><option>Помогите выбрать</option><option>Scratch</option><option>Minecraft</option><option>Roblox Studio</option><option>Unity</option><option>ИИ в программировании</option><option>Разработка игр с ИИ</option></select></label>
   <label for="home-format">Формат занятий
     <span class="select-wrap"><select id="home-format" name="format"><option value="help">Помогите выбрать</option><option value="group">В группе</option><option value="individual">Индивидуально</option></select></span>
   </label>
-  <button class="button form-submit" type="submit" aria-describedby="form-consent" disabled="">Записаться бесплатно</button>
+  <button class="button form-submit" type="submit" aria-describedby="form-consent form-status" disabled="">Записаться бесплатно</button>
   <p class="form-consent" id="form-consent">Нажимая «Записаться бесплатно», вы соглашаетесь с <a href="privacy.html" target="_blank" rel="noopener noreferrer">политикой обработки персональных данных</a>.</p>
-  <p class="form-status" id="form-status" role="status" hidden=""></p>
+  <p class="form-status" id="form-status" role="status">Предпросмотр формы. Отправка отключена.</p>
 </form></section></main>
 <footer class="footer site-footer">
   <div class="wrap">

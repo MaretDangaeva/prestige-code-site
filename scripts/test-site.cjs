@@ -35,13 +35,21 @@ assert.equal(cards.filter(card => !card.hidden).length, 6);
 home.window.document.querySelector('[data-grade="middle"]').click();
 assert.equal(cards.filter(card => !card.hidden).length, 5);
 function pricing(d, lessons) {
-  const values = lessons === 32 ? [28880,7220,54720] : [43320,10830,82080];
-  ['[data-total="group"]','[data-part]','[data-total="individual"]'].forEach((key,i) => {
-    assert.equal(number(d.querySelector(key)), values[i]);
-  });
-  assert.doesNotMatch(d.body.textContent,/32 уроков/);
-  assert.equal(d.querySelectorAll('#prices a[href="https://dolyame.ru/"]').length,1);
-  assert.match(d.querySelector('.prices article:last-child').textContent,/любое число/);
+  const group = d.querySelector('[data-package]:not([hidden])');
+  assert.equal(Number(group.dataset.package),lessons);
+  assert.equal(number(group.querySelector('[data-total=group]')),900*lessons);
+  assert.equal(number(group.querySelector('[data-part]')),900*lessons/4);
+  assert.equal(group.querySelector('a').href,'https://dolyame.ru/');
+  assert.doesNotMatch(d.querySelector('#prices').textContent,/скидк|950 ₽|32 уроков/i);
+  const rows = [...d.querySelectorAll('#prices tbody tr')].map(tr=>[...tr.cells].map(number));
+  assert.deepEqual(rows,[[4,2000,8000],[8,1900,15200],[18,1800,32400],[32,1700,54400],[48,1600,76800]]);
+  const form = d.getElementById('trial-form');
+  assert.ok(form.hasAttribute('data-preview') && form.querySelector('[type=submit]').disabled);
+  assert.ok(!d.querySelector('script[src*=enquiry]'));
+  assert.equal(form.getAttribute('method'),'dialog');
+  assert.ok(!form.dispatchEvent(new d.defaultView.Event('submit',{cancelable:true})));
+  form.querySelector('[value=telegram]').click();
+  assert.equal(form.querySelector('#contact-value').type,'text');
   d.querySelectorAll('[data-choice]').forEach(a => {
     a.click();
     assert.equal(d.querySelector('[name=format]').value,a.dataset.choice);
@@ -65,8 +73,7 @@ for (const name of ['scratch','minecraft','roblox','unity','ai-programming','ai-
     for (let i=0;i<5;i++) d.querySelector('[data-hero-command=move]').click();
     assert.match(d.getElementById('hero-lab-status').textContent,/достигнута/);
   }
-  w.eval(read('enquiry.js'));
-  assert.equal(d.querySelector('.live-trial').href,'https://prestige-code.ru/'+name+'.html#trial');
+  assert.notEqual(d.querySelector('#course-select').value,'Помогите выбрать');
   w.close();
   const free = page('free-'+name).window;
   free.eval(read('app.js'));
@@ -77,42 +84,14 @@ for (const name of ['scratch','minecraft','roblox','unity','ai-programming','ai-
   assert.equal(free.document.querySelector('progress').value,6);
   free.close();
 }
-const hub = page('free-courses').window;
-let tick;
-hub.setInterval = fn => { tick = fn; return 1; };
-hub.clearInterval = () => { tick = null; };
-hub.eval(read('builder.js'));
-const el = selector => hub.document.querySelector(selector);
-const click = selector => el(selector).click();
-const score = () => el('#score').textContent;
-click('#play');
-assert.ok(!el('#pad').hidden,score());
-for (const dir of 'UUUURRDDRDDRRURRRUULU') {
-  const key = {U:'Up',D:'Down',L:'Left',R:'Right'}[dir];
-  el('.board').dispatchEvent(new hub.KeyboardEvent('keydown',{key:'Arrow'+key,bubbles:true}));
+for (const name of ['free-courses','index']) {
+  const w = page(name).window, d = w.document;
+  assert.ok(!d.querySelector('#builder,script[src*=builder]'));
+  assert.equal(d.querySelector('.course-card.unity img').getAttribute('src'),'assets/course-unity.webp');
+  const links = [...d.querySelectorAll('#projects a.showcase')].map(a=>a.href);
+  assert.deepEqual(links,['myGameSpider','hit-the-shape','PoliceEscape-WebGL'].map(n=>'https://maretdangaeva.github.io/'+n+'/'));
+  w.close();
 }
-assert.match(score(),/Победа/);
-click('#restore');
-click('[data-brush=wall]');
-click('.board button:nth-child(31)');
-click('.board button:nth-child(42)');
-click('#play');
-assert.match(score(),/перекрыт/);
-click('#restore');
-click('[data-brush=empty]');
-hub.document.querySelectorAll('.board .star').forEach(cell => cell.click());
-click('#play');
-assert.match(score(),/Добавьте/);
-click('[data-game=rain]');
-click('#play');
-tick();
-for(let i=0;i<3;i++) { click('[data-move=Left]'); tick(); }
-assert.match(score(),/Победа/);
-assert.equal(tick,null);
-click('#play');
-click('[data-game=maze]');
-assert.equal(tick,null);
-hub.close();
 
 const footer = read('components/footer.html').trim();
 const pages = fs.readdirSync(root).filter(name => name.endsWith('.html'));
@@ -127,10 +106,11 @@ for (const name of pages) {
   for (const link of win.document.querySelectorAll('a[href],img[src],script[src],link[rel=stylesheet]')) {
     const url = new URL(link.href || link.src);
     if(url.origin !== win.location.origin) continue;
+    if (link.matches('#projects a.showcase')) continue; // Other Pages repositories, checked above.
     const target = url.pathname.split('/prestige-code-site/')[1];
     assert.ok(target && fs.existsSync(path.join(root,target)),name+' '+url.href);
     if (url.hash) assert.ok(read(target).includes('id="'+url.hash.slice(1)+'"'),name+' '+url.href);
   }
   win.close();
 }
-console.log('PASS: prices, filters, curriculum, lesson progress, both games, Pages links, local resources and '+pages.length+' footers');
+console.log('PASS: prices, filters, curriculum, lesson progress, project gallery, preview-only forms, local resources and '+pages.length+' footers');

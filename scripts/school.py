@@ -70,8 +70,6 @@ def shell(key, title, description, body, scripts=()):
             (trial,'Запись','M4 6H20V21H4ZM8 3V8M16 3V8M4 11H20M9 16L11 18 15 14')]
     mobile = ''.join(f'<a href="{url}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icon}"/></svg>{label}</a>' for url,label,icon in dock)
     assets = ['app'] + list(scripts)
-    if not free:
-        assets += ['enquiry-config','enquiry']
     js = '\n'.join(f'<script defer src="{name}.js?v={V}"></script>' for name in assets)
     html = f'''<!doctype html>
 <html lang="ru"><head>
@@ -95,36 +93,42 @@ def shell(key, title, description, body, scripts=()):
 
 
 def form(c=None):
-    options = ''.join(f'<option>{item["title"]}</option>' for item in courses)
-    field = (f'<input type="hidden" name="course" value="{c["title"]}">' if c else
-             f'<label>Курс<select id="course-select" name="course"><option>Помогите выбрать</option>{options}</select></label>')
-    ident = c['id'] if c else 'home'
-    fields = read('components/form.html').replace('{{course}}',field).replace('{{id}}',ident if ident in ('home','scratch','roblox','minecraft') else 'course')
-    return f'''<section class="trial" id="trial"><div><h2>Бесплатный пробный урок</h2>
-<p>Ребёнок создаст первый проект с преподавателем. Мы свяжемся с вами и подберём время.</p>
-<div class="contact">WhatsApp или MAX<br><a href="https://wa.me/79993992202">+7 (999) 399-22-02</a></div></div>{fields}</section>'''
+    options = ''.join('<option' + (' selected' if c == item else '') + '>' + item['title'] + '</option>' for item in courses)
+    field = f'<label>Курс<select id="course-select" name="course"><option>Помогите выбрать</option>{options}</select></label>'
+    fields = read('components/form.html').replace('{{course}}',field).replace('{{id}}',c['id'] if c else 'home')
+    return f'''<section class="trial" id="trial">{read('components/trial-copy.html')}{fields}</section>'''
 
 
 def money(n):
     return f'{n:,} ₽'.replace(',', ' ')
 
 
+GROUP_RATE = 900
+PACKAGES = [(4,2000), (8,1900), (18,1800), (32,1700), (48,1600)]
+
+
 def pricing(count=None):
-    switch = '' if count else '''<div class="switch" aria-label="Размер пакета" role="group">
-<button data-count="32" aria-pressed="true">32 урока</button><button data-count="48" aria-pressed="false">48 уроков</button></div>'''
-    count = count or 32
-    # Amounts are in rubles. All supported packages divide evenly.
-    group = count * 950 * 95 // 100
-    solo = count * 1800 * 95 // 100
-    return f'''<section id="prices"><div class="heading"><h2>Стоимость занятий</h2>{switch}</div>
+    sizes = [count] if count else [32,48]
+    options = ''
+    amounts = ''
+    for i, size in enumerate(sizes):
+        label = '32 урока' if size == 32 else '48 уроков'
+        total = GROUP_RATE * size
+        if not count:
+            options += f'<button data-count="{size}" aria-pressed="{str(not i).lower()}">{label}</button>'
+        amounts += f'''<div data-package="{size}" {"hidden" if i else ""}>
+<p class="package">{label} <strong data-total="group">{money(total)}</strong></p>
+<p class="terms"><a href="https://dolyame.ru/" target="_blank" rel="noopener">Долями</a> · 4 платежа по <b data-part>{money(total//4)}</b></p></div>'''
+    if options:
+        options = f'<div class="switch" aria-label="Длительность курса в группе" role="group">{options}</div>'
+    rows = ''.join(f'<tr><th scope="row">{qty}</th><td>{money(rate)}</td><td>{money(qty*rate)}</td></tr>' for qty,rate in PACKAGES)
+    return f'''<section id="prices"><div class="heading"><h2>Стоимость занятий</h2></div>
 <div class="prices">
-<article><h3>В группе до 10 детей</h3><p class="rate">950 ₽ <span>за урок с ребёнка</span></p>
-<div class="package"><span><b data-size>{count} {"урока" if count == 32 else "уроков"}</b> со скидкой 5%</span><strong data-total="group">{money(group)}</strong></div>
-<p class="terms"><a href="https://dolyame.ru/" target="_blank" rel="noopener">Долями</a> · 4 платежа по <b data-part>{money(group//4)}</b></p>
+<article><h3>В группе до 10 детей</h3><p class="rate">{money(GROUP_RATE)} <span>за урок с ребёнка</span></p>
+{options}<div class="amounts" aria-live="polite">{amounts}</div>
 <a class="button" href="#trial" data-choice="group">Выбрать группу {arrow}</a></article>
-<article><h3>Индивидуально</h3><p class="rate">1 800 ₽ <span>за урок</span></p>
-<div class="package"><span><b data-size>{count} {"урока" if count == 32 else "уроков"}</b> со скидкой 5%</span><strong data-total="individual">{money(solo)}</strong></div>
-<p class="terms">Можно купить любое число уроков. Скидка действует только на полный пакет.</p>
+<article><h3>Индивидуально</h3>
+<table aria-label="Пакеты индивидуальных занятий"><thead><tr><th scope="col">Уроков</th><th scope="col">За урок</th><th scope="col">За пакет</th></tr></thead><tbody>{rows}</tbody></table>
 <a class="button" href="#trial" data-choice="individual">Выбрать индивидуально {arrow}</a></article></div></section>'''
 
 
@@ -147,17 +151,13 @@ def catalog(free=False):
 
 
 def home():
-    hero = f'''<section class="hero" id="about"><div>
-<div class="meta">Онлайн-школа для 1–9 классов</div>
-<h1>Программирование<br><em>и ИИ для детей</em></h1>
-<p>Дети создают игры, пишут код и учатся работать с нейросетями. Занятия с преподавателем онлайн два раза в неделю.</p>
-<div class="actions"><a class="button" href="#trial">Бесплатный пробный урок {arrow}</a><a href="#courses">Выбрать курс</a></div>
-</div><div class="portrait"><img src="assets/hero-student.webp" alt="Ученик за ноутбуком" fetchpriority="high"><img src="assets/pilot.svg" alt=""></div></section>'''
-    tour = f'''<section id="free-courses" class="feature"><div><h2>Конструкторы игр</h2>
-<p>Постройте лабиринт или придумайте свой звёздный дождь. В редакторе можно менять уровень и сразу проверять их в игре.</p>
-<a class="button" href="free-courses.html#builder">Собрать игру {arrow}</a>
-<a class="plain" href="free-courses.html#courses">Все бесплатные уроки</a></div>
-<a class="preview" href="free-courses.html#builder" aria-label="Открыть редактор лабиринта">{preview()}</a></section>
+    hero = f'''<section class="hero" id="about"><div class="intro">
+<div class="meta">1–9 классы · Онлайн дважды в неделю</div>
+<h1>Школа<br>программирования<br><em>и ИИ для детей</em></h1>
+<p>Дети пишут код, создают сайты и игры, генерируют изображения и видео. Первый проект сделают на бесплатном уроке с преподавателем.</p>
+<div class="actions"><a class="button" href="#trial">Попробовать бесплатно {arrow}</a><a href="#courses">Выбрать курс</a></div>
+</div><div class="portrait"><img src="assets/hero-student-cutout.png" alt="Ученик за ноутбуком" fetchpriority="high"><span aria-hidden="true">&lt;/&gt;</span></div></section>'''
+    tour = f'''<div id="free-courses">{gallery(home=True)}</div>
 <section id="how" class="how"><h2>Как проходит урок</h2>
 <div><h3>Разбираем задачу</h3><p>Как сделать, чтобы дверь в игре открывалась только у того, кто нашёл ключ?</p></div>
 <div><h3>Пишем код</h3><p>Ребёнок добавляет ключ и условие открытия двери. Преподаватель подсказывает, где искать ошибку.</p></div>
@@ -185,8 +185,9 @@ def course(c):
     if key == 'scratch':
         media = read('components/scratch.html')
         dialog = '''<dialog id="scratch-project-dialog"><button class="dialog-close" aria-label="Закрыть">×</button><h3 id="scratch-project-dialog-title"></h3><p id="scratch-project-controls"></p><div id="scratch-player"></div><a id="scratch-project-original" target="_blank" rel="noopener">Открыть в Scratch</a></dialog>'''
+    mark = '<img class="unity-mark" src="assets/course-unity.webp" alt="">' if key == 'unity' else ''
     hero = f'''<section class="hero detail"><div><div class="meta">{c['age']} · {c['length']} · онлайн</div>
-<h1>{name}</h1><p>{desc}</p><div class="actions"><a class="button" href="#trial">Пробный урок бесплатно {arrow}</a><a href="#program">Программа</a></div></div>{media}</section>'''
+<h1>{mark}{name}</h1><p>{desc}</p><div class="actions"><a class="button" href="#trial">Пробный урок бесплатно {arrow}</a><a href="#program">Программа</a></div></div>{media}</section>'''
     items = []
     for i,(label,*topics) in enumerate(programs[key]):
         topics_html = ''.join(f'<li>{escape(t)}</li>' for t in topics)
@@ -210,16 +211,16 @@ def course(c):
     shell(key, name+' для детей',desc,hero+examples+curriculum+lessons+pricing(c['count'])+form(c),['scratch'] if key=='scratch' else [])
 
 
-def preview():
-    level = {40:'pilot',7:'star',18:'star',35:'star',**{i:'wall' for i in [3,5,11,13,16,21,24,25,26,32,34,42,47]}}
-    return ''.join(f'<i class="{level.get(i,"")}"></i>' for i in range(50))
+def gallery(home=False):
+    link = f'<a class="plain" href="free-courses.html">Бесплатные уроки {arrow}</a>' if home else ''
+    return f'''<section class="gallery" id="projects"><div class="heading"><h2>Готовые проекты</h2>{link}</div>
+{read('components/projects.html')}</section>'''
 
 
 def hub():
-    body = f'''<section class="free-top"><h1>Бесплатные уроки</h1>
-<nav><a href="#builder">Конструкторы игр ↓</a><a href="#courses">12 уроков по курсам ↓</a></nav></section>
-<section id="builder">{read("components/builder.html")}</section>'''
-    shell('free-courses','Бесплатные уроки и конструкторы игр','Соберите игру в браузере или выберите пошаговый урок по одному из шести направлений.',body+catalog(True),['builder'])
+    body = '''<section class="free-top"><h1>Бесплатные уроки</h1>
+<nav><a href="#courses">12 уроков по курсам ↓</a><a href="#projects">Готовые проекты ↓</a></nav></section>'''
+    shell('free-courses','Бесплатные уроки и готовые проекты','Два пошаговых урока по каждому курсу и готовые проекты, которые можно открыть в браузере.',body+catalog(True)+gallery())
 
 
 def lesson_page(c):
@@ -229,7 +230,7 @@ def lesson_page(c):
 <p>{c['prepare']}</p>{tool}</section>
 <div class="reader"><aside><nav>''' + ''.join(f'<a href="#lesson-{i}">{i}. {l["title"]}</a>' for i,l in enumerate(c['lessons'],1)) + '''
 </nav><progress id="learning-progress" max="6" value="0" aria-label="Прогресс"></progress><p id="learning-status" role="status"></p>
-<a class="plain" href="free-courses.html#builder">Конструкторы игр →</a></aside><div>'''
+<a class="plain" href="free-courses.html#projects">Готовые проекты →</a></aside><div>'''
     for i, lesson in enumerate(c['lessons'],1):
         steps = []
         for j,(title,paragraphs) in enumerate(lesson['steps']):

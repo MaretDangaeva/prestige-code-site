@@ -1,6 +1,6 @@
 (() => {
   const all = selector => [...document.querySelectorAll(selector)];
-  const legacy = { '#algorithms':'scratch', '#minecraft-loops':'minecraft', '#roblox-code':'roblox' };
+  const legacy = { '#builder':'projects', '#algorithms':'scratch', '#minecraft-loops':'minecraft', '#roblox-code':'roblox' };
   if (legacy[location.hash]) document.getElementById(legacy[location.hash])?.scrollIntoView();
   const menu = document.querySelector('.menu');
   document.addEventListener('click', e => {
@@ -25,14 +25,23 @@
       card.hidden = grade !== 'all' && !card.dataset.grades.includes(grade);
     });
   });
-  const money = n => new Intl.NumberFormat('ru-RU').format(n) + ' ₽';
   select('[data-count]', ({count}) => {
-    all('[data-size]').forEach(node => node.textContent = count === '32' ? '32 урока' : '48 уроков');
-    const group = count * 950 * 95 / 100;
-    document.querySelector('[data-total="group"]').textContent = money(group);
-    document.querySelector('[data-total="individual"]').textContent = money(count * 1800 * 95 / 100);
-    document.querySelector('[data-part]').textContent = money(group / 4);
+    all('[data-package]').forEach(panel => panel.hidden = panel.dataset.package !== count);
   });
+  const preview = document.querySelector('#trial-form[data-preview]');
+  if (preview) {
+    preview.addEventListener('submit', event => event.preventDefault());
+    const contact = preview.elements.contact;
+    const label = preview.querySelector('#contact-label');
+    function updateContact() {
+      const telegram = preview.elements['contact-method'].value === 'telegram';
+      label.textContent = telegram ? 'Телефон или имя пользователя' : 'Номер телефона';
+      contact.type = contact.inputMode = telegram ? 'text' : 'tel';
+      contact.placeholder = telegram ? '@username или +7 (999) 000-00-00' : '+7 (999) 000-00-00';
+    }
+    preview.addEventListener('change', updateContact);
+    updateContact();
+  }
   all('[data-choice]').forEach(link => link.addEventListener('click', () => {
     const field = document.querySelector('select[name=format]');
     if (!field) return;

@@ -98,7 +98,8 @@ async function checkFrontend() {
   const source = fs.readFileSync(path.join(root, 'enquiry.js'), 'utf8');
   for (const page of ['index', 'scratch', 'minecraft', 'roblox', 'unity', 'ai-programming', 'ai-games']) {
     const html = fs.readFileSync(path.join(root, page + '.html'), 'utf8');
-    assert.match(html, /enquiry-config\.js.*[\s\S]*enquiry\.js/);
+    // Keep exercising the dormant handler with mocks. The published preview must not load it.
+    assert.doesNotMatch(html, /<script[^>]+enquiry(?:-config)?\.js/);
     const dom = new JSDOM(html, { url: 'https://prestige-code.ru/' + page + '.html', runScripts: 'outside-only' });
     const w = dom.window, form = w.document.getElementById('trial-form'), calls = [], goals = [];
     w.ym = (...args) => goals.push(args);

@@ -262,7 +262,7 @@
     "id": "unity",
     "title": "Unity",
     "age": "От 10 лет",
-    "image": "assets/unity-official.png",
+    "image": "assets/course-unity.webp",
     "theme": "mint",
     "description": "Проверьте физику в 3D-сцене, затем добавьте цель и первый скрипт на C#. Два связанных шага к собственной механике.",
     "prepare": "Установите Unity Hub и Unity Editor с шаблоном для 3D-проекта.",

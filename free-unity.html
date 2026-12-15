@@ -5,9 +5,9 @@
 <meta name="description" content="Шар падает на плоскость и останавливается благодаря физике.">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="school.css?v=20261215-1">
-<script defer src="app.js?v=20261215-1"></script>
-<script defer src="content-pages.js?v=20261215-1"></script>
+<link rel="stylesheet" href="school.css?v=20261215-2">
+<script defer src="app.js?v=20261215-2"></script>
+<script defer src="content-pages.js?v=20261215-2"></script>
 </head><body>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -28,7 +28,7 @@ ym(115082305,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 <p>Установите Unity Hub и Unity Editor с шаблоном для 3D-проекта.</p><a class="plain" href="https://unity.com/download" target="_blank" rel="noopener">Подготовить Unity ↗</a></section>
 <div class="reader"><aside><nav><a href="#lesson-1">1. Шар и сила тяжести</a><a href="#lesson-2">2. Цель, которая замечает шар</a>
 </nav><progress id="learning-progress" max="6" value="0" aria-label="Прогресс"></progress><p id="learning-status" role="status"></p>
-<a class="plain" href="free-courses.html#builder">Конструкторы игр →</a></aside><div><article id="lesson-1"><div class="meta">Урок 1 · 25–35 минут</div>
+<a class="plain" href="free-courses.html#projects">Готовые проекты →</a></aside><div><article id="lesson-1"><div class="meta">Урок 1 · 25–35 минут</div>
 <h2>Шар и сила тяжести</h2><p>Шар падает на плоскость и останавливается благодаря физике.</p><ol class="steps"><li><h3>Создайте 3D-сцену</h3><p>Создайте 3D-проект. Через меню создания 3D-объектов добавьте Plane и Sphere. У Plane задайте Position (0, 0, 0), у Sphere — (0, 3, 0).</p><p>Плоскость будет полом, шар — объектом эксперимента. Выделите объекты по очереди и найдите компонент Transform в Inspector.</p></li><li><h3>Включите физику</h3><p>Выберите Sphere и добавьте Rigidbody. Оставьте включённой гравитацию и не включайте Is Kinematic. У шара должен остаться Sphere Collider, а у пола — Collider.</p><p>Нажмите Play. В окне Scene можно наблюдать за шаром: он падает на пол. Если в Game его не видно, проверьте положение и направление камеры.</p></li><li><h3>Проведите эксперимент</h3><p>Остановите Play. Измените высоту шара и снова запустите сцену. Затем добавьте ещё один Cube на пол и посмотрите, как меняется столкновение.</p><p>Положение объектов для следующего запуска настраивайте вне Play. Сохраните сцену и проект. Назовите компоненты, отвечающие за положение и физику.</p></li></ol>
 <fieldset><legend>Проверьте результат</legend><label><input type="checkbox" data-lesson-check>Шар падает при запуске</label><label><input type="checkbox" data-lesson-check>Пол останавливает шар</label><label><input type="checkbox" data-lesson-check>Могу изменить начальную высоту и повторить опыт</label></fieldset><p><strong>Ещё задание. </strong>Соберите из кубов небольшую башню. Добавьте Rigidbody её элементам и проверьте, что случится при падении шара.</p><a class="plain" href="https://docs.unity3d.com/Manual/class-Rigidbody.html" target="_blank" rel="noopener">Компонент Rigidbody: руководство Unity ↗</a></article><article id="lesson-2"><div class="meta">Урок 2 · 25–40 минут</div>
 <h2>Цель, которая замечает шар</h2><p>При попадании шара в область цели появляется сообщение, а цель исчезает.</p><ol class="steps"><li><h3>Подготовьте сцену</h3><p>Откройте первый проект. Уберите дополнительные объекты из траектории шара. Оставьте Sphere в позиции (0, 3, 0), а Plane — в (0, 0, 0). У Sphere оставьте Rigidbody и Collider, назначьте встроенный тег Player.</p><p>Добавьте Cube с именем Goal: Position (0, 1, 0), Scale (2, 0.5, 2). В его Box Collider включите Is Trigger. Цель находится на пути падающего шара.</p></li><li><h3>Добавьте скрипт Goal</h3><p>Создайте C#-скрипт с именем Goal. Имя файла Goal.cs должно совпасть с именем класса. Замените код примером ниже и прикрепите скрипт к кубу Goal.</p><p>OnTriggerEnter вызывается при входе объекта в область триггера. В примере проверяется тег Player — так цель реагирует именно на шар.</p><div class="lesson-snippet"><button data-copy="code-2" hidden>Скопировать</button>C#<pre><code id="code-2">using UnityEngine;

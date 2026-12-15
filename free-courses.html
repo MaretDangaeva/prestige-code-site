@@ -1,13 +1,12 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Бесплатные уроки и конструкторы игр | Prestige.code</title>
-<meta name="description" content="Соберите игру в браузере или выберите пошаговый урок по одному из шести направлений.">
+<title>Бесплатные уроки и готовые проекты | Prestige.code</title>
+<meta name="description" content="Два пошаговых урока по каждому курсу и готовые проекты, которые можно открыть в браузере.">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="school.css?v=20261215-1">
-<script defer src="app.js?v=20261215-1"></script>
-<script defer src="builder.js?v=20261215-1"></script>
+<link rel="stylesheet" href="school.css?v=20261215-2">
+<script defer src="app.js?v=20261215-2"></script>
 </head><body>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -25,26 +24,7 @@ ym(115082305,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 <a class="button" href="index.html#trial">Пробный урок</a>
 <details class="menu"><summary aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6H21M3 12H21M3 18H21"/></svg></summary><nav aria-label="Меню"><a href="index.html">На главную</a><a href="index.html#courses">Курсы</a><a href="free-courses.html">Бесплатные уроки</a><a href="index.html#prices">Стоимость</a><a href="blog.html">Блог</a></nav></details></header>
 <main id="main" class="wrap"><section class="free-top"><h1>Бесплатные уроки</h1>
-<nav><a href="#builder">Конструкторы игр ↓</a><a href="#courses">12 уроков по курсам ↓</a></nav></section>
-<section id="builder"><div class="heading">
-  <h2>Конструкторы игр</h2>
-  <div class="switch" role="group" aria-label="Выбор игры"><button data-game="maze" aria-pressed="true">Лабиринт</button><button data-game="rain" aria-pressed="false">Звёздный дождь</button></div>
-</div>
-<noscript>Для редактора нужен JavaScript. Ниже доступны все пошаговые уроки.</noscript>
-<div class="studio" hidden>
-  <div class="board" tabindex="0" aria-label="Игровое поле"></div>
-  <div class="tools">
-    <h3 id="task"></h3><p id="guide"></p>
-    <div id="brushes" role="group" aria-label="Инструменты">
-      <button data-brush="star" aria-pressed="true"><i class="star"></i>Звезда</button>
-      <button data-brush="wall" aria-pressed="false"><i class="wall"></i>Стена</button>
-      <button data-brush="empty" aria-pressed="false">Ластик</button>
-    </div>
-    <div id="pad" hidden><button data-move="Left" aria-label="Влево">←</button><button data-move="Up" aria-label="Вверх">↑</button><button data-move="Down" aria-label="Вниз">↓</button><button data-move="Right" aria-label="Вправо">→</button></div>
-    <p role="status" id="score"></p>
-    <div class="actions"><button id="play" class="button">Играть</button><button id="restore">Сбросить</button></div>
-  </div>
-</div></section><section id="courses"><div class="heading"><h2>Уроки по курсам</h2>
+<nav><a href="#courses">12 уроков по курсам ↓</a><a href="#projects">Готовые проекты ↓</a></nav></section><section id="courses"><div class="heading"><h2>Уроки по курсам</h2>
 <div class="switch" role="group" aria-label="Класс ребёнка"><button data-grade="all" aria-pressed="true">Все</button><button data-grade="junior" aria-pressed="false">1–4 класс</button><button data-grade="middle" aria-pressed="false">5–9 класс</button></div></div>
 <div id="course-grid"><a href="free-scratch.html" id="scratch" aria-labelledby="name-scratch" class="course-card scratch" data-grades="junior">
 <div class="card-top"><span>от 7 лет · 2 урока</span><img src="assets/course-scratch.webp" alt=""></div>
@@ -53,12 +33,29 @@ ym(115082305,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 <h3 id="name-minecraft">Minecraft</h3><ol><li>Маршрут для героя</li><li>Постройка с повторениями</li></ol><span class="go">Начать <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a><a href="free-roblox.html" id="roblox" aria-labelledby="name-roblox" class="course-card roblox" data-grades="junior middle">
 <div class="card-top"><span>от 9 лет · 2 урока</span><img src="assets/roblox/school-studio.png" alt=""></div>
 <h3 id="name-roblox">Roblox Studio</h3><ol><li>Первый 3D-уровень</li><li>Деталь меняет цвет</li></ol><span class="go">Начать <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a><a href="free-unity.html" id="unity" aria-labelledby="name-unity" class="course-card unity" data-grades="middle">
-<div class="card-top"><span>от 10 лет · 2 урока</span><img src="assets/unity-official.png" alt=""></div>
+<div class="card-top"><span>от 10 лет · 2 урока</span><img src="assets/course-unity.webp" alt=""></div>
 <h3 id="name-unity">Unity</h3><ol><li>Шар и сила тяжести</li><li>Цель, которая замечает шар</li></ol><span class="go">Начать <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a><a href="free-ai-programming.html" id="ai-programming" aria-labelledby="name-ai-programming" class="course-card ai-programming" data-grades="middle">
 <div class="card-top"><span>от 10 лет · 2 урока</span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M28 4Q28 30 3 33Q27 34 28 61Q31 34 54 33Q31 30 28 4M51 2Q51 14 40 14Q51 15 51 26Q52 15 63 14Q52 14 51 2"/></svg></div>
 <h3 id="name-ai-programming">ИИ в программи&shy;ровании</h3><ol><li>Промпт для собственного мира</li><li>Интерактивная открытка о своём мире</li></ol><span class="go">Начать <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a><a href="free-ai-games.html" id="ai-games" aria-labelledby="name-ai-games" class="course-card ai-games" data-grades="middle">
 <div class="card-top"><span>от 10 лет · 2 урока</span><img src="assets/pilot.svg" alt=""></div>
-<h3 id="name-ai-games">Разработка игр с ИИ</h3><ol><li>Прототип игры на бумаге</li><li>Кнопка открывает портал в Roblox</li></ol><span class="go">Начать <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a></div></section></main>
+<h3 id="name-ai-games">Разработка игр с ИИ</h3><ol><li>Прототип игры на бумаге</li><li>Кнопка открывает портал в Roblox</li></ol><span class="go">Начать <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a></div></section><section class="gallery" id="projects"><div class="heading"><h2>Готовые проекты</h2></div>
+<div class="gallery-grid">
+  <a class="showcase" href="https://maretdangaeva.github.io/myGameSpider/" target="_blank" rel="noopener">
+    <div class="shot spider"><img src="assets/gallery/spider.png" loading="lazy" alt="Герой на паутине между крышами на закате"></div>
+    <h3>Spider Lab <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
+    <p>Веб-приложение с 2D-сценой. Меняйте погоду и время суток, чтобы увидеть, как выглядит город.</p>
+  </a>
+  <a class="showcase" href="https://maretdangaeva.github.io/hit-the-shape/" target="_blank" rel="noopener">
+    <div class="shot"><img src="assets/gallery/shape.svg" loading="lazy" alt="Hit The Shape"></div>
+    <h3>Hit The Shape <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
+    <p>Головоломка на Unity. Рассчитайте траекторию шарика, чтобы одним броском задеть все фигуры.</p>
+  </a>
+  <a class="showcase" href="https://maretdangaeva.github.io/PoliceEscape-WebGL/" target="_blank" rel="noopener">
+    <div class="shot"><img src="assets/gallery/escape.svg" loading="lazy" alt="Police Escape"></div>
+    <h3>Police Escape <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
+    <p>Игра на Unity о полицейской погоне. Откройте её в браузере на компьютере.</p>
+  </a>
+</div></section></main>
 <footer class="footer site-footer">
   <div class="wrap">
     <div class="footer-top">
