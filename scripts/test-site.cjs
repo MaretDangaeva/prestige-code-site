@@ -32,49 +32,88 @@ home.window.document.querySelector('[data-grade="junior"]').click();
 assert.equal(cards.filter(card => !card.hidden).length, 3);
 home.window.document.querySelector('[data-grade="all"]').click();
 assert.equal(cards.filter(card => !card.hidden).length, 6);
-assert.ok(home.window.document.querySelector('.lesson-visual'));
-home.window.document.querySelectorAll('[data-format]').forEach(tab => {
-  tab.click();
-  assert.equal(tab.getAttribute('aria-selected'), 'true');
-  assert.equal(home.window.document.querySelector('#format-panel').getAttribute('aria-labelledby'), tab.id);
-  assert.ok(home.window.document.querySelector('#format-panel h3').textContent);
-});
+home.window.document.querySelector('[data-grade="middle"]').click();
+assert.equal(cards.filter(card => !card.hidden).length, 5);
+function pricing(d, lessons) {
+  const values = lessons === 32 ? [28880,7220,54720] : [43320,10830,82080];
+  ['[data-total="group"]','[data-part]','[data-total="individual"]'].forEach((key,i) => {
+    assert.equal(number(d.querySelector(key)), values[i]);
+  });
+  assert.doesNotMatch(d.body.textContent,/32 уроков/);
+  assert.equal(d.querySelectorAll('#prices a[href="https://dolyame.ru/"]').length,1);
+  assert.match(d.querySelector('.prices article:last-child').textContent,/любое число/);
+  d.querySelectorAll('[data-choice]').forEach(a => {
+    a.click();
+    assert.equal(d.querySelector('[name=format]').value,a.dataset.choice);
+  });
+}
+for (const n of [32,48,32]) {
+  home.window.document.querySelector('[data-count="'+n+'"]').click();
+  pricing(home.window.document,n);
+}
 home.window.close();
 
 for (const name of ['scratch','minecraft','roblox','unity','ai-programming','ai-games']) {
-  const lessons = ['scratch','minecraft'].includes(name) ? 32 : 48;
   const dom = page(name), w = dom.window, d = w.document;
-  // Verify the visible HTML fallback as well as the JavaScript calculation.
-  assert.equal(number(d.querySelector('[data-price-total="individual"]')), 1800 * lessons, name);
-  assert.equal(number(d.querySelector('[data-price-total="group"]')), 950 * lessons, name);
-  assert.equal(number(d.querySelector('[data-price-lesson="group"]')), 950, name);
-  const discount = d.querySelector('[id$="discount"]');
-  assert.ok(discount, name);
-  assert.equal(d.querySelector('.split-availability'), null, name);
-  const controller = ['scratch','minecraft','roblox'].includes(name) ? name + '.js' : 'course-pages.js';
-  w.eval(read(controller));
-  assert.equal(number(d.querySelector('[data-price-total="group"]')), 950 * lessons, name);
-  assert.equal(number(d.querySelector('#split-monthly')), Math.round(950 * lessons / 6), name);
-  const individual = d.querySelector('[name="split-format"][value="individual"]');
-  individual.checked = true;
-  individual.dispatchEvent(new w.Event('change', { bubbles: true }));
-  assert.equal(number(d.querySelector('#split-monthly')), Math.round(1800 * lessons / 6), name);
-  discount.checked = true;
-  discount.dispatchEvent(new w.Event('change', { bubbles: true }));
-  for (const [format, rate] of [['group',950],['individual',1800]]) {
-    assert.equal(number(d.querySelector(`[data-price-lesson="${format}"]`)), rate * .95, name);
-    assert.equal(number(d.querySelector(`[data-price-total="${format}"]`)), rate * lessons * .95, name);
+  const lessons = ['scratch','minecraft'].includes(name) ? 32 : 48;
+  w.eval(read('app.js'));
+  pricing(d,lessons);
+  assert.equal(d.querySelectorAll('#program li').length,lessons);
+  assert.equal(d.querySelector('#free-courses a').getAttribute('href'),'free-'+name+'.html');
+  if (name==='scratch') {
+    w.eval(read('scratch.js'));
+    for (let i=0;i<5;i++) d.querySelector('[data-hero-command=move]').click();
+    assert.match(d.getElementById('hero-lab-status').textContent,/достигнута/);
   }
-  assert.equal(number(d.querySelector('#split-monthly')), Math.round(1800 * lessons * .95 / 6), name);
-  d.querySelectorAll('[data-old-price]').forEach(price => assert.equal(price.hidden, false));
-  discount.checked = false;
-  discount.dispatchEvent(new w.Event('change', { bubbles: true }));
-  assert.equal(number(d.querySelector('[data-price-total="group"]')), 950 * lessons, name);
-  d.querySelectorAll('[data-old-price]').forEach(price => assert.equal(price.hidden, true));
-  assert.equal(d.querySelector('#results h2').textContent, 'Проекты на курсе', name);
-  assert.equal(d.querySelector('.concept-heading > p'), null, name);
-  dom.window.close();
+  w.eval(read('enquiry.js'));
+  assert.equal(d.querySelector('.live-trial').href,'https://prestige-code.ru/'+name+'.html#trial');
+  w.close();
+  const free = page('free-'+name).window;
+  free.eval(read('app.js'));
+  free.eval(read('content-pages.js'));
+  const checks = free.document.querySelectorAll('[data-lesson-check]');
+  assert.equal(checks.length,6);
+  checks.forEach(c => c.click());
+  assert.equal(free.document.querySelector('progress').value,6);
+  free.close();
 }
+const hub = page('free-courses').window;
+let tick;
+hub.setInterval = fn => { tick = fn; return 1; };
+hub.clearInterval = () => { tick = null; };
+hub.eval(read('builder.js'));
+const el = selector => hub.document.querySelector(selector);
+const click = selector => el(selector).click();
+const score = () => el('#score').textContent;
+click('#play');
+assert.ok(!el('#pad').hidden,score());
+for (const dir of 'UUUURRDDRDDRRURRRUULU') {
+  const key = {U:'Up',D:'Down',L:'Left',R:'Right'}[dir];
+  el('.board').dispatchEvent(new hub.KeyboardEvent('keydown',{key:'Arrow'+key,bubbles:true}));
+}
+assert.match(score(),/Победа/);
+click('#restore');
+click('[data-brush=wall]');
+click('.board button:nth-child(31)');
+click('.board button:nth-child(42)');
+click('#play');
+assert.match(score(),/перекрыт/);
+click('#restore');
+click('[data-brush=empty]');
+hub.document.querySelectorAll('.board .star').forEach(cell => cell.click());
+click('#play');
+assert.match(score(),/Добавьте/);
+click('[data-game=rain]');
+click('#play');
+tick();
+for(let i=0;i<3;i++) { click('[data-move=Left]'); tick(); }
+assert.match(score(),/Победа/);
+assert.equal(tick,null);
+click('#play');
+click('[data-game=maze]');
+assert.equal(tick,null);
+hub.close();
+
 const footer = read('components/footer.html').trim();
 const pages = fs.readdirSync(root).filter(name => name.endsWith('.html'));
 for (const name of pages) {
@@ -83,5 +122,15 @@ for (const name of pages) {
   assert.ok(html.includes('https://t.me/prestigecodee'), name);
   assert.ok(html.includes('https://www.instagram.com/prestigecodeschool/'), name);
   assert.ok(html.includes('https://m.vk.ru/prestigecode'), name);
+  assert.doesNotMatch(html,/Сплит|pay\.yandex/i);
+  const win = page(name.slice(0,-5)).window;
+  for (const link of win.document.querySelectorAll('a[href],img[src],script[src],link[rel=stylesheet]')) {
+    const url = new URL(link.href || link.src);
+    if(url.origin !== win.location.origin) continue;
+    const target = url.pathname.split('/prestige-code-site/')[1];
+    assert.ok(target && fs.existsSync(path.join(root,target)),name+' '+url.href);
+    if (url.hash) assert.ok(read(target).includes('id="'+url.hash.slice(1)+'"'),name+' '+url.href);
+  }
+  win.close();
 }
-console.log(`PASS: course links, restored format tabs, 1800/950 rates, 5% discount and Split on all six courses, ${pages.length} identical social footers.`);
+console.log('PASS: prices, filters, curriculum, lesson progress, both games, Pages links, local resources and '+pages.length+' footers');

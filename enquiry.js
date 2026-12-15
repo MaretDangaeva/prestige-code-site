@@ -1,6 +1,23 @@
 (() => {
   const form = document.getElementById('trial-form');
   if (!form) return;
+  // Static preview has no PHP. Route to the matching live form before collecting any personal data.
+  if (location.hostname === 'maretdangaeva.github.io') {
+    const link = document.createElement('a');
+    const page = location.pathname.split('/').pop() || 'index.html';
+    const target = new URL('https://prestige-code.ru/');
+    if (['scratch','minecraft','roblox','unity','ai-programming','ai-games'].some(key => page === key + '.html')) target.pathname = '/' + page;
+    const visit = window.PRESTIGE_VISIT || {};
+    for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) {
+      if (visit[key]) target.searchParams.set(key, visit[key]);
+    }
+    target.hash = 'trial';
+    link.className = 'button live-trial';
+    link.href = target.href;
+    link.textContent = 'Записаться на сайте школы →';
+    form.replaceWith(link);
+    return;
+  }
   form.querySelectorAll('input, textarea').forEach(input => input.classList.add('ym-disable-keys'));
   const contactField = document.getElementById('contact-value');
   const contactLabel = document.getElementById('contact-label');

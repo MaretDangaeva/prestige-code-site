@@ -84,42 +84,9 @@ def cta(title, text, href, label):
     return f'<section class="content-cta wrap"><div><h2>{title}</h2><p>{text}</p></div><a class="button" href="{href}">{label} {ARROW}</a></section>'
 
 
-def build_lessons():
-    for course in COURSES:
-        slug = course['id']
-        paid = course.get('coursepage', slug+'.html')
-        title = course['title']
-        outline = ''.join(f'<a href="#lesson-{i+1}"><span>0{i+1}</span><b>{lesson["title"]}</b><small>{lesson["time"]}</small>{ARROW}</a>' for i, lesson in enumerate(course['lessons']))
-        hero = f'''<section class="lesson-hero wrap theme-{course['theme']}"><div><p class="content-eyebrow">{title.upper()} / БЕСПЛАТНЫЕ УРОКИ</p><h1>Первые шаги.<br /><span>Свой результат.</span></h1><p>{course['description']}</p><div class="lesson-hero-badges"><span>2 урока</span><span>{course['age']}</span><span>В своём темпе</span></div></div><div class="lesson-hero-visual"><img src="{course['image']}" alt="{title}" width="500" height="320"/><span>Идея → практика → проект</span></div></section><nav class="lesson-outline wrap" aria-label="Два бесплатных урока">{outline}</nav>'''
-        tool = f'<a href="{course["toolurl"]}" target="_blank" rel="noopener noreferrer">{course["tooltext"]} {ARROW}</a>' if course['toolurl'] else ''
-        prep = f'''<aside class="lesson-preparation wrap"><div><h2>Перед началом</h2><p>{course['prepare']}</p>{tool}</div><div class="lesson-progress"><label for="learning-progress">Отмечайте выполненные пункты</label><progress id="learning-progress" max="6" value="0">0 из 6</progress><span id="learning-status" role="status">Выполнено 0 из 6</span></div></aside>'''
-        blocks = []
-        for i, lesson in enumerate(course['lessons']):
-            steps = []
-            for j, (heading, paragraphs) in enumerate(lesson['steps']):
-                snippet = ''
-                if j == 1 and lesson.get('code'):
-                    snippet_id = f'snippet-{slug}-{i+1}'
-                    snippet = f'''<div class="lesson-snippet"><div><span>{lesson['language']}</span><button type="button" data-copy="{snippet_id}" hidden>Скопировать</button></div><pre><code id="{snippet_id}">{escape(lesson['code'])}</code></pre><p class="copy-feedback" role="status" hidden></p></div>'''
-                steps.append('<li><h3>'+heading+'</h3>'+''.join('<p>'+escape(p)+'</p>' for p in paragraphs)+snippet+'</li>')
-            checks = ''.join(f'<label><input type="checkbox" data-lesson-check/><span>{escape(check)}</span></label>' for check in lesson['checks'])
-            source = f'<p class="lesson-reference">Справка по инструменту: <a href="{lesson["source"]}" target="_blank" rel="noopener noreferrer">{lesson["sourcename"]}</a></p>' if lesson.get('source') else ''
-            practice = f'<a class="button lesson-practice" href="{lesson["practice"]}" target="_blank" rel="noopener noreferrer">Открыть практику на Code.org {ARROW}</a>' if lesson.get('practice') else ''
-            next_link = '<a class="lesson-next" href="#lesson-2">Перейти ко второму уроку '+ARROW+'</a>' if i == 0 else f'<a class="lesson-next" href="{paid}">Посмотреть полную программу {ARROW}</a>'
-            blocks.append(f'''<article class="free-lesson wrap" id="lesson-{i+1}"><header class="free-lesson-heading"><span>УРОК 0{i+1}</span><h2>{lesson['title']}</h2><small>{lesson['time']} · ориентир для практики</small></header><div class="free-lesson-layout"><aside class="lesson-goal"><span>ЧТО ПОЛУЧИТСЯ</span><p>{lesson['goal']}</p>{practice}</aside><div class="lesson-body"><ol class="lesson-steps">{''.join(steps)}</ol><fieldset class="lesson-checks"><legend>Проверьте результат</legend>{checks}</fieldset><aside class="lesson-challenge"><h3>Сделайте по-своему</h3><p>{lesson['challenge']}</p></aside>{source}{next_link}</div></div></article>''')
-        page('free-'+slug+'.html', 'Два бесплатных урока: '+title, course['description'], breadcrumbs([('free-courses.html', 'Бесплатные уроки'), (None, title)])+hero+prep+''.join(blocks)+cta('Продолжим с преподавателем?', 'На бесплатном пробном занятии ребёнок создаст первый проект. Дальше — программа курса и собственные идеи.', paid+'#trial', 'На бесплатный пробный урок'), active=1, extra_class='lesson-page')
-    hub_cards = []
-    aliases = {'scratch': ['algorithms'], 'minecraft': ['minecraft-loops'], 'roblox': ['roblox-code']}
-    for course in COURSES:
-        legacy = ''.join(f'<span class="legacy-anchor" id="{a}" aria-hidden="true"></span>' for a in aliases.get(course['id'], []))
-        titles = ''.join('<li>'+lesson['title']+'</li>' for lesson in course['lessons'])
-        hub_cards.append(f'''<article class="lesson-course-card theme-{course['theme']}" id="{course['id']}">{legacy}<a href="free-{course['id']}.html"><div class="lesson-course-top"><span>{course['age']} · 2 урока</span><span class="lesson-course-arrow">{ARROW}</span></div><img src="{course['image']}" alt="" width="180" height="120" loading="lazy"/><h2>{course['title']}</h2><ol>{titles}</ol><span class="lesson-course-start">Начать бесплатно {ARROW}</span></a></article>''')
-    hub = '''<section class="lessons-hub-hero wrap"><div><p class="content-eyebrow">ПОПРОБУЙТЕ СВОЮ ИДЕЮ</p><h1>Шесть направлений.<br /><span>Двенадцать первых шагов.</span></h1><p>По два бесплатных урока на каждый курс. Выбирайте, создавайте и находите то, к чему хочется вернуться.</p></div><span aria-hidden="true">{ }<i>✳</i></span></section>'''
-    page('free-courses.html', 'Бесплатные уроки по шести курсам', '12 бесплатных пошаговых уроков: Scratch, Minecraft, Roblox, Unity, ИИ в программировании и создании игр. По два урока на отдельной странице каждого курса.', hub+'<section class="lesson-catalog wrap" aria-label="Выбрать курс">'+''.join(hub_cards)+'</section>'+cta('Первый проект — вместе с преподавателем', 'Если хочется попробовать с поддержкой, приходите на бесплатное пробное занятие.', 'index.html#trial', 'Записаться бесплатно'), active=1, extra_class='lessons-hub-page')
-
-
 if __name__ == '__main__':
+    from school import build_school
     build_art()
     build_blog()
-    build_lessons()
-    print('Rendered blog, 10 articles, lesson catalog and 6 pages with 12 lessons.')
+    build_school()
+    print('Rendered school, blog, courses and lessons.')

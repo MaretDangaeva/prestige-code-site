@@ -6,7 +6,7 @@
     "image": "assets/course-scratch.webp",
     "theme": "peach",
     "description": "Оживите героя, придумайте цель и добавьте счётчик. Два урока в браузере с результатом, который можно показать.",
-    "prepare": "Нужны компьютер с клавиатурой, браузер и редактор Scratch. Инструкции можно читать с телефона, а проект удобнее собирать на компьютере.",
+    "prepare": "Откройте Scratch в браузере на компьютере с клавиатурой.",
     "toolurl": "https://scratch.mit.edu/projects/editor/",
     "tooltext": "Открыть редактор Scratch",
     "lessons": [
@@ -91,7 +91,7 @@
     "image": "assets/minecraft/school-block.png",
     "theme": "mint",
     "description": "Составьте маршрут и попробуйте повторения в заданиях Minecraft на Code.org. Учимся управлять действиями с помощью алгоритмов.",
-    "prepare": "Нужны компьютер и браузер. Практика проходит на Code.org в заданиях Minecraft Adventurer; устанавливать Minecraft для этих упражнений не требуется.",
+    "prepare": "Откройте Minecraft Adventurer на Code.org в браузере. Устанавливать Minecraft не нужно.",
     "toolurl": "https://studio.code.org/ru/courses/mc/units/1/lessons/1/levels/1",
     "tooltext": "Открыть практику Minecraft",
     "lessons": [
@@ -178,7 +178,7 @@
     "image": "assets/roblox/school-studio.png",
     "theme": "lavender",
     "description": "Соберите первый 3D-маршрут и оживите деталь скриптом на Luau. Знакомимся со сценой, свойствами и циклом.",
-    "prepare": "Нужны компьютер на Windows или macOS, Roblox Studio и аккаунт Roblox. Перед практикой установите редактор по официальной инструкции.",
+    "prepare": "Установите Roblox Studio на компьютер с Windows или macOS и войдите в аккаунт Roblox.",
     "toolurl": "https://create.roblox.com/docs/studio/setup",
     "tooltext": "Подготовить Roblox Studio",
     "lessons": [
@@ -265,7 +265,7 @@
     "image": "assets/unity-official.png",
     "theme": "mint",
     "description": "Проверьте физику в 3D-сцене, затем добавьте цель и первый скрипт на C#. Два связанных шага к собственной механике.",
-    "prepare": "Нужны компьютер, Unity Hub и установленный Unity Editor с возможностью создавать 3D-проекты. Используйте подходящую вашему компьютеру стабильную версию; первоначальная установка займёт дополнительное время.",
+    "prepare": "Установите Unity Hub и Unity Editor с шаблоном для 3D-проекта.",
     "toolurl": "https://unity.com/download",
     "tooltext": "Подготовить Unity",
     "lessons": [
@@ -352,7 +352,7 @@
     "image": "assets/project-concepts/garden.jpg",
     "theme": "lavender",
     "description": "Сформулируйте точный промпт и создайте небольшую интерактивную страницу. Язык и инструмент — под задачу, результат — ваш.",
-    "prepare": "Нужны компьютер и браузер. Первый промпт можно подготовить на бумаге; для генерации используйте доступный вам инструмент вместе со взрослым или преподавателем. Второй урок можно выполнить без подключения ИИ.",
+    "prepare": "Подготовьте бумагу для черновика и компьютер с браузером. Для генерации изображений выберите сервис вместе со взрослым. Второй урок можно пройти без ИИ.",
     "toolurl": null,
     "tooltext": null,
     "lessons": [
@@ -432,18 +432,18 @@
   },
   {
     "id": "ai-games",
-    "title": "ИИ в создании игр",
+    "title": "Разработка игр с ИИ",
     "coursepage": "ai-games.html",
     "age": "От 10 лет",
     "image": "assets/project-concepts/station.jpg",
     "theme": "peach",
     "description": "Придумайте игровое правило и соберите механизм в Roblox Studio. Используем ИИ для вариантов и объяснений, проверяем решение сами.",
-    "prepare": "Для первого урока хватит бумаги и карандаша. Для второго нужны компьютер и Roblox Studio. Это пример работы в одном инструменте; полный курс также знакомит с Unity и другими средами.",
+    "prepare": "Для первого урока нужны бумага и карандаш, для второго — компьютер с Roblox Studio.",
     "toolurl": "https://create.roblox.com/docs/studio/setup",
     "tooltext": "Подготовить Roblox Studio",
     "lessons": [
       {
-        "title": "Игра, которую можно проверить на бумаге",
+        "title": "Прототип игры на бумаге",
         "time": "20–30 минут",
         "goal": "Карта, понятное правило и проверенный другим человеком прототип.",
         "steps": [

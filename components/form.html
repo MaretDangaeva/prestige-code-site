@@ -1,0 +1,27 @@
+<form method="post" id="trial-form" class="trial-form">
+  <label for="parent-name">Ваше имя
+    <input id="parent-name" name="name" autocomplete="given-name" placeholder="Имя" maxlength="60" required="">
+  </label>
+  <label for="contact-email">Электронная почта
+    <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="mail@example.ru" maxlength="160" required="">
+  </label>
+  <fieldset class="contact-methods">
+    <legend>Как с вами связаться?</legend>
+    <div class="contact-options">
+      <label><input type="radio" name="contact-method" value="call" checked=""><span>Звонок</span></label>
+      <label><input type="radio" name="contact-method" value="max"><span>MAX</span></label>
+      <label><input type="radio" name="contact-method" value="whatsapp"><span>WhatsApp</span></label>
+      <label><input type="radio" name="contact-method" value="telegram"><span>Telegram</span></label>
+    </div>
+  </fieldset>
+  <label for="contact-value"><span id="contact-label">Номер телефона</span>
+    <input id="contact-value" name="contact" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (999) 000-00-00" maxlength="80" required="">
+  </label>
+  {{course}}
+  <label for="{{id}}-format">Формат занятий
+    <span class="select-wrap"><select id="{{id}}-format" name="format"><option value="help">Помогите выбрать</option><option value="group">В группе</option><option value="individual">Индивидуально</option></select></span>
+  </label>
+  <button class="button form-submit" type="submit" aria-describedby="form-consent" disabled="">Записаться бесплатно</button>
+  <p class="form-consent" id="form-consent">Нажимая «Записаться бесплатно», вы соглашаетесь с <a href="privacy.html" target="_blank" rel="noopener noreferrer">политикой обработки персональных данных</a>.</p>
+  <p class="form-status" id="form-status" role="status" hidden=""></p>
+</form>

@@ -1,0 +1,19 @@
+<div class="heading">
+  <h2>Конструкторы игр</h2>
+  <div class="switch" role="group" aria-label="Выбор игры"><button data-game="maze" aria-pressed="true">Лабиринт</button><button data-game="rain" aria-pressed="false">Звёздный дождь</button></div>
+</div>
+<noscript>Для редактора нужен JavaScript. Ниже доступны все пошаговые уроки.</noscript>
+<div class="studio" hidden>
+  <div class="board" tabindex="0" aria-label="Игровое поле"></div>
+  <div class="tools">
+    <h3 id="task"></h3><p id="guide"></p>
+    <div id="brushes" role="group" aria-label="Инструменты">
+      <button data-brush="star" aria-pressed="true"><i class="star"></i>Звезда</button>
+      <button data-brush="wall" aria-pressed="false"><i class="wall"></i>Стена</button>
+      <button data-brush="empty" aria-pressed="false">Ластик</button>
+    </div>
+    <div id="pad" hidden><button data-move="Left" aria-label="Влево">←</button><button data-move="Up" aria-label="Вверх">↑</button><button data-move="Down" aria-label="Вниз">↓</button><button data-move="Right" aria-label="Вправо">→</button></div>
+    <p role="status" id="score"></p>
+    <div class="actions"><button id="play" class="button">Играть</button><button id="restore">Сбросить</button></div>
+  </div>
+</div>
