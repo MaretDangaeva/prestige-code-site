@@ -79,6 +79,7 @@ def shell(key, title, description, body, scripts=()):
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="school.css?v={V}">
+<link rel="stylesheet" href="pricing.css?v={V}">
 {js}
 </head><body>
 <a class="skip" href="#main">К содержанию</a>
@@ -117,19 +118,31 @@ def pricing(count=None):
         if not count:
             options += f'<button data-count="{size}" aria-pressed="{str(not i).lower()}">{label}</button>'
         amounts += f'''<div data-package="{size}" {"hidden" if i else ""}>
-<p class="package">{label} <strong data-total="group">{money(total)}</strong></p>
+<div class="price-result"><strong data-total="group">{money(total)}</strong><p>за весь курс с ребёнка · <b>900 ₽</b> за занятие</p></div>
 <p class="terms"><a href="https://dolyame.ru/" target="_blank" rel="noopener">Долями</a> · 4 платежа по <b data-part>{money(total//4)}</b></p></div>'''
     if options:
         options = f'<div class="switch" aria-label="Длительность курса в группе" role="group">{options}</div>'
-    rows = ''.join(f'<tr><th scope="row">{qty}</th><td>{money(rate)}</td><td>{money(qty*rate)}</td></tr>' for qty,rate in PACKAGES)
+    selected = count or 32
+    rate = dict(PACKAGES)[selected]
+    package_options = ''.join(
+        f'<option value="{qty}" data-rate="{cost}" {"selected" if qty == selected else ""}>{qty} {"урока" if qty in (4,32) else "уроков"} · {money(cost)} за урок</option>'
+        for qty, cost in PACKAGES
+    )
     return f'''<section id="prices"><div class="heading"><h2>Стоимость занятий</h2></div>
-<div class="prices">
-<article><h3>В группе до 10 детей</h3><p class="rate">{money(GROUP_RATE)} <span>за урок с ребёнка</span></p>
+<div class="prices price-cards">
+<article class="price-individual"><span class="price-label">Индивидуально</span>
+<h3>В своём темпе</h3>
+<p>Преподаватель подбирает задания под уровень ребёнка и помогает разобраться с каждой темой.</p>
+<ul><li>Задания под уровень ребёнка</li><li>Внимание преподавателя — ребёнку</li><li>Пакеты от 4 до 48 уроков</li></ul>
+<label class="package-picker">Пакет занятий<select data-individual-package>{package_options}</select></label>
+<div class="price-result" aria-live="polite"><strong data-total="individual">{money(selected*rate)}</strong><p>за пакет · <b data-individual-rate>{money(rate)}</b> за занятие</p></div>
+<a class="button" href="#trial" data-choice="individual">Выбрать индивидуально</a></article>
+<article class="price-group"><span class="price-label">В группе</span><h3>Вместе интереснее</h3>
+<p>Обсуждаем идеи, пробуем решения и показываем друг другу свои проекты.</p>
+<ul><li>До 10 детей в группе</li><li>Обратная связь преподавателя</li><li data-group-length>{count or 32} {"урока" if (count or 32) == 32 else "уроков"} в курсе</li></ul>
 {options}<div class="amounts" aria-live="polite">{amounts}</div>
-<a class="button" href="#trial" data-choice="group">Выбрать группу {arrow}</a></article>
-<article><h3>Индивидуально</h3>
-<table aria-label="Пакеты индивидуальных занятий"><thead><tr><th scope="col">Уроков</th><th scope="col">За урок</th><th scope="col">За пакет</th></tr></thead><tbody>{rows}</tbody></table>
-<a class="button" href="#trial" data-choice="individual">Выбрать индивидуально {arrow}</a></article></div></section>'''
+<a class="button" href="#trial" data-choice="group">Выбрать группу</a></article></div></section>'''
+
 
 
 def catalog(free=False):

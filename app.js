@@ -27,6 +27,18 @@
   });
   select('[data-count]', ({count}) => {
     all('[data-package]').forEach(panel => panel.hidden = panel.dataset.package !== count);
+    document.querySelectorAll('[data-group-length]').forEach(label => {
+      label.textContent = count + (count === '32' ? ' урока' : ' уроков') + ' в курсе';
+    });
+  });
+  document.querySelectorAll('[data-individual-package]').forEach(select => {
+    select.addEventListener('change', () => {
+      const rate = Number(select.selectedOptions[0].dataset.rate);
+      const card = select.closest('article');
+      const money = value => new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
+      card.querySelector('[data-total="individual"]').textContent = money(Number(select.value) * rate);
+      card.querySelector('[data-individual-rate]').textContent = money(rate);
+    });
   });
   const preview = document.querySelector('#trial-form[data-preview]');
   if (preview) {

@@ -1,0 +1,84 @@
+/* Shared price cards for the home page and six course pages. */
+#prices .price-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+#prices .price-cards article {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 3vw, 36px);
+  border: 0;
+  border-radius: 30px;
+  color: #24183d;
+}
+#prices .price-individual { background: #f3edff; }
+#prices .price-group { background: #dcff57; }
+#prices .price-label {
+  align-self: flex-start;
+  padding: 8px 15px;
+  margin-bottom: 24px;
+  border: 1px solid #24183d55;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 700;
+}
+#prices .price-cards h3 {
+  margin: 0 0 20px;
+  font-size: clamp(26px, 2.7vw, 34px);
+  letter-spacing: -.035em;
+}
+#prices .price-cards p { color: #443552; line-height: 1.65; }
+#prices .price-cards ul {
+  padding-left: 20px;
+  margin: 24px 0;
+  line-height: 1.7;
+}
+#prices .price-cards li + li { margin-top: 6px; }
+#prices .package-picker { font-size: 14px; font-weight: 700; }
+#prices .package-picker select {
+  width: 100%;
+  height: 48px;
+  padding: 0 12px;
+  margin-top: 8px;
+  border: 1px solid #cfc0e7;
+  border-radius: 12px;
+  background: white;
+  font: inherit;
+  color: #24183d;
+}
+#prices .price-result { margin: 24px 0 0; }
+#prices .price-result > strong {
+  display: block;
+  font-size: clamp(38px, 4.5vw, 62px);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1.1;
+}
+#prices .price-result p { font-size: 14px; margin: 12px 0 0; }
+#prices .price-cards .terms { font-size: 14px; margin: 14px 0 0; }
+#prices .price-cards .amounts { margin-top: auto; margin-bottom: 0; }
+#prices .price-cards .switch {
+  margin: 0 0 12px;
+  background: #ffffff66;
+}
+#prices .price-cards .button {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 54px;
+  padding: 15px;
+  margin-top: 28px;
+  border: 0;
+  border-radius: 15px;
+  background: #6034ee;
+  color: white;
+  text-align: center;
+  line-height: 1.3;
+}
+@media (max-width: 700px) {
+  #prices .price-cards { grid-template-columns: 1fr; gap: 16px; }
+  #prices .price-cards article { padding: 24px; }
+  #prices .price-cards h3 { font-size: 28px; }
+  #prices .price-result > strong { font-size: 44px; }
+}

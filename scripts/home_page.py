@@ -18,13 +18,17 @@ def build_home(pricing, version):
         ('ИИ как рабочий инструмент', 'Учим проверять ответы нейросетей и применять ИИ в проектах.'),
         ('Подход под уровень ребёнка', 'Подбираем задачи по опыту и интересам ребёнка. До 10 учеников в группе.'),
     ]
-    cards = ''.join(f'<article><h3>{title}</h3><p>{text}</p></article>' for title, text in features)
+    icons = ['&lt;/&gt;', '{ }', '↗', '✓']
+    cards = ''.join(f'<article class="{"benefit-featured" if i == 1 else ""}"><span class="benefit-icon" aria-hidden="true">{icons[i]}</span><h3>{title}</h3><p>{text}</p></article>' for i, (title, text) in enumerate(features))
     html = re.sub(r'<div class="benefits">.*?</div>\s*<div class="benefit-cta">', '<div class="benefits">'+cards+'</div><div class="benefit-cta">', html, flags=re.S)
+    about = re.search(r'<section\s+class="about\b.*?</section>', html, flags=re.S).group()
+    html = html.replace(about, '', 1)
+    html = html.replace('<section class="resources wrap section"', about+'<section class="resources wrap section"', 1)
     prices = pricing().replace('<section id="prices">', '<section id="prices" class="wrap section home-prices">')
     html = html.replace('<section class="faq wrap section"', prices+'<section class="faq wrap section"', 1)
     html = re.sub(r'<script src="enquiry[^"]*" defer></script>', '', html)
     html = re.sub(r'<script src="app.js[^"]*" defer></script>', f'<script src="home.js?v={version}" defer></script><script src="app.js?v={version}" defer></script>', html)
-    html = html.replace('</head>', f'<link rel="stylesheet" href="home-update.css?v={version}"></head>')
+    html = html.replace('</head>', f'<link rel="stylesheet" href="home-update.css?v={version}"><link rel="stylesheet" href="pricing.css?v={version}"></head>')
     html = html.replace('<body', '<body class="production-home"', 1)
     html = html.replace('<form method="post" id="trial-form" class="trial-form">', '<form method="dialog" id="trial-form" class="trial-form ym-disable-keys" data-preview>')
     html = html.replace('<input ', '<input class="ym-disable-keys" ')

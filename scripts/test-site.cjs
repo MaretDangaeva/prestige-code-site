@@ -19,6 +19,7 @@ function page(name) {
   return dom;
 }
 const home = page('index');
+assert.ok(read('index.html').indexOf('id="courses"') < read('index.html').indexOf('id="about"'));
 home.window.eval(read('home.js'));
 home.window.eval(read('app.js'));
 const cards = [...home.window.document.querySelectorAll('#course-grid > .course-card')];
@@ -42,8 +43,13 @@ function pricing(d, lessons) {
   assert.equal(number(group.querySelector('[data-part]')),900*lessons/4);
   assert.equal(group.querySelector('a').href,'https://dolyame.ru/');
   assert.doesNotMatch(d.querySelector('#prices').textContent,/скидк|950 ₽|32 уроков/i);
-  const rows = [...d.querySelectorAll('#prices tbody tr')].map(tr=>[...tr.cells].map(number));
-  assert.deepEqual(rows,[[4,2000,8000],[8,1900,15200],[18,1800,32400],[32,1700,54400],[48,1600,76800]]);
+  const select = d.querySelector('[data-individual-package]');
+  for (const [qty, rate, total] of [[4,2000,8000],[8,1900,15200],[18,1800,32400],[32,1700,54400],[48,1600,76800]]) {
+    select.value = String(qty);
+    select.dispatchEvent(new d.defaultView.Event('change'));
+    assert.equal(number(d.querySelector('[data-total=individual]')),total);
+    assert.equal(number(d.querySelector('[data-individual-rate]')),rate);
+  }
   const form = d.getElementById('trial-form');
   assert.ok(form.hasAttribute('data-preview') && form.querySelector('[type=submit]').disabled);
   assert.ok(!d.querySelector('script[src*=enquiry]'));
