@@ -22,6 +22,7 @@
 .production-home .gamepad::before {font-size:38px;left:15px;top:10px}
 .production-home .gamepad::after {font-size:17px;right:9px;top:26px}
 .production-home .unity-card .course-visual img {width:90px;max-height:96px}
+.production-home .unity-card .course-visual img {border-radius:16px;padding:8px;background:white}
 .production-home .course-description,.production-home .course-tags {display:none}
 .production-home .course-card .course-summary {display:block;font-size:15px;line-height:1.5;margin:12px 0 18px}
 .production-home .course-content h3 {font-size:25px}

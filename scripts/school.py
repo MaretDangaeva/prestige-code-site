@@ -241,8 +241,11 @@ def hub():
         ('zombie-maze', 'Зомби-лабиринт', 'Поиск ключей и выход из лабиринта.', 'zombie-maze.png'),
     ]
     for slug, title, description, image in games:
-        constructors += f'<a class="constructor-card" href="games/{slug}/"><img src="assets/gallery/{image}" alt="" loading="lazy"><div><h3>{title}</h3><p>{description}</p><span>Играть {arrow}</span></div></a>'
-    constructors += '</div></section>'
+        constructors += f'<button type="button" class="constructor-card" data-constructor="{slug}" aria-pressed="{str(slug == "spider-man-platformer").lower()}" aria-controls="constructor-frame"><img src="assets/gallery/{image}" alt="" loading="lazy"><div><h3>{title}</h3><p>{description}</p><span>Настроить и играть {arrow}</span></div></button>'
+    constructors += '''</div><div class="constructor-player" id="playground">
+<div class="constructor-player-heading"><h3 id="active-constructor-title">Платформер с паутиной</h3></div>
+<iframe id="constructor-frame" title="Платформер с паутиной — настройки и игра" src="games/spider-man-platformer/index.html?embed=1" allow="fullscreen" allowfullscreen></iframe>
+</div></section>'''
     body = body.replace('<a href="#projects">Готовые проекты ↓</a>', '<a href="#constructors">Играть в конструкторы ↓</a>')
     shell('free-courses','Бесплатные уроки и игровые конструкторы','Два урока по каждому курсу и четыре игровых конструктора.',body+catalog(True)+constructors+gallery())
 

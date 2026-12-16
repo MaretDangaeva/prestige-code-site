@@ -57,7 +57,7 @@
 }
 #prices .price-result p { font-size: 14px; margin: 12px 0 0; }
 #prices .price-cards .terms { font-size: 14px; margin: 14px 0 0; }
-#prices .price-cards .amounts { margin-top: auto; margin-bottom: 0; }
+#prices .price-cards .amounts { margin-top: 0; margin-bottom: 0; }
 #prices .price-cards .switch {
   margin: 0 0 12px;
   background: #ffffff66;
@@ -68,7 +68,7 @@
   width: 100%;
   min-height: 54px;
   padding: 15px;
-  margin-top: 28px;
+  margin-top: auto;
   border: 0;
   border-radius: 15px;
   background: #6034ee;
@@ -76,6 +76,9 @@
   text-align: center;
   line-height: 1.3;
 }
+#prices .price-cards .price-result { margin-bottom: 28px; }
+#prices .price-cards .amounts { padding-bottom: 28px; }
+#prices .price-cards .amounts .price-result { margin-bottom: 0; }
 @media (max-width: 700px) {
   #prices .price-cards { grid-template-columns: 1fr; gap: 16px; }
   #prices .price-cards article { padding: 24px; }

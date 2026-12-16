@@ -8,7 +8,7 @@ const courses = [
     age: "от 10 лет",
     level: "Для будущих геймдевов",
     className: "unity-card",
-    image: "course-unity.webp",
+    image: "unity-mark.jpg",
     summary: "Создаём 2D- и 3D-проекты, изучаем C#.",
     alt: "Unity",
     description:

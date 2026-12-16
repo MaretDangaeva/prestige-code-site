@@ -31,6 +31,37 @@
       label.textContent = count + (count === '32' ? ' урока' : ' уроков') + ' в курсе';
     });
   });
+  const constructorFrame = document.getElementById('constructor-frame');
+  if (constructorFrame) {
+    const buttons = all('[data-constructor]');
+    const heading = document.getElementById('active-constructor-title');
+    function chooseConstructor(button) {
+      const slug = button.dataset.constructor;
+      const title = button.querySelector('h3').textContent;
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      const source = 'games/' + slug + '/index.html?embed=1';
+      if (constructorFrame.getAttribute('src') !== source) {
+        constructorFrame.src = source;
+      }
+      constructorFrame.title = title + ' — настройки и игра';
+      heading.textContent = title;
+    }
+    buttons.forEach(button => button.addEventListener('click', () => {
+      chooseConstructor(button);
+      document.getElementById('playground').scrollIntoView({block:'start'});
+    }));
+    const requested = new URLSearchParams(location.search).get('game');
+    const selected = buttons.find(button => button.dataset.constructor === requested);
+    if (selected) chooseConstructor(selected);
+    window.addEventListener('message', event => {
+      if (event.origin !== location.origin || event.source !== constructorFrame.contentWindow) return;
+      if (event.data?.type !== 'constructor-height') return;
+      const height = Number(event.data.height);
+      if (Number.isFinite(height) && height >= 200 && height <= 4000) {
+        constructorFrame.style.height = height + 'px';
+      }
+    });
+  }
   document.querySelectorAll('[data-individual-package]').forEach(select => {
     select.addEventListener('change', () => {
       const rate = Number(select.selectedOptions[0].dataset.rate);

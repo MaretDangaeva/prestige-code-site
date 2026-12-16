@@ -19,7 +19,7 @@ function page(name) {
   return dom;
 }
 const home = page('index');
-assert.ok(read('index.html').indexOf('id="courses"') < read('index.html').indexOf('id="about"'));
+assert.ok(read('index.html').indexOf('id="about"') < read('index.html').indexOf('id="courses"'));
 home.window.eval(read('home.js'));
 home.window.eval(read('app.js'));
 const cards = [...home.window.document.querySelectorAll('#course-grid > .course-card')];
@@ -93,6 +93,16 @@ for (const name of ['scratch','minecraft','roblox','unity','ai-programming','ai-
 }
 for (const name of ['free-courses']) {
   const w = page(name).window, d = w.document;
+  w.eval(read('app.js'));
+  const constructorButtons = [...d.querySelectorAll('[data-constructor]')];
+  assert.equal(constructorButtons.length, 4);
+  for (const button of constructorButtons) {
+    button.click();
+    assert.equal(button.getAttribute('aria-pressed'),'true');
+    assert.equal(d.getElementById('constructor-frame').getAttribute('src'),
+      'games/' + button.dataset.constructor + '/index.html?embed=1');
+    assert.ok(fs.existsSync(path.join(root,'games',button.dataset.constructor,'index.html')));
+  }
   assert.ok(!d.querySelector('#builder,script[src*=builder]'));
   assert.ok(d.querySelector('img[src="assets/course-unity.webp"]') || name === 'index');
   const links = [...d.querySelectorAll('#projects a.showcase')].map(a=>a.href);
