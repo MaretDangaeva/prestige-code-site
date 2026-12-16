@@ -69,3 +69,47 @@
  .production-home .blog-card-body {padding:20px}
  .production-home .blog-card h3 {font-size:20px}
 }
+/* Phone layout for the most visited sections. */
+@media(max-width:700px) {
+ .production-home .about h2 .mobile-copy {display:inline}
+ .production-home .about h2 .mobile-copy > span {display:inline}
+ .production-home .about h2 {text-wrap:balance;overflow-wrap:normal}
+ .production-home .benefits {grid-template-columns:1fr;gap:14px}
+ .production-home .benefits article {display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px 14px;padding:20px;align-items:start}
+ .production-home .benefit-icon {grid-row:1 / span 2;width:38px;height:38px;margin:0}
+ .production-home .benefits h3 {margin:0;font-size:18px;line-height:1.3;overflow-wrap:normal;hyphens:manual}
+ .production-home .benefits p {grid-column:2;margin:0;font-size:14px;line-height:1.6}
+ .production-home .course-grid {gap:12px;align-items:stretch}
+ .production-home .course-card {min-width:0;min-height:0;padding:14px;border-radius:20px}
+ .production-home .course-card .course-visual {display:flex;align-items:center;justify-content:center;flex:0 0 110px;width:100%;height:110px;min-height:110px;padding:10px;margin:12px 0 16px;border-radius:16px;background:#ffffff20;overflow:hidden}
+ .production-home .course-card .course-visual img {width:auto;height:auto;max-width:92%;max-height:88px;margin:0;padding:0;object-fit:contain;filter:none;border-radius:0;background:transparent}
+ .production-home .unity-card .course-visual img {width:72px;height:72px;padding:6px;border-radius:12px;background:white}
+ .production-home .course-visual .ai-glyph {font-size:64px;line-height:1;transform:none}
+ .production-home .course-visual .gamepad {width:82px;height:56px;scale:1;transform:rotate(-8deg);border-radius:20px;margin:8px 14px 0 0;box-shadow:4px 5px 0 #af91ce}
+ .production-home .course-visual .gamepad::before {font-size:29px;left:11px;top:8px}
+ .production-home .course-visual .gamepad::after {font-size:12px;right:7px;top:21px;letter-spacing:2px}
+ .production-home .course-visual .gamepad span {font-size:28px;right:-16px;top:-15px}
+ .production-home .course-card h3 {font-size:18px;line-height:1.25;min-height:0;overflow-wrap:normal;hyphens:manual}
+ .production-home .ai-card h3 {font-size:clamp(14px,4vw,16px);hyphens:none}
+ .production-home .course-card .course-summary {margin:12px 0 18px;font-size:14px;line-height:1.5}
+ .production-home .resource-grid {grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px}
+ .production-home .resource-grid .free-teaser {display:flex;flex-direction:column;min-width:0;padding:17px 14px;border-radius:20px}
+ .production-home .free-teaser img {float:none;align-self:flex-start;width:64px;height:64px;margin:0 0 16px;object-fit:contain}
+ .production-home .free-teaser h3 {margin:0 0 18px;font-size:18px;line-height:1.3;overflow-wrap:normal}
+ .production-home .free-teaser .resource-link {margin-top:auto;font-size:14px;line-height:1.4}
+ .production-home .blog .section-heading,
+ .production-home .free-section-heading {display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:14px}
+ .production-home .blog .section-heading h2,
+ .production-home .free-section-heading h2 {margin:0;min-width:0;font-size:clamp(24px,7vw,30px);line-height:1.15}
+ .production-home .blog .section-arrow,
+ .production-home .free-section-heading .section-arrow {width:44px;height:44px;margin:0}
+ .production-home .about h2 .text-teal {margin-left:.1em}
+ .production-home .blog .section-heading h2 {word-spacing:.04em}
+ .production-home .blog-card.reveal-ready,
+ .production-home .resource-card.reveal-ready,
+ .production-home .benefits article.reveal-ready {opacity:1;transform:none}
+}
+@media(max-width:359px) {
+ .production-home .course-grid {grid-template-columns:1fr}
+ .production-home .ai-card h3 {font-size:18px}
+}
