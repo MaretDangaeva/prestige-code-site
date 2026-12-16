@@ -38,10 +38,6 @@
 #prices .package-picker { font-size: 14px; font-weight: 700; }
 #prices .package-picker {border:0;padding:0;margin:0}
 #prices .package-picker legend {padding:0;margin-bottom:8px}
-#prices .price-cards .individual-switch {display:flex;flex-wrap:wrap;width:fit-content;padding:5px;gap:4px;background:white;border-radius:15px;margin-bottom:0}
-#prices .individual-switch button {padding:10px 12px;border:0;border-radius:11px;background:transparent;color:#24183d;font:700 14px Manrope,Arial,sans-serif;cursor:pointer}
-#prices .individual-switch button[aria-pressed=true] {background:#6034ee;color:white}
-#prices .individual-switch button:focus-visible {outline:3px solid #ff947b;outline-offset:2px}
 #prices .price-result { margin: 24px 0 0; }
 #prices .price-result > strong {
   display: block;
@@ -54,8 +50,39 @@
 #prices .price-cards .terms { font-size: 14px; margin: 14px 0 0; }
 #prices .price-cards .amounts { margin-top: 0; margin-bottom: 0; }
 #prices .price-cards .switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  padding: 0;
+  gap: 8px;
   margin: 0 0 12px;
-  background: #ffffff66;
+  background: transparent;
+}
+#prices .price-cards .individual-switch {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 0;
+}
+#prices .price-cards .switch button {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 8px;
+  border: 1px solid #dcd1ed;
+  border-radius: 12px;
+  background: white;
+  color: #24183d;
+  font: 700 14px Manrope, Arial, sans-serif;
+  cursor: pointer;
+}
+#prices .price-cards .switch button[aria-pressed=true] {
+  background: #6034ee;
+  color: white;
+  border-color: #6034ee;
+}
+#prices .price-cards .switch button:focus-visible {
+  outline: 3px solid #9473ed;
+  outline-offset: 3px;
 }
 #prices .price-cards .button {
   display: flex;
@@ -79,4 +106,6 @@
   #prices .price-cards article { padding: 24px; }
   #prices .price-cards h3 { font-size: 28px; }
   #prices .price-result > strong { font-size: 44px; }
+  #prices .price-cards .individual-switch {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #prices .individual-switch button:last-child {grid-column:1 / -1}
 }
