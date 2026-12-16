@@ -1,4 +1,13 @@
 (() => {
+  const menu = document.querySelector(".scratch-menu");
+  menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => { menu.open = false; }));
+  document.addEventListener("click", (event) => { if (!menu.contains(event.target)) menu.open = false; });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.open) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  });
   const heroStage = document.getElementById("hero-lab-stage");
   const heroCat = document.getElementById("hero-cat");
   const heroStatus = document.getElementById("hero-lab-status");
@@ -87,4 +96,22 @@
     document.body.classList.remove("dialog-open");
     projectTrigger?.focus({ preventScroll: true });
   });
+  const dockLinks = [...document.querySelectorAll("[data-scratch-dock]")];
+  let dockFrame = 0;
+  function updateDock() {
+    dockFrame = 0;
+    let active = "scratch-main";
+    dockLinks.forEach((link) => {
+      if (document.getElementById(link.dataset.scratchDock).getBoundingClientRect().top <= innerHeight * 0.4) active = link.dataset.scratchDock;
+    });
+    dockLinks.forEach((link) => {
+      if (link.dataset.scratchDock === active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  function queueDock() { if (!dockFrame) dockFrame = requestAnimationFrame(updateDock); }
+  window.addEventListener("scroll", queueDock, { passive: true });
+  window.addEventListener("resize", queueDock);
+  window.addEventListener("load", queueDock);
+  queueDock();
 })();

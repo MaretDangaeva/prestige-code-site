@@ -1,0 +1,227 @@
+/* An editorial Roblox studio, with official artwork and a three-stage course. */
+.roblox-hero { grid-template-columns: 1fr 1.05fr; gap: 0; align-items: stretch; padding: 0; background: #f2ebff; color: var(--ink); }
+.roblox-hero .scratch-hero-copy { padding: 48px; align-self: center; }
+.rb-course-label { margin: 0 0 20px !important; color: var(--teal); font-size: .6875rem !important; font-weight: 800; letter-spacing: .1em; }
+.roblox-hero .scratch-badges { gap: 8px; margin-bottom: 24px; }
+.roblox-hero .scratch-badges span { padding: 8px 13px; border: 0; background: white; color: var(--teal); font-weight: 750; }
+.roblox-hero h1 { font-size: clamp(2.8rem, 4.5vw, 4.4rem); line-height: 1.05; letter-spacing: -.055em; }
+.roblox-hero h1 span { color: var(--teal); background: linear-gradient(transparent 68%, #ffbedb 68%); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.roblox-hero .scratch-hero-copy > p:not(.rb-course-label) { max-width: 34ch; color: #6b5b7d; font-size: 1rem; line-height: 1.65; }
+.roblox-hero .button { background: var(--teal); color: white; min-height: 56px; padding: 16px 24px; box-shadow: 0 5px 0 #4822b6; }
+.rb-hero-skills { display: flex; flex-wrap: wrap; gap: 8px 17px; margin-top: 26px; font-size: .75rem; color: #6b5b7d; font-weight: 700; }
+.rb-hero-skills span::before { content: '✳'; color: var(--teal); margin-right: 6px; }
+.rb-hero-art { position: relative; min-width: 0; min-height: 610px; margin: 14px; margin-left: 0; border-radius: 30px; background: #9dc6e4; }
+.rb-hero-scene { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; object-position: 45% center; }
+.rb-art-title { position: absolute; top: 24px; left: 24px; padding: 16px 20px; border-radius: 18px; background: #24183dc9; color: white; backdrop-filter: blur(8px); }
+.rb-art-title img { width: 150px; height: auto; }
+.rb-art-title > span { display: block; margin-top: 5px; font-size: .6875rem; }
+.rb-world-chip { position: absolute; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 14px 17px; border-radius: 17px; box-shadow: 0 8px 25px #24183d12; font-size: .8125rem; font-weight: 750; pointer-events: none; }
+.rb-chip-code { left: -24px; bottom: 86px; background: var(--mint); color: var(--teal); transform: rotate(-5deg); font-family: monospace; font-size: 1.4rem; }
+.rb-chip-code b { color: var(--ink); font-family: Manrope, sans-serif; font-size: .8125rem; }
+.rb-chip-studio { right: 24px; bottom: 24px; background: white; color: var(--ink); animation: rb-float 7s ease-in-out infinite; }
+.rb-chip-studio img { width: 27px; height: 27px; object-fit: contain; }
+.rb-hero-star { position: absolute; top: 170px; left: -35px; color: var(--teal); font-size: 6rem; line-height: 1; animation: rb-float 9s ease-in-out infinite; pointer-events: none; }
+@keyframes rb-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+.rb-workshop-heading .eyebrow { font-size: .6875rem; margin-bottom: 18px; }
+.rb-workshop-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; margin-top: 38px; }
+.rb-editor { min-width: 0; border: 1px solid #d5c7ee; border-radius: 24px; background: white; box-shadow: 12px 12px 0 #e8ddff; transform: rotate(-2deg); overflow: hidden; }
+.rb-editor-bar { display: flex; align-items: center; gap: 16px; padding: 18px; font-size: .75rem; }
+.rb-editor-bar > span:last-child { margin-left: auto; font-size: .625rem; color: var(--muted); }
+.rb-editor-dots { display: flex; gap: 5px; }
+.rb-editor-dots i { width: 8px; height: 8px; border-radius: 50%; background: #ffc1dc; }
+.rb-editor-dots i:nth-child(2) { background: #dcff57; }
+.rb-editor-dots i:nth-child(3) { background: #b7a0f4; }
+.rb-editor-scene { position: relative; display: grid; place-items: center; min-height: 300px; background-color: #f3edff; background-image: linear-gradient(#6034ee0a 1px, transparent 1px), linear-gradient(90deg, #6034ee0a 1px, transparent 1px); background-size: 26px 26px; }
+.rb-editor-scene > svg { width: 90%; height: auto; max-height: 340px; }
+.rb-scene-label { position: absolute; top: 20px; left: 22px; color: var(--teal); font-size: .625rem; font-weight: 800; letter-spacing: .08em; }
+.rb-editor-select { position: absolute; right: 23%; top: 26%; width: 23%; height: 29%; border: 2px dashed #6034ee77; transform: skewY(-22deg); }
+.rb-editor-cursor { position: absolute; top: 56%; left: 55%; color: var(--teal); font-size: 2.8rem; line-height: 1; }
+.rb-editor-cursor b { display: inline-block; vertical-align: bottom; padding: 9px 13px; border-radius: 4px 12px 12px 12px; background: var(--teal); color: white; font-size: .6875rem; }
+.rb-editor-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 20px; color: var(--muted); font-size: .75rem; }
+.rb-editor-bottom > span { display: flex; align-items: center; gap: 7px; }
+.rb-editor-bottom i { width: 7px; height: 7px; background: #6ba853; border-radius: 50%; }
+.rb-editor-bottom code { color: var(--teal); font-size: .75rem; }
+.rb-workshop-steps article { display: flex; align-items: flex-start; gap: 18px; padding-block: 22px; }
+.rb-workshop-steps article + article { border-top: 1px solid var(--line); }
+.rb-workshop-steps article > span { flex-shrink: 0; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; background: #ffd9c6; color: var(--teal); font-size: 1.6rem; font-weight: 750; }
+.rb-workshop-steps article:nth-child(2) > span { background: var(--mint); font-size: 1.15rem; }
+.rb-workshop-steps article:nth-child(3) > span { background: #e8ddff; }
+.rb-workshop-steps h3 { font-size: 1.25rem; line-height: 1.3; }
+.rb-workshop-steps p { margin-top: 9px; color: var(--muted); line-height: 1.6; font-size: .94rem; }
+.roblox-projects { padding-top: 15px; }
+.roblox-projects .eyebrow { margin-bottom: 16px; font-size: .6875rem; }
+.roblox-projects h2 { max-width: 24ch; }
+.rb-project-grid { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; }
+.rb-project-grid article { min-width: 0; display: grid; grid-template-columns: .85fr 1fr; align-items: center; overflow: hidden; border-radius: 28px; background: #fff0e7; }
+.rb-project-grid article:last-child { background: #f1ffcb; }
+.rb-project-grid .rb-project-feature { display: flex; flex-direction: column; grid-column: 1; grid-row: 1 / 3; background: #eee5ff; }
+.rb-project-visual { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; overflow: hidden; }
+.rb-project-visual svg { display: block; width: 100%; height: 100%; }
+.rb-project-feature .rb-project-visual { flex: 1; min-height: 330px; aspect-ratio: auto; background: #e6d9ff; }
+.rb-project-copy { padding: 25px; }
+.rb-project-copy > span { display: inline-block; margin-bottom: 12px; padding: 7px 10px; border-radius: 99px; background: white; color: var(--teal); font-weight: 750; font-size: .6875rem; }
+.rb-project-copy h3 { margin-bottom: 12px; font-size: 1.4rem; line-height: 1.25; }
+.rb-project-feature .rb-project-copy { align-self: stretch; padding: 27px 32px 32px; }
+.rb-project-feature h3 { font-size: 2rem; }
+.rb-project-copy p { color: #6b5b7d; font-size: .94rem; line-height: 1.6; }
+.rb-effect-art > b { display: grid; place-items: center; min-width: 120px; height: 58px; border-radius: 15px; background: var(--teal); color: white; font-size: 1.1rem; box-shadow: 0 8px 0 #4420bb; transform: rotate(-7deg); }
+.rb-effect-art > span { position: absolute; top: 24px; right: 25px; font-size: 4rem; color: var(--teal); line-height: 1; }
+.rb-menu-art > div { width: 150px; padding: 18px; border-radius: 16px; background: var(--teal); color: white; transform: rotate(6deg); text-align: center; box-shadow: 10px 10px 0 #cae88a; }
+.rb-menu-art b { display: block; margin-bottom: 10px; font-size: .8rem; letter-spacing: .06em; }
+.rb-menu-art span { display: block; padding: 8px; border-radius: 8px; background: white; color: var(--teal); font-size: .7rem; font-weight: 700; }
+.rb-menu-art span + span { margin-top: 6px; background: #ffffff25; color: white; }
+.rb-stage-tabs { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+.rb-tabs-ready .rb-stage-tabs { display: grid; }
+.rb-stage-tabs button { min-width: 0; padding: 22px; border: 1px solid #e1d7f0; border-radius: 20px; background: white; text-align: left; color: var(--ink); }
+.rb-stage-tabs small { display: block; margin-bottom: 10px; font-size: .75rem; color: var(--muted); }
+.rb-stage-tabs b { font-size: 1.1rem; line-height: 1.3; }
+.rb-stage-tabs [aria-selected="true"] { background: var(--teal); border-color: var(--teal); color: white; box-shadow: 0 5px 0 #4822b6; }
+.rb-stage-tabs [aria-selected="true"] small { color: #e8ddff; }
+.rb-stage-panel[hidden] { display: none; }
+#rb-stage-1 .scratch-modules details { background: #fff0e7; }
+#rb-stage-2 .scratch-modules details { background: #f1ffcb; }
+.rb-stage-panel:focus-visible { outline: 3px solid #9473ed; outline-offset: 7px; border-radius: 22px; }
+@media (max-width: 1050px) {
+  .roblox-hero .scratch-hero-copy { padding: 32px; }
+  .roblox-hero h1 { font-size: 3rem; }
+  .rb-hero-art { min-height: 560px; }
+  .rb-workshop-layout { gap: 32px; }
+  .rb-project-copy { padding: 20px; }
+  .rb-project-copy h3 { font-size: 1.25rem; }
+}
+@media (max-width: 850px) {
+  .roblox-hero { grid-template-columns: minmax(0, 1fr); }
+  .roblox-hero .scratch-hero-copy { padding: 34px; }
+  .roblox-hero h1 { font-size: clamp(2.7rem, 7vw, 4rem); }
+  .rb-hero-art { min-height: 0; height: 380px; margin: 0 14px 14px; border-radius: 26px; }
+  .rb-hero-scene { object-position: center; }
+  .rb-hero-star { top: -34px; left: auto; right: 35px; font-size: 5rem; }
+  .rb-chip-code { left: 15px; bottom: 80px; }
+  .rb-workshop-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .rb-editor { max-width: 650px; width: 100%; justify-self: center; }
+  .rb-workshop-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .rb-workshop-steps article { display: block; padding-block: 12px; }
+  .rb-workshop-steps article + article { border-top: 0; }
+  .rb-workshop-steps article > span { margin-bottom: 16px; }
+  .rb-workshop-steps h3 { font-size: 1.05rem; }
+  .rb-workshop-steps p { font-size: .875rem; }
+  .rb-project-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 12px; }
+  .rb-project-grid article, .rb-project-grid .rb-project-feature { display: grid; grid-template-columns: 160px minmax(0, 1fr); grid-column: auto; grid-row: auto; padding: 18px; gap: 22px; border-radius: 24px; }
+  .rb-project-feature .rb-project-visual { min-height: 0; aspect-ratio: 1; border-radius: 16px; }
+  .rb-project-visual { border-radius: 16px; }
+  .rb-project-copy, .rb-project-feature .rb-project-copy { padding: 0; }
+  .rb-project-feature h3 { font-size: 1.4rem; }
+}
+@media (max-width: 560px) {
+  .roblox-hero { border-radius: 28px; }
+  .roblox-hero .scratch-hero-copy { padding: 28px 23px 34px; }
+  .rb-course-label { margin-bottom: 18px !important; font-size: .625rem !important; }
+  .roblox-hero h1 { font-size: clamp(2.4rem, 10.1vw, 3.25rem); }
+  .roblox-hero .scratch-hero-copy > p:not(.rb-course-label) { font-size: .94rem; margin-top: 22px; }
+  .roblox-hero .button { width: 100%; padding-inline: 12px; font-size: .875rem; }
+  .rb-hero-skills { gap: 9px 12px; margin-top: 23px; font-size: .6875rem; }
+  .rb-hero-art { height: 310px; margin: 0 10px 10px; border-radius: 21px; }
+  .rb-art-title { top: 15px; left: 15px; padding: 12px 14px; border-radius: 13px; }
+  .rb-art-title img { width: 110px; }
+  .rb-art-title > span { font-size: .625rem; }
+  .rb-world-chip { padding: 11px 12px; gap: 7px; }
+  .rb-chip-code { bottom: 72px; left: 12px; font-size: 1.1rem; }
+  .rb-chip-code b { font-size: .6875rem; }
+  .rb-chip-studio { bottom: 15px; right: 14px; font-size: .6875rem; }
+  .rb-chip-studio img { width: 23px; height: 23px; }
+  .rb-hero-star { font-size: 4rem; top: -25px; right: 24px; }
+  .rb-workshop-layout { margin-top: 28px; }
+  .rb-editor { transform: none; border-radius: 19px; box-shadow: 6px 6px 0 #e8ddff; }
+  .rb-editor-bar { padding: 14px 12px; gap: 9px; font-size: .625rem; }
+  .rb-editor-bar > span:last-child { display: none; }
+  .rb-editor-scene { min-height: 200px; }
+  .rb-scene-label { font-size: .5rem; left: 15px; top: 15px; }
+  .rb-editor-bottom { padding: 13px; font-size: .6875rem; }
+  .rb-editor-bottom code { font-size: .625rem; }
+  .rb-editor-cursor { font-size: 2rem; }
+  .rb-editor-cursor b { font-size: .5625rem; padding: 7px; }
+  .rb-workshop-steps { display: block; }
+  .rb-workshop-steps article { display: flex; gap: 14px; padding-block: 18px; }
+  .rb-workshop-steps article + article { border-top: 1px solid var(--line); }
+  .rb-workshop-steps article > span { width: 42px; height: 42px; border-radius: 13px; margin: 0; }
+  .rb-workshop-steps h3 { font-size: 1.05rem; }
+  .rb-project-grid article, .rb-project-grid .rb-project-feature { grid-template-columns: 96px minmax(0, 1fr); padding: 14px; gap: 14px; border-radius: 20px; }
+  .rb-project-copy > span { font-size: .625rem; padding: 5px 8px; margin-bottom: 8px; }
+  .rb-project-copy h3, .rb-project-feature h3 { font-size: 1.1rem; margin-bottom: 8px; }
+  .rb-project-copy p { font-size: .8125rem; line-height: 1.45; }
+  .rb-effect-art > b { min-width: 62px; height: 32px; border-radius: 9px; font-size: .65rem; box-shadow: 0 4px 0 #4420bb; }
+  .rb-effect-art > span { top: 8px; right: 8px; font-size: 2rem; }
+  .rb-menu-art > div { width: 77px; padding: 10px; border-radius: 10px; box-shadow: 5px 5px 0 #cae88a; }
+  .rb-menu-art b { font-size: .5rem; margin-bottom: 6px; }
+  .rb-menu-art span { font-size: .5rem; padding: 5px; }
+  .rb-stage-tabs { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .rb-stage-tabs button { display: flex; align-items: center; gap: 18px; min-height: 65px; padding: 16px 18px; border-radius: 16px; }
+  .rb-stage-tabs small { flex: 0 0 65px; font-size: .625rem; margin: 0; }
+  .rb-stage-tabs b { font-size: .94rem; }
+  .roblox-page .free-section-heading h2 { font-size: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) { .rb-chip-studio, .rb-hero-star { animation: none; } }
+
+/* Bring the world above the explanatory copy on phones. */
+@media (max-width: 560px) {
+  .roblox-hero { display: flex; flex-direction: column; padding: 26px 22px 28px; }
+  .roblox-hero .scratch-hero-copy { display: contents; }
+  .roblox-hero .rb-course-label { order: 1; }
+  .roblox-hero .scratch-badges { order: 2; align-self: flex-start; }
+  .roblox-hero h1 { order: 3; margin-bottom: 27px; }
+  .rb-hero-art { order: 4; width: 100%; height: 280px; margin: 0; }
+  .roblox-hero .scratch-hero-copy > p:not(.rb-course-label) { order: 5; }
+  .roblox-hero .button { order: 6; }
+  .rb-hero-skills { order: 7; }
+}
+
+/* Original project recordings from the school page in Tilda. */
+.rb-video-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 25px; margin-bottom: 30px; }
+.rb-video-heading .eyebrow { margin-bottom: 16px; }
+.rb-video-arrows { display: none; gap: 8px; flex-shrink: 0; }
+.rb-video-arrows button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--teal); color: white; }
+.rb-video-arrows svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rb-video-arrows button:disabled { opacity: .3; cursor: default; }
+.rb-video-gallery { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; }
+.rb-film { min-width: 0; border-radius: 26px; overflow: hidden; background: #f3edff; }
+.rb-film-feature { grid-row: 1 / 3; background: #24183d; color: white; }
+.rb-video-screen { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #24183d; }
+.rb-video-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.rb-film-copy { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 21px 24px; }
+.rb-film-copy h3 { font-size: 1.15rem; line-height: 1.3; }
+.rb-film-copy p { margin-top: 9px; font-size: .875rem; line-height: 1.5; color: #776787; }
+.rb-film-copy a { display: inline-flex; align-items: center; min-height: 34px; font-size: .75rem; color: var(--teal); font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+.rb-film-feature .rb-film-copy { padding: 28px; }
+.rb-film-feature h3 { font-size: 1.75rem; }
+.rb-film-feature p { color: #cabbdd; }
+.rb-film-feature a { color: var(--mint); }
+@media (max-width: 850px) {
+  .rb-video-heading { align-items: center; }
+  .rb-video-heading h2 { font-size: clamp(1.7rem, 3.8vw, 2.5rem); }
+  .rb-video-arrows { display: flex; }
+  .rb-video-gallery { display: flex; overflow-x: auto; gap: 12px; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: 22px; }
+  .rb-video-gallery::-webkit-scrollbar { display: none; }
+  .rb-film { flex: 0 0 78%; scroll-snap-align: start; border-radius: 22px; }
+  .rb-film-copy, .rb-film-feature .rb-film-copy { padding: 18px; }
+  .rb-film-copy h3, .rb-film-feature h3 { font-size: 1.15rem; }
+}
+@media (max-width: 560px) {
+  .rb-video-heading { gap: 15px; flex-wrap: wrap; margin-bottom: 22px; }
+  .rb-video-heading h2 { max-width: 22ch; }
+  .rb-film { flex-basis: calc(100% - 24px); }
+  .rb-film-copy p { font-size: .8125rem; }
+}
+
+.rb-video-poster { display: block; overflow: hidden; }
+.rb-video-poster > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rb-video-poster > span { position: absolute; inset: 0; display: grid; place-items: center; }
+.rb-video-poster > span::before { content: ''; position: absolute; width: 62px; height: 62px; border-radius: 50%; background: #ffffffee; box-shadow: 0 3px 20px #0003; }
+.rb-video-poster svg { position: relative; z-index: 1; width: 28px; height: 28px; margin-left: 4px; fill: var(--teal); }
+.rb-video-poster:hover > img { filter: brightness(.9); }
+.rb-film-feature { display: flex; flex-direction: column; }
+.rb-film-feature .rb-film-copy { margin-top: auto; }
+@media (max-width: 850px) { .rb-film-feature { display: block; } }
+
+.rb-film-feature .rb-video-screen { flex: 1; min-height: 320px; aspect-ratio: auto; }
+.rb-film-feature .rb-video-screen > img { position: absolute; inset: 0; }
+@media (max-width: 850px) { .rb-film-feature .rb-video-screen { min-height: 0; aspect-ratio: 16 / 9; } }

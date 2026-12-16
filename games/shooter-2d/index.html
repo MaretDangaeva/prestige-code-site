@@ -117,11 +117,17 @@ function installPreviewControls(canvas, reset) {
   hint.style.cssText = 'width:100%;margin:0 0 8px';
   controls.append(hint);
   const direction = {ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'up',w:'up',ArrowDown:'down',s:'down'};
-  canvas.addEventListener('keydown', event => {
-    const value = direction[event.key];
+  document.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey || event.target.closest('input,textarea,select,[contenteditable=true]')) return;
+    const value = direction[event.code] || direction[{KeyA:'a',KeyD:'d',KeyW:'w',KeyS:'s'}[event.code]] || direction[event.key];
     if (value) { keys.add(value); event.preventDefault(); }
   });
-  window.addEventListener('keyup', event => keys.delete(direction[event.key]));
+  window.addEventListener('keyup', event => {
+    keys.delete(direction[event.code] || direction[{KeyA:'a',KeyD:'d',KeyW:'w',KeyS:'s'}[event.code]] || direction[event.key]);
+  });
+  document.addEventListener('focusin', event => {
+    if (event.target.closest('input,textarea,select,[contenteditable=true]')) keys.clear();
+  });
   window.addEventListener('blur', () => keys.clear());
   canvas.addEventListener('pointerdown', () => canvas.focus({preventScroll:true}));
   for (const [label,value] of [['←','left'],['↑','up'],['↓','down'],['→','right']]) {

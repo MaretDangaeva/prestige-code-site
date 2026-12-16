@@ -1,14 +1,20 @@
 <!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Minecraft для детей | Prestige.code</title>
-<meta name="description" content="Ребёнок напишет команды для строительства дома и проложит маршрут. На постройках разберём координаты, условия и циклы.">
-<link rel="icon" href="assets/favicon.svg">
-<link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="school.css?v=20261216-3">
-<link rel="stylesheet" href="pricing.css?v=20261216-3">
-<script defer src="app.js?v=20261216-3"></script>
-</head><body>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#6034ee" />
+    <title>Minecraft для детей — программирование за 32 урока | Prestige.code</title>
+    <meta name="description" content="Программирование в Minecraft для детей от 7 лет. 32 урока: алгоритмы, циклы, условия и собственные постройки. Индивидуально или в группе до 10 детей. Первый проект — на бесплатном пробном занятии." />
+    <link rel="icon" href="assets/favicon.svg?v=20261206-14" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css?v=20261216-4" />
+    <link rel="stylesheet" href="scratch.css?v=20261216-4" />
+    <link rel="stylesheet" href="minecraft.css?v=20261216-4" />
+
+
+    <script src="minecraft.js?v=20261216-4" defer></script>
+  <link rel="stylesheet" href="pricing.css?v=20261216-4"><script defer src="app.js?v=20261216-4"></script></head>
+  <body class="scratch-page minecraft-page has-mobile-dock">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115082305','ym');
@@ -17,16 +23,29 @@ ym(115082305,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 <noscript><div><img src="https://mc.yandex.ru/watch/115082305" style="position:absolute;left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
 <script src="attribution.js?v=20261214-1"></script>
-<a class="skip" href="#main">К содержанию</a>
-<header class="bar wrap"><a class="brand" href="index.html" aria-label="Prestige.code — на главную">
-          <img class="brand-mark" src="assets/logo-mark.svg" alt="" width="44" height="44" />
-          <span>prestige<span class="brand-code">.code</span></span>
-        </a><nav aria-label="Основное меню"><a href="index.html#courses">Курсы</a><a href="#program">Программа</a><a href="free-courses.html">Бесплатные уроки</a><a href="#prices">Стоимость</a><a href="blog.html">Блог</a></nav>
-<a class="button" href="#trial">Пробный урок</a>
-<details class="menu"><summary aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6H21M3 12H21M3 18H21"/></svg></summary><nav aria-label="Меню"><a href="index.html">На главную</a><a href="index.html#courses">Курсы</a><a href="#program">Программа</a><a href="free-courses.html">Бесплатные уроки</a><a href="#prices">Стоимость</a><a href="blog.html">Блог</a></nav></details></header>
-<main id="main" class="wrap"><section class="hero detail"><div><div class="meta">от 7 лет · 32 урока · онлайн</div>
-<h1>Minecraft</h1><p>Ребёнок напишет команды для строительства дома и проложит маршрут. На постройках разберём координаты, условия и циклы.</p><div class="actions"><a class="button" href="#trial">Пробный урок бесплатно <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="#program">Программа</a></div></div><div class="media minecraft"><img fetchpriority="high" src="assets/minecraft/school-home.png" alt=""></div></section><section class="samples" id="results"><h2>Примеры проектов</h2><div><article><h3>Дом по чертежу</h3><p>Цикл повторяет ряд блоков, а переменная задаёт высоту стен.</p></article><article><h3>Маршрут по островам</h3><p>Команды ведут героя к финишу по координатам.</p></article><article><h3>Автоматический сад</h3><p>Алгоритм проверяет тип блока и выбирает, что посадить.</p></article></div></section><section id="program" class="curriculum"><div><h2>Программа</h2>
-<p>32 урока, два раза в неделю</p><h3>Что понадобится</h3><p>Компьютер с мышью и клавиатурой. До занятия подскажем, как открыть нужный мир.</p></div><div><details><summary><small>1–4</small>Знакомимся с миром и командами</summary><ol start="1"><li>Интерфейс и перемещение</li><li>Блоки, материалы и инструменты</li><li>Последовательность действий</li><li>Первая постройка по плану</li></ol></details><details><summary><small>5–8</small>Алгоритмы и маршруты</summary><ol start="5"><li>Команды движения и поворота</li><li>Маршруты по клеткам</li><li>Порядок выполнения команд</li><li>Лабиринт с собственным маршрутом</li></ol></details><details><summary><small>9–12</small>Циклы: меньше команд, больше дела</summary><ol start="9"><li>Повторение команд</li><li>Число повторений</li><li>Повторяющиеся узоры</li><li>Мост через реку</li></ol></details><details><summary><small>13–16</small>Координаты и объём</summary><ol start="13"><li>Три направления в пространстве</li><li>Положение объектов</li><li>Ряды, стены и этажи</li><li>Башня по алгоритму</li></ol></details><details><summary><small>17–20</small>Условия и правила</summary><ol start="17"><li>Проверка условия</li><li>Если — то — иначе</li><li>Условия в маршрутах</li><li>Сад с правилами</li></ol></details><details><summary><small>21–24</small>Свои команды и большие постройки</summary><ol start="21"><li>Разделение задачи на шаги</li><li>Повторное использование команд</li><li>Сочетание циклов и условий</li><li>Улица из нескольких построек</li></ol></details><details><summary><small>25–28</small>Проектируем собственный мир</summary><ol start="25"><li>Идея и план проекта</li><li>Выбор алгоритмов</li><li>Создание основных объектов</li><li>Проверка и поиск ошибок</li></ol></details><details><summary><small>29–32</small>Дорабатываем и показываем проект</summary><ol start="29"><li>Тестирование разных сценариев</li><li>Улучшение кода и постройки</li><li>Подготовка рассказа о проекте</li><li>Презентация собственного мира</li></ol></details></div></section><section class="invite" id="free-courses"><div><h2>Два бесплатных урока</h2><p>Маршрут для героя · Постройка с повторениями</p></div><a class="button" href="free-minecraft.html">Начать самостоятельно <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></section><section id="prices"><div class="heading"><h2>Стоимость занятий</h2></div>
+<a class="skip" href="#minecraft-main">Перейти к содержимому</a>
+    <header class="header wrap">
+      <a class="brand" href="index.html" aria-label="Prestige.code — на главную"><img class="brand-mark" src="assets/logo-mark.svg" alt="" width="44" height="44" /><span>prestige<span class="brand-code">.code</span></span></a>
+      <nav class="scratch-nav" aria-label="Навигация по курсу"><a href="index.html">На главную</a><a href="#program">Программа</a><a href="#results">Результат</a><a href="#prices">Стоимость</a><a href="free-minecraft.html">Бесплатные курсы</a></nav>
+      <details class="scratch-menu"><summary>Меню<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></summary><nav aria-label="Меню страницы Minecraft"><a href="index.html">На главную</a><a href="free-minecraft.html">Бесплатные курсы</a><a href="index.html#courses">Все курсы</a><a href="#program">Программа</a><a href="#results">Результат</a><a href="#prices">Стоимость</a><a href="#trial">Пробный урок</a></nav></details>
+      <a class="button header-cta" href="#trial">Пробный урок</a>
+    </header>
+    <main id="minecraft-main">
+      <nav class="scratch-breadcrumb wrap" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span aria-hidden="true">/</span><a href="index.html#courses">Курсы</a><span aria-hidden="true">/</span><span aria-current="page">Minecraft</span></nav>
+      <section class="scratch-hero minecraft-hero wrap" aria-labelledby="minecraft-title">
+        <div class="scratch-hero-copy"><div class="scratch-badges"><span>От 7 лет · 1–9 класс</span><span>32 урока</span></div><h1 id="minecraft-title">Строим миры.<br /><span>Пишем правила.</span></h1><p>От первых команд до собственной постройки. Изучаем алгоритмы, циклы и условия в знакомом мире Minecraft.</p><a class="button button-mint" href="#trial">Создать первый проект бесплатно</a></div>
+        <div class="mc-hero-art"><img class="mc-original-logo" src="assets/minecraft/school-logo.png" alt="Minecraft" width="1782" height="371" /><img class="mc-hero-house" src="assets/minecraft/school-home.png" alt="Дом, деревья и персонажи на острове Minecraft" width="611" height="605" fetchpriority="high" /></div>
+      </section>
+
+      <section class="scratch-start wrap scratch-section" aria-labelledby="minecraft-start-title"><div class="scratch-start-panel"><div class="scratch-start-heading"><div><h2 id="minecraft-start-title">За каждой постройкой —<br /><span class="text-teal">свой алгоритм.</span></h2></div><p>Учимся разбивать большую задачу на шаги, находить закономерности и проверять свои решения.</p></div><ol class="scratch-start-steps"><li class="start-idea"><span class="start-step-number" aria-hidden="true">01</span><div class="start-step-art mc-thought" aria-hidden="true"><span>Как построить<br />целый город?</span><b>✳</b></div><div class="start-step-copy"><h3>Придумываем мир</h3><p>Выбираем идею и составляем план постройки.</p></div></li><li class="start-code"><span class="start-step-number" aria-hidden="true">02</span><div class="start-step-art mc-command-blocks" aria-hidden="true"><img src="assets/minecraft/school-block.png" alt="" width="512" height="512" loading="lazy" /><img src="assets/minecraft/school-block.png" alt="" width="512" height="512" loading="lazy" /><img src="assets/minecraft/school-block.png" alt="" width="512" height="512" loading="lazy" /><span>× 5</span></div><div class="start-step-copy"><h3>Пишем команды</h3><p>Используем циклы и условия, чтобы делать больше.</p></div></li><li class="start-result"><span class="start-step-number" aria-hidden="true">03</span><div class="start-step-art mc-result-art" aria-hidden="true"><img src="assets/minecraft/school-home.png" alt="" width="180" height="110" loading="lazy" /></div><div class="start-step-copy"><h3>Проверяем результат</h3><p>Исправляем ошибки и улучшаем свой проект.</p></div></li></ol></div></section>
+
+      <section class="minecraft-projects wrap scratch-section" id="results" aria-labelledby="minecraft-projects-title"><div class="scratch-projects-heading"><h2 id="minecraft-projects-title">Проекты на курсе</h2></div><div class="mc-project-grid"><article><img src="assets/minecraft/school-home.png" alt="Иллюстрация проекта: Постройка по алгоритму" width="640" height="360" loading="lazy" /><div><span>Циклы</span><h3>Постройка по алгоритму</h3><p>Используем циклы, чтобы создавать стены, этажи и целые здания.</p></div></article><article><img src="assets/minecraft.webp" alt="Персонажи Minecraft" width="640" height="360" loading="lazy" /><div><span>Последовательности</span><h3>Собственный мир</h3><p>Объединяем постройки и маршруты в мир по собственным правилам.</p></div></article><article><img src="assets/minecraft/school-block.png" alt="Иллюстрация проекта: Сад с правилами" width="640" height="360" loading="lazy" /><div><span>Условия</span><h3>Сад с правилами</h3><p>Придумываем правила посадки и используем условия для разных участков.</p></div></article></div></section>
+
+      <section class="resources wrap scratch-section scratch-free" id="free-courses" aria-labelledby="free-title"><div class="section-heading free-section-heading"><h2 id="free-title">Два бесплатных <span class="text-teal">урока</span></h2><a class="section-arrow" href="free-minecraft.html" aria-label="Открыть два бесплатных урока: Minecraft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div><div class="resource-grid"><article class="resource-card free-teaser"><img src="assets/minecraft/school-block.png" alt="" width="120" height="120" loading="lazy"/><span class="blog-category">Урок 1 · 15–25 минут</span><h3>Маршрут для героя</h3><p>Составить и проверить последовательность команд движения до цели.</p><a class="resource-link" href="free-minecraft.html#lesson-1">Начать бесплатно</a></article><article class="resource-card free-teaser"><img src="assets/minecraft/school-block.png" alt="" width="120" height="120" loading="lazy"/><span class="blog-category">Урок 2 · 20–30 минут</span><h3>Постройка с повторениями</h3><p>Найти одинаковые действия и заменить их повторением.</p><a class="resource-link" href="free-minecraft.html#lesson-2">Начать бесплатно</a></article></div></section>
+
+      <section class="scratch-program wrap scratch-section" id="program" aria-labelledby="minecraft-program-title"><div class="scratch-program-heading"><div><h2 id="minecraft-program-title">Программа курса</h2></div><span class="scratch-program-count">8 модулей · 32 урока</span></div><div class="scratch-modules"><details open><summary><span><small>Уроки 1–4</small><b>Знакомимся с миром и командами</b></span><i aria-hidden="true">+</i></summary><div><p>Осваиваем управление и превращаем первые действия в последовательность.</p><ul><li>Интерфейс и перемещение</li><li>Блоки, материалы и инструменты</li><li>Последовательность действий</li><li>Первая постройка по плану</li></ul></div></details><details><summary><span><small>Уроки 5–8</small><b>Алгоритмы и маршруты</b></span><i aria-hidden="true">+</i></summary><div><p>Учимся давать точные инструкции и проверять, куда они ведут.</p><ul><li>Команды движения и поворота</li><li>Маршруты по клеткам</li><li>Порядок выполнения команд</li><li>Лабиринт с собственным маршрутом</li></ul></div></details><details><summary><span><small>Уроки 9–12</small><b>Циклы: меньше команд, больше дела</b></span><i aria-hidden="true">+</i></summary><div><p>Находим повторяющиеся действия и записываем их короче.</p><ul><li>Повторение команд</li><li>Число повторений</li><li>Повторяющиеся узоры</li><li>Мост через реку</li></ul></div></details><details><summary><span><small>Уроки 13–16</small><b>Координаты и объём</b></span><i aria-hidden="true">+</i></summary><div><p>Переходим от плоского плана к трёхмерным постройкам.</p><ul><li>Три направления в пространстве</li><li>Положение объектов</li><li>Ряды, стены и этажи</li><li>Башня по алгоритму</li></ul></div></details><details><summary><span><small>Уроки 17–20</small><b>Условия и правила</b></span><i aria-hidden="true">+</i></summary><div><p>Выбираем действие в зависимости от ситуации.</p><ul><li>Проверка условия</li><li>Если — то — иначе</li><li>Условия в маршрутах</li><li>Сад с правилами</li></ul></div></details><details><summary><span><small>Уроки 21–24</small><b>Свои команды и большие постройки</b></span><i aria-hidden="true">+</i></summary><div><p>Собираем сложную задачу из небольших понятных частей.</p><ul><li>Разделение задачи на шаги</li><li>Повторное использование команд</li><li>Сочетание циклов и условий</li><li>Улица из нескольких построек</li></ul></div></details><details><summary><span><small>Уроки 25–28</small><b>Проектируем собственный мир</b></span><i aria-hidden="true">+</i></summary><div><p>Придумываем проект и начинаем воплощать его в коде.</p><ul><li>Идея и план проекта</li><li>Выбор алгоритмов</li><li>Создание основных объектов</li><li>Проверка и поиск ошибок</li></ul></div></details><details><summary><span><small>Уроки 29–32</small><b>Дорабатываем и показываем проект</b></span><i aria-hidden="true">+</i></summary><div><p>Доводим идею до результата и учимся объяснять своё решение.</p><ul><li>Тестирование разных сценариев</li><li>Улучшение кода и постройки</li><li>Подготовка рассказа о проекте</li><li>Презентация собственного мира</li></ul></div></details></div></section>
+
+      <section id="prices" class="wrap scratch-section"><div class="heading"><h2>Стоимость занятий</h2></div>
 <div class="prices price-cards">
 <article class="price-individual"><span class="price-label">Индивидуально</span>
 <h3>В своём темпе</h3>
@@ -41,67 +60,26 @@ ym(115082305,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 <div class="amounts" aria-live="polite"><div data-package="32" >
 <div class="price-result"><strong data-total="group">28 800 ₽</strong><p>за весь курс с ребёнка · <b>900 ₽</b> за занятие</p></div>
 <p class="terms"><a href="https://dolyame.ru/" target="_blank" rel="noopener">Долями</a> · 4 платежа по <b data-part>7 200 ₽</b></p></div></div>
-<a class="button" href="#trial" data-choice="group">Выбрать группу</a></article></div></section><section class="trial" id="trial"><div class="trial-copy">
-  <p class="eyebrow">БЕСПЛАТНЫЙ ПРОБНЫЙ УРОК</p>
-  <h2>
-    Создадим проект<br /><span>уже на пробном<br /> занятии.</span>
-  </h2>
-  <p>
-    Вместе с преподавателем ребёнок создаст свой первый проект.
-    Занятие — бесплатно.
-  </p>
-  <div class="trial-scene" aria-hidden="true">
-    <div class="trial-orbit"></div>
-    <div class="trial-project">
-      <div class="trial-window-bar"><span></span><span></span><span></span><i>первый-проект</i></div>
-      <div class="trial-project-art">
-        <span class="trial-art-star">✳</span>
-        <span class="trial-art-ring"></span>
-        <span class="trial-art-block"></span>
-        <span class="trial-art-cursor"><svg viewBox="0 0 32 40"><path d="M4 3 27 23 16 24 11 35Z" fill="#fff" stroke="#24183d" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
-      </div>
-      <div class="trial-project-footer"><span>Мой первый проект</span><b>Готово ✓</b></div>
-    </div>
-    <span class="trial-float trial-code">&lt;/&gt;</span>
-    <span class="trial-float trial-ai">ИИ <i>✦</i></span>
-    <span class="trial-float trial-result"><i>✓</i> Получилось!</span>
-    <span class="trial-tiny-star">✧</span>
-  </div>
-  <div class="trial-contact">
-    Напишите в WhatsApp или MAX<br /><a href="https://wa.me/79993992202" target="_blank" rel="noopener noreferrer"
-      >+7 (999) 399-22-02</a
-    >
-  </div>
-</div><form method="dialog" id="trial-form" class="trial-form ym-disable-keys" data-preview>
-  <h3>Записаться на урок</h3>
-  <p>Первое занятие — бесплатно</p>
-  <label for="parent-name">Ваше имя
-    <input class="ym-disable-keys" id="parent-name" name="name" autocomplete="given-name" placeholder="Имя" maxlength="60" required="">
-  </label>
-  <label for="contact-email">Электронная почта
-    <input class="ym-disable-keys" id="contact-email" name="email" type="email" autocomplete="email" placeholder="mail@example.ru" maxlength="160" required="">
-  </label>
-  <fieldset class="contact-methods">
-    <legend>Как с вами связаться?</legend>
-    <div class="contact-options">
-      <label><input class="ym-disable-keys" type="radio" name="contact-method" value="call" checked=""><span>Звонок</span></label>
-      <label><input class="ym-disable-keys" type="radio" name="contact-method" value="max"><span>MAX</span></label>
-      <label><input class="ym-disable-keys" type="radio" name="contact-method" value="whatsapp"><span>WhatsApp</span></label>
-      <label><input class="ym-disable-keys" type="radio" name="contact-method" value="telegram"><span>Telegram</span></label>
-    </div>
-  </fieldset>
-  <label for="contact-value"><span id="contact-label">Номер телефона</span>
-    <input class="ym-disable-keys" id="contact-value" name="contact" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (999) 000-00-00" maxlength="80" required="">
-  </label>
-  <label>Курс<select id="course-select" name="course"><option>Помогите выбрать</option><option>Scratch</option><option selected>Minecraft</option><option>Roblox Studio</option><option>Unity</option><option>ИИ в программировании</option><option>Разработка игр с ИИ</option></select></label>
-  <label for="minecraft-format">Формат занятий
-    <span class="select-wrap"><select id="minecraft-format" name="format"><option value="help">Помогите выбрать</option><option value="group">В группе</option><option value="individual">Индивидуально</option></select></span>
-  </label>
-  <button class="button form-submit" type="submit" aria-describedby="form-consent form-status" disabled="">Записаться бесплатно</button>
-  <p class="form-consent" id="form-consent">Нажимая «Записаться бесплатно», вы соглашаетесь с <a href="privacy.html" target="_blank" rel="noopener noreferrer">политикой обработки персональных данных</a>.</p>
-  <p class="form-status" id="form-status" role="status">Предпросмотр формы. Отправка отключена.</p>
-</form></section></main>
-<footer class="footer site-footer">
+<a class="button" href="#trial" data-choice="group">Выбрать группу</a></article></div></section>
+
+      <section class="scratch-faq wrap scratch-section" aria-labelledby="minecraft-faq-title"><h2 id="minecraft-faq-title">Перед первым уроком</h2><div><details><summary>Нужен ли опыт программирования?</summary><p>Нет, начинаем с простых команд. Преподаватель подберёт задания под возраст и уровень ребёнка.</p></details><details><summary>Какую версию Minecraft подготовить?</summary><p>Перед занятием подскажем, какую версию Minecraft и инструменты установить. Поможем проверить, что всё готово к уроку.</p></details><details><summary>Что будет на пробном занятии?</summary><p>Ребёнок познакомится с преподавателем, попробует команды и создаст первый небольшой проект.</p></details><details><summary>Курс подойдёт для разного возраста?</summary><p>Да. Подбираем сложность и темп под ребёнка. Младшие начинают с простых последовательностей, старшие быстрее переходят к сложным алгоритмам.</p></details></div></section>
+
+      <section class="trial wrap scratch-trial" id="trial">
+        <div class="scratch-trial-head"><div class="trial-copy"><h2 id="minecraft-trial-title">Попробуйте Minecraft <span>бесплатно</span></h2><p>Ребёнок познакомится с программированием и создаст первый проект.</p></div><div class="trial-contact">Напишите в WhatsApp или MAX<br /><a href="https://wa.me/79993992202" target="_blank" rel="noopener noreferrer">+7 (999) 399-22-02</a></div></div>
+        <form method="dialog" data-preview id="trial-form" class="trial-form" aria-labelledby="minecraft-trial-title">
+          <h3>Попробовать Minecraft</h3><p>Первое занятие — бесплатно</p><input class="ym-disable-keys" type="hidden" name="course" value="Minecraft" />
+          <label for="parent-name">Ваше имя<input class="ym-disable-keys" id="parent-name" name="name" autocomplete="given-name" placeholder="Имя" maxlength="60" required /></label>
+          <label for="contact-email">Электронная почта<input class="ym-disable-keys" id="contact-email" name="email" type="email" autocomplete="email" placeholder="mail@example.ru" maxlength="160" required /></label>
+          <fieldset class="contact-methods"><legend>Как с вами связаться?</legend><div class="contact-options"><label><input class="ym-disable-keys" type="radio" name="contact-method" value="call" checked /><span>Звонок</span></label><label><input class="ym-disable-keys" type="radio" name="contact-method" value="max" /><span>MAX</span></label><label><input class="ym-disable-keys" type="radio" name="contact-method" value="whatsapp" /><span>WhatsApp</span></label><label><input class="ym-disable-keys" type="radio" name="contact-method" value="telegram" /><span>Telegram</span></label></div></fieldset>
+          <label for="contact-value"><span id="contact-label">Номер телефона</span><input class="ym-disable-keys" id="contact-value" name="contact" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (999) 000-00-00" maxlength="80" required /></label>
+          <label for="minecraft-format">Формат занятий<span class="select-wrap"><select id="minecraft-format" name="format"><option value="help">Помогите выбрать</option><option value="individual">Индивидуально</option><option value="group">В группе</option></select></span></label>
+          <button class="button form-submit" type="submit" aria-describedby="form-consent" disabled>Записаться бесплатно</button>
+          <p class="form-consent" id="form-consent">Нажимая «Записаться бесплатно», вы соглашаетесь с <a href="privacy.html" target="_blank" rel="noopener noreferrer">политикой обработки персональных данных</a>.</p>
+          <p class="form-status" id="form-status" role="status">Предпросмотр формы. Отправка отключена.</p>
+        </form>
+      </section>
+    </main>
+    <footer class="footer site-footer">
   <div class="wrap">
     <div class="footer-top">
       <div>
@@ -154,5 +132,12 @@ ym(115082305,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
     </div>
   </div>
 </footer>
-<nav class="dock" aria-label="Быстрый доступ"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3 21 10V21H14V14H10V21H3Z"/></svg>Главная</a><a href="index.html#courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg>Курсы</a><a href="free-courses.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5Q8 3 12 6Q16 3 21 5V20Q16 18 12 21Q8 18 3 20ZM12 6V21"/></svg>Уроки</a><a href="#trial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20V21H4ZM8 3V8M16 3V8M4 11H20M9 16L11 18 15 14"/></svg>Запись</a></nav>
-</body></html>
+    <nav class="mobile-dock" aria-label="Навигация по курсу">
+      <a href="#minecraft-main" data-course-dock="minecraft-main" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z" /></svg><span>О курсе</span></a>
+      <a href="#program" data-course-dock="program"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Программа</span></a>
+      <a href="#prices" data-course-dock="prices"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-5 5h2"/></svg><span>Стоимость</span></a>
+      <a href="#trial" data-course-dock="trial" class="dock-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 11 8-11 8Z"/><path d="M4 5v14"/></svg><span>Пробный урок</span></a>
+    </nav>
+
+  </body>
+</html>

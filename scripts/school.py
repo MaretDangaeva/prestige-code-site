@@ -280,7 +280,8 @@ def build_school():
     build_home(pricing, V)
     hub()
     for c in courses:
-        course(c)
+        from production_courses import build_course
+        build_course(c, pricing, V)
         lesson_page(c)
     sync_footers()
 

@@ -1,32 +1,11 @@
-
-.production-home .section {padding-top:48px;padding-bottom:48px}
-.production-home .courses-section {padding-block:46px}
+.production-home .section {padding-top:76px;padding-bottom:76px}
+.production-home .courses-section {padding-block:76px}
+.production-home .course-card.reveal-ready {opacity:1;transform:none}
 .production-home .benefits {gap:18px}
 .production-home .benefits article {padding:24px;min-height:0}
 .production-home .benefits h3 {font-size:21px;margin-bottom:12px}
 .production-home .benefits p {font-size:15px;line-height:1.55;display:block}
 .production-home .benefit-cta {margin-top:24px}
-.production-home .course-card {min-height:0;padding:24px;border-radius:26px}
-.production-home .course-visual {height:112px;flex-basis:112px;margin:6px 0 12px}
-.production-home .course-visual img {max-height:106px;width:106px;object-fit:contain}
-.production-home .ai-card .course-visual,
-.production-home .ai-games-card .course-visual {
-  overflow: visible;
-  min-height: 128px;
-  flex-shrink: 0;
-  padding: 16px;
-}
-.production-home .ai-glyph {font-size:88px;line-height:1}
-.production-home .gamepad {width:112px;height:76px;margin:12px 20px 8px 0;flex-shrink:0}
-.production-home .gamepad span {font-size:38px;right:-20px;top:-19px}
-.production-home .gamepad::before {font-size:38px;left:15px;top:10px}
-.production-home .gamepad::after {font-size:17px;right:9px;top:26px}
-.production-home .unity-card .course-visual img {width:90px;max-height:96px}
-.production-home .unity-card .course-visual img {border-radius:16px;padding:8px;background:white}
-.production-home .course-description,.production-home .course-tags {display:none}
-.production-home .course-card .course-summary {display:block;font-size:15px;line-height:1.5;margin:12px 0 18px}
-.production-home .course-content h3 {font-size:25px}
-.production-home .course-card .button {min-height:45px;padding:12px 16px}
 .production-home .blog-cover {height:155px}
 .production-home .blog-card-body {padding:20px}
 .production-home .blog-card h3 {font-size:22px}
@@ -67,42 +46,26 @@
 .prices .amounts {margin-block:auto}
 
 
-@media(max-width:850px) {
- .production-home .section {padding-block:30px}
- .production-home .course-card {padding:16px}
- .production-home .course-content h3 {font-size:20px}
- .production-home .course-visual {height:76px;flex-basis:76px}
- .production-home .course-visual img {max-height:76px;width:76px}
- .production-home .course-card .course-summary {font-size:14px}
- .production-home .benefits article {padding:18px}
- .production-home .benefits h3 {font-size:18px}
- .production-home .benefits p {font-size:14px}
- .home-prices .prices {grid-template-columns:1fr}
- .home-prices table {font-size:15px}
- .home-prices .prices article {padding:22px}
- .home-prices h3 {font-size:24px}
- .production-home .blog-cover {height:125px}
- .production-home .blog-card-body {padding:16px}
- .production-home .blog-card h3 {font-size:19px}
-}
 
-.production-home .course-card h3 {min-height:0}
-.production-home .course-content {justify-content:flex-start}
-.production-home .benefits h3 {overflow-wrap:normal;hyphens:manual}
-.production-home .home-prices .button {background:#6034ee;color:white;border:0}
-.production-home .home-prices .rate {font-size:38px}
+.production-home .blog-card .resource-link {display:inline-flex;margin-top:22px}
+.production-home .resource-link {text-underline-offset:4px}
+.production-home .ai-card .course-visual,
+.production-home .ai-games-card .course-visual {overflow:visible;padding:26px}
+.production-home .ai-glyph {font-size:100px;line-height:1}
+.production-home .gamepad {width:140px;height:94px;margin:20px 24px;flex-shrink:0}
+.production-home .gamepad span {font-size:45px;right:-20px;top:-23px}
+.production-home .unity-card .course-visual img {width:125px;max-height:125px;object-fit:contain;border-radius:16px;background:white;padding:8px}
 @media(max-width:850px) {
- .production-home .course-card {min-height:0}
- .production-home .course-card h3 {min-height:0}
- .production-home .course-visual {margin-block:4px 10px}
- .production-home .benefits article {padding:17px}
- .production-home .benefits h3 {font-size:17px}
- .production-home .home-prices .rate {font-size:34px}
-}
-
-.production-home .ai-card .course-visual {align-items:center;justify-content:center}
-@media(max-width:850px) {
+ .production-home .section {padding-block:52px}
+ .production-home .courses-section {padding-block:52px}
  .production-home .ai-card .course-visual,
  .production-home .ai-games-card .course-visual {height:112px;min-height:112px;flex-basis:112px}
- .production-home .ai-glyph {font-size:76px;line-height:1}
+ .production-home .ai-glyph {font-size:76px}
+ .production-home .gamepad {width:112px;height:76px;margin:12px 20px}
+ .production-home .gamepad::before {font-size:38px;left:15px;top:10px}
+ .production-home .gamepad::after {font-size:17px;right:9px;top:26px}
+ .production-home .gamepad span {font-size:38px;right:-20px;top:-19px}
+ .home-prices .prices {grid-template-columns:1fr}
+ .production-home .blog-card-body {padding:20px}
+ .production-home .blog-card h3 {font-size:20px}
 }

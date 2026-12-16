@@ -80,7 +80,7 @@ for (const name of ['scratch','minecraft','roblox','unity','ai-programming','ai-
     for (let i=0;i<5;i++) d.querySelector('[data-hero-command=move]').click();
     assert.match(d.getElementById('hero-lab-status').textContent,/достигнута/);
   }
-  assert.notEqual(d.querySelector('#course-select').value,'Помогите выбрать');
+  assert.notEqual(d.querySelector('[name=course]').value,'Помогите выбрать');
   w.close();
   const free = page('free-'+name).window;
   free.eval(read('app.js'));

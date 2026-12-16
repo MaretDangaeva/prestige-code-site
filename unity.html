@@ -1,14 +1,22 @@
 <!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Unity для детей | Prestige.code</title>
-<meta name="description" content="Ребёнок соберёт 3D-лабиринт и 2D-платформер. Напишет на C# код для прыжков, столкновений и переходов между уровнями.">
-<link rel="icon" href="assets/favicon.svg">
-<link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="school.css?v=20261216-3">
-<link rel="stylesheet" href="pricing.css?v=20261216-3">
-<script defer src="app.js?v=20261216-3"></script>
-</head><body>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#6034ee" />
+    <title>Unity — курс из 48 уроков | Prestige.code</title>
+    <meta name="description" content="Unity для детей от 10 лет. 48 уроков, собственные проекты и занятия с преподавателем. Индивидуально или в группе до 10 детей. Первый проект — на бесплатном пробном уроке." />
+    <link rel="icon" href="assets/favicon.svg?v=20261207-1" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css?v=20261216-4" />
+    <link rel="stylesheet" href="scratch.css?v=20261216-4" />
+    <link rel="stylesheet" href="course-pages.css?v=20261216-4" />
+    <link rel="stylesheet" href="course-refresh.css?v=20261216-4" />
+
+
+    <script src="course-pages.js?v=20261216-4" defer></script>
+    <script src="course-motion.js?v=20261216-4" defer></script>
+  <link rel="stylesheet" href="pricing.css?v=20261216-4"><script defer src="app.js?v=20261216-4"></script></head>
+  <body class="scratch-page suite-page theme-unity has-mobile-dock">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115082305','ym');
@@ -17,16 +25,29 @@ ym(115082305,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 <noscript><div><img src="https://mc.yandex.ru/watch/115082305" style="position:absolute;left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
 <script src="attribution.js?v=20261214-1"></script>
-<a class="skip" href="#main">К содержанию</a>
-<header class="bar wrap"><a class="brand" href="index.html" aria-label="Prestige.code — на главную">
-          <img class="brand-mark" src="assets/logo-mark.svg" alt="" width="44" height="44" />
-          <span>prestige<span class="brand-code">.code</span></span>
-        </a><nav aria-label="Основное меню"><a href="index.html#courses">Курсы</a><a href="#program">Программа</a><a href="free-courses.html">Бесплатные уроки</a><a href="#prices">Стоимость</a><a href="blog.html">Блог</a></nav>
-<a class="button" href="#trial">Пробный урок</a>
-<details class="menu"><summary aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6H21M3 12H21M3 18H21"/></svg></summary><nav aria-label="Меню"><a href="index.html">На главную</a><a href="index.html#courses">Курсы</a><a href="#program">Программа</a><a href="free-courses.html">Бесплатные уроки</a><a href="#prices">Стоимость</a><a href="blog.html">Блог</a></nav></details></header>
-<main id="main" class="wrap"><section class="hero detail"><div><div class="meta">от 10 лет · 48 уроков · онлайн</div>
-<h1><img class="unity-mark" src="assets/course-unity.webp" alt="">Unity</h1><p>Ребёнок соберёт 3D-лабиринт и 2D-платформер. Напишет на C# код для прыжков, столкновений и переходов между уровнями.</p><div class="actions"><a class="button" href="#trial">Пробный урок бесплатно <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="#program">Программа</a></div></div><div class="media unity"><img fetchpriority="high" src="assets/project-concepts/garden.jpg" alt=""></div></section><section class="samples" id="results"><h2>Примеры проектов</h2><div><article><h3>Летающие острова</h3><p>Герой прыгает между платформами, а камера следует за ним.</p></article><article><h3>Последний сигнал</h3><p>Робот исследует станцию и отслеживает сигнал по звуку.</p></article><article><h3>Дрон-экспресс</h3><p>Игрок прокладывает маршрут с учётом заряда батареи.</p></article></div></section><section id="program" class="curriculum"><div><h2>Программа</h2>
-<p>48 уроков, два раза в неделю</p><h3>Что понадобится</h3><p>Компьютер с Unity Hub и Unity Editor. Поможем выбрать версию перед уроком.</p></div><div><details><summary><small>1–4</small>Знакомимся с Unity</summary><ol start="1"><li>Проект, сцены и окна редактора</li><li>GameObject и компоненты</li><li>Transform: положение, поворот и масштаб</li><li>Первая сцена из простых форм</li></ol></details><details><summary><small>5–8</small>Строим 3D-окружение</summary><ol start="5"><li>Материалы и цвета</li><li>Камера и композиция</li><li>Источники света</li><li>Небольшая 3D-локация</li></ol></details><details><summary><small>9–12</small>Первые скрипты на C#</summary><ol start="9"><li>Script и структура программы</li><li>Переменные и типы данных</li><li>Свойства компонентов</li><li>Проверка кода в Console</li></ol></details><details><summary><small>13–16</small>Условия, циклы и методы</summary><ol start="13"><li>Сравнения и выбор действий</li><li>Повторения в коде</li><li>Свои методы</li><li>Управление объектом через скрипт</li></ol></details><details><summary><small>17–20</small>Движение и камера</summary><ol start="17"><li>Управление персонажем</li><li>Скорость и направление</li><li>Камера за персонажем</li><li>Тестирование движения</li></ol></details><details><summary><small>21–24</small>Физика и столкновения</summary><ol start="21"><li>Rigidbody и сила тяжести</li><li>Коллайдеры и триггеры</li><li>Взаимодействия объектов</li><li>Проект: 3D-лабиринт</li></ol></details><details><summary><small>25–28</small>События и игровые правила</summary><ol start="25"><li>Сбор предметов</li><li>Счёт и состояние игры</li><li>Поражение и повторный запуск</li><li>Сохранение правил в коде</li></ol></details><details><summary><small>29–32</small>Создаём 2D-платформер</summary><ol start="29"><li>Спрайты и 2D-сцена</li><li>Прыжки и физика 2D</li><li>Платформы и препятствия</li><li>Сборка своего уровня</li></ol></details><details><summary><small>33–36</small>Интерфейс и меню</summary><ol start="33"><li>Текст и кнопки</li><li>Отображение очков</li><li>Начальный экран</li><li>Переход между сценами</li></ol></details><details><summary><small>37–40</small>Звук, анимация и эффекты</summary><ol start="37"><li>Звуки событий</li><li>Основы анимации</li><li>Частицы и обратная связь</li><li>Полировка небольшой аркады</li></ol></details><details><summary><small>41–44</small>Свой игровой проект</summary><ol start="41"><li>Идея и план разработки</li><li>Сцена и основные механики</li><li>Подключение интерфейса</li><li>Тестирование прототипа</li></ol></details><details><summary><small>45–48</small>Доводим до результата</summary><ol start="45"><li>Поиск и исправление ошибок</li><li>Баланс и удобство управления</li><li>Подготовка сборки</li><li>Презентация своей игры</li></ol></details></div></section><section class="invite" id="free-courses"><div><h2>Два бесплатных урока</h2><p>Шар и сила тяжести · Цель, которая замечает шар</p></div><a class="button" href="free-unity.html">Начать самостоятельно <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></section><section id="prices"><div class="heading"><h2>Стоимость занятий</h2></div>
+<a class="skip" href="#course-main">Перейти к содержимому</a>
+    <header class="header wrap">
+      <a class="brand" href="index.html" aria-label="Prestige.code — на главную"><img class="brand-mark" src="assets/logo-mark.svg" alt="" width="44" height="44" /><span>prestige<span class="brand-code">.code</span></span></a>
+      <nav class="scratch-nav" aria-label="Навигация по курсу"><a href="index.html">На главную</a><a href="#program">Программа</a><a href="#results">Результат</a><a href="#prices">Стоимость</a><a href="free-unity.html">Бесплатные курсы</a></nav>
+      <details class="scratch-menu"><summary>Меню<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></summary><nav aria-label="Меню страницы Unity"><a href="index.html">На главную</a><a href="free-unity.html">Бесплатные курсы</a><a href="index.html#courses">Все курсы</a><a href="#program">Программа</a><a href="#results">Результат</a><a href="#prices">Стоимость</a><a href="#trial">Пробный урок</a></nav></details>
+      <a class="button header-cta" href="#trial">Пробный урок</a>
+    </header>
+    <main id="course-main">
+      <nav class="scratch-breadcrumb wrap" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span aria-hidden="true">/</span><a href="index.html#courses">Курсы</a><span aria-hidden="true">/</span><span aria-current="page">Unity</span></nav>
+<section class="unity-hero wrap" aria-labelledby="course-title"><div class="unity-hero-copy"><div class="unity-heading-logo"><img src="assets/unity-official.png" alt="Unity" width="296" height="100" /><span>От 10 лет · 48 уроков</span></div><h1 id="course-title">Создай мир,<br />в который<br /><em>захочется войти.</em></h1><p>От первого объекта до своей 2D- или 3D-игры. Программируем на C#, строим уровни и оживляем каждую деталь.</p><a class="button" href="#trial">Создать первый проект бесплатно <span aria-hidden="true">↗</span></a><a class="unity-program-link" href="#program">Посмотреть программу <span aria-hidden="true">↓</span></a></div><div class="unity-universe"><img class="unity-universe-image" src="assets/project-concepts/garden.jpg" alt="Концепция приключения на парящих островах с порталом и роботом-исследователем" width="1672" height="941" fetchpriority="high" /><div class="unity-scene-top"><span><i></i> MY WORLD / 01</span><span>3D SCENE</span></div><div class="unity-floating-code" aria-hidden="true"><span>Portal.cs</span><code>idea.<b>MakeItReal</b>();</code></div><span class="unity-orbit" aria-hidden="true">✳</span><div class="unity-scene-bottom"><span>Острова, которых<br /><b>ещё не существовало.</b></span><span class="unity-play-mark" aria-hidden="true">C#</span></div></div></section>
+<section class="unity-making wrap scratch-section" aria-labelledby="course-path-title"><div class="unity-making-heading"><h2 id="course-path-title">Из пустой сцены —<br /><span class="text-teal">в живой мир.</span></h2></div><div class="unity-making-grid"><article class="unity-make-scene" data-enter><span class="lab-step">01 / ПОСТРОЙ</span><div class="unity-mini-scene" aria-hidden="true"><div class="unity-cube cube-a"></div><div class="unity-cube cube-b"></div><div class="unity-cube cube-c"></div><span>↖ <b>твой мир</b></span></div><h3>Пустая сцена?<br />Пока что.</h3><p>Ландшафт, свет, материалы и камера. Собираем место, у которого есть характер.</p></article><article class="unity-make-code" data-enter><span class="lab-step">02 / ОЖИВИ</span><pre aria-hidden="true"><code><span>void</span> OpenPortal()
+{
+  light.<b>enabled</b> = true;
+  door.<b>SetActive</b>(false);
+}</code></pre><h3>Несколько строк.<br />Совсем другой мир.</h3><p>Пишем C#, добавляем движение, физику и действия персонажа.</p></article><article class="unity-make-play" data-enter><span class="lab-step">03 / ЗАПУСТИ</span><div class="unity-launch" aria-hidden="true"><span>▶</span><i>✓</i></div><h3>Нажми Play.<br />И проверь свою идею.</h3><p>Настраиваем сложность, находим ошибки и готовим игру к показу.</p></article></div></section>
+
+<section class="concept-projects wrap scratch-section" id="results" aria-labelledby="course-projects-title"><div class="concept-heading"><div><h2 id="course-projects-title">Проекты на курсе</h2></div></div><div class="concept-grid"><article class="concept-card" data-enter><div class="concept-image"><img src="assets/project-concepts/garden.jpg" alt="Концепция мира на парящих островах" width="1672" height="941" loading="lazy" /></div><div class="concept-copy"><h3>За гранью облаков</h3><p>Исследуй парящие острова: перемещай платформы, перенаправляй энергию к порталам и открывай проходы. Камера, физика и система взаимодействий работают вместе.</p></div></article><article class="concept-card" data-enter><div class="concept-image"><img src="assets/project-concepts/station.jpg" alt="Иллюстрация космической станции с роботами" width="1672" height="941" loading="lazy" /></div><div class="concept-copy"><h3>Последний сигнал</h3><p>Найди источник сигнала на заброшенной станции. Создай робота с управлением, терминалы с заданиями, инвентарь и историю через окружение.</p></div></article><article class="concept-card" data-enter><div class="concept-image"><img src="assets/project-concepts/city.jpg" alt="Иллюстрация города с системой доставки" width="1672" height="941" loading="lazy" /></div><div class="concept-copy"><h3>Дрон-экспресс</h3><p>Доставляй посылки между крышами и управляй зарядом дрона. Добавь задания, улучшения, рекорды и маршруты с растущей сложностью.</p></div></article></div></section>
+
+<section class="resources wrap scratch-section scratch-free" id="free-courses" aria-labelledby="free-title"><div class="section-heading free-section-heading"><h2 id="free-title">Два бесплатных <span class="text-teal">урока</span></h2><a class="section-arrow" href="free-unity.html" aria-label="Открыть два бесплатных урока: Unity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div><div class="resource-grid"><article class="resource-card free-teaser"><img src="assets/unity-official.png" alt="" width="120" height="120" loading="lazy"/><span class="blog-category">Урок 1 · 25–35 минут</span><h3>Шар и сила тяжести</h3><p>Шар падает на плоскость и останавливается благодаря физике.</p><a class="resource-link" href="free-unity.html#lesson-1">Начать бесплатно</a></article><article class="resource-card free-teaser"><img src="assets/unity-official.png" alt="" width="120" height="120" loading="lazy"/><span class="blog-category">Урок 2 · 25–40 минут</span><h3>Цель, которая замечает шар</h3><p>При попадании шара в область цели появляется сообщение, а цель исчезает.</p><a class="resource-link" href="free-unity.html#lesson-2">Начать бесплатно</a></article></div></section>
+
+<section class="scratch-program course-program wrap scratch-section" id="program" aria-labelledby="course-program-title"><div class="scratch-program-heading"><div><h2 id="course-program-title">Программа курса</h2></div><span class="scratch-program-count">12 модулей · 48 уроков</span></div><div class="course-stage-tabs" role="tablist" aria-label="Этапы курса"><button type="button" id="course-tab-0" role="tab" aria-selected="true" aria-controls="course-stage-0" tabindex="0" data-stage="0"><small>Уроки 1–16</small><b>Сцены и первый код</b></button><button type="button" id="course-tab-1" role="tab" aria-selected="false" aria-controls="course-stage-1" tabindex="-1" data-stage="1"><small>Уроки 17–32</small><b>Персонаж и механики</b></button><button type="button" id="course-tab-2" role="tab" aria-selected="false" aria-controls="course-stage-2" tabindex="-1" data-stage="2"><small>Уроки 33–48</small><b>Свой игровой проект</b></button></div><div class="course-stage-panel" id="course-stage-0" role="tabpanel" aria-labelledby="course-tab-0" tabindex="0"><div class="scratch-modules"><details open><summary><span><small>Уроки 1–4</small><b>Знакомимся с Unity</b></span><i aria-hidden="true">+</i></summary><div><ul><li>Проект, сцены и окна редактора</li><li>GameObject и компоненты</li><li>Transform: положение, поворот и масштаб</li><li>Первая сцена из простых форм</li></ul></div></details><details><summary><span><small>Уроки 5–8</small><b>Строим 3D-окружение</b></span><i aria-hidden="true">+</i></summary><div><ul><li>Материалы и цвета</li><li>Камера и композиция</li><li>Источники света</li><li>Небольшая 3D-локация</li></ul></div></details><details><summary><span><small>Уроки 9–12</small><b>Первые скрипты на C#</b></span><i aria-hidden="true">+</i></summary><div><ul><li>Script и структура программы</li><li>Переменные и типы данных</li><li>Свойства компонентов</li><li>Проверка кода в Console</li></ul></div></details><details><summary><span><small>Уроки 13–16</small><b>Условия, циклы и методы</b></span><i aria-hidden="true">+</i></summary><div><ul><li>Сравнения и выбор действий</li><li>Повторения в коде</li><li>Свои методы</li><li>Управление объектом через скрипт</li></ul></div></details></div></div><div class="course-stage-panel" id="course-stage-1" role="tabpanel" aria-labelledby="course-tab-1" tabindex="0"><div class="scratch-modules"><details><summary><span><small>Уроки 17–20</small><b>Движение и камера</b></span><i aria-hidden="true">+</i></summary><div><ul><li>Управление персонажем</li><li>Скорость и направление</li><li>Камера за персонажем</li><li>Тестирование движения</li></ul></div></details><details><summary><span><small>Уроки 21–24</small><b>Физика и столкновения</b></span><i aria-hidden="true">+</i></summary><div><ul><li>Rigidbody и сила тяжести</li><li>Коллайдеры и триггеры</li><li>Взаимодействия объектов</li><li>Проект: 3D-лабиринт</li></ul></div></details><details><summary><span><small>Уроки 25–28</small><b>События и игровые правила</b></span><i aria-hidden="true">+</i></summary><div><ul><li>Сбор предметов</li><li>Счёт и состояние игры</li><li>Поражение и повторный запуск</li><li>Сохранение правил в коде</li></ul></div></details><details><summary><span><small>Уроки 29–32</small><b>Создаём 2D-платформер</b></span><i aria-hidden="true">+</i></summary><div><ul><li>Спрайты и 2D-сцена</li><li>Прыжки и физика 2D</li><li>Платформы и препятствия</li><li>Сборка своего уровня</li></ul></div></details></div></div><div class="course-stage-panel" id="course-stage-2" role="tabpanel" aria-labelledby="course-tab-2" tabindex="0"><div class="scratch-modules"><details><summary><span><small>Уроки 33–36</small><b>Интерфейс и меню</b></span><i aria-hidden="true">+</i></summary><div><ul><li>Текст и кнопки</li><li>Отображение очков</li><li>Начальный экран</li><li>Переход между сценами</li></ul></div></details><details><summary><span><small>Уроки 37–40</small><b>Звук, анимация и эффекты</b></span><i aria-hidden="true">+</i></summary><div><ul><li>Звуки событий</li><li>Основы анимации</li><li>Частицы и обратная связь</li><li>Полировка небольшой аркады</li></ul></div></details><details><summary><span><small>Уроки 41–44</small><b>Свой игровой проект</b></span><i aria-hidden="true">+</i></summary><div><ul><li>Идея и план разработки</li><li>Сцена и основные механики</li><li>Подключение интерфейса</li><li>Тестирование прототипа</li></ul></div></details><details><summary><span><small>Уроки 45–48</small><b>Доводим до результата</b></span><i aria-hidden="true">+</i></summary><div><ul><li>Поиск и исправление ошибок</li><li>Баланс и удобство управления</li><li>Подготовка сборки</li><li>Презентация своей игры</li></ul></div></details></div></div></section>
+
+      <section id="prices" class="wrap scratch-section"><div class="heading"><h2>Стоимость занятий</h2></div>
 <div class="prices price-cards">
 <article class="price-individual"><span class="price-label">Индивидуально</span>
 <h3>В своём темпе</h3>
@@ -41,67 +62,26 @@ ym(115082305,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 <div class="amounts" aria-live="polite"><div data-package="48" >
 <div class="price-result"><strong data-total="group">43 200 ₽</strong><p>за весь курс с ребёнка · <b>900 ₽</b> за занятие</p></div>
 <p class="terms"><a href="https://dolyame.ru/" target="_blank" rel="noopener">Долями</a> · 4 платежа по <b data-part>10 800 ₽</b></p></div></div>
-<a class="button" href="#trial" data-choice="group">Выбрать группу</a></article></div></section><section class="trial" id="trial"><div class="trial-copy">
-  <p class="eyebrow">БЕСПЛАТНЫЙ ПРОБНЫЙ УРОК</p>
-  <h2>
-    Создадим проект<br /><span>уже на пробном<br /> занятии.</span>
-  </h2>
-  <p>
-    Вместе с преподавателем ребёнок создаст свой первый проект.
-    Занятие — бесплатно.
-  </p>
-  <div class="trial-scene" aria-hidden="true">
-    <div class="trial-orbit"></div>
-    <div class="trial-project">
-      <div class="trial-window-bar"><span></span><span></span><span></span><i>первый-проект</i></div>
-      <div class="trial-project-art">
-        <span class="trial-art-star">✳</span>
-        <span class="trial-art-ring"></span>
-        <span class="trial-art-block"></span>
-        <span class="trial-art-cursor"><svg viewBox="0 0 32 40"><path d="M4 3 27 23 16 24 11 35Z" fill="#fff" stroke="#24183d" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
-      </div>
-      <div class="trial-project-footer"><span>Мой первый проект</span><b>Готово ✓</b></div>
-    </div>
-    <span class="trial-float trial-code">&lt;/&gt;</span>
-    <span class="trial-float trial-ai">ИИ <i>✦</i></span>
-    <span class="trial-float trial-result"><i>✓</i> Получилось!</span>
-    <span class="trial-tiny-star">✧</span>
-  </div>
-  <div class="trial-contact">
-    Напишите в WhatsApp или MAX<br /><a href="https://wa.me/79993992202" target="_blank" rel="noopener noreferrer"
-      >+7 (999) 399-22-02</a
-    >
-  </div>
-</div><form method="dialog" id="trial-form" class="trial-form ym-disable-keys" data-preview>
-  <h3>Записаться на урок</h3>
-  <p>Первое занятие — бесплатно</p>
-  <label for="parent-name">Ваше имя
-    <input class="ym-disable-keys" id="parent-name" name="name" autocomplete="given-name" placeholder="Имя" maxlength="60" required="">
-  </label>
-  <label for="contact-email">Электронная почта
-    <input class="ym-disable-keys" id="contact-email" name="email" type="email" autocomplete="email" placeholder="mail@example.ru" maxlength="160" required="">
-  </label>
-  <fieldset class="contact-methods">
-    <legend>Как с вами связаться?</legend>
-    <div class="contact-options">
-      <label><input class="ym-disable-keys" type="radio" name="contact-method" value="call" checked=""><span>Звонок</span></label>
-      <label><input class="ym-disable-keys" type="radio" name="contact-method" value="max"><span>MAX</span></label>
-      <label><input class="ym-disable-keys" type="radio" name="contact-method" value="whatsapp"><span>WhatsApp</span></label>
-      <label><input class="ym-disable-keys" type="radio" name="contact-method" value="telegram"><span>Telegram</span></label>
-    </div>
-  </fieldset>
-  <label for="contact-value"><span id="contact-label">Номер телефона</span>
-    <input class="ym-disable-keys" id="contact-value" name="contact" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (999) 000-00-00" maxlength="80" required="">
-  </label>
-  <label>Курс<select id="course-select" name="course"><option>Помогите выбрать</option><option>Scratch</option><option>Minecraft</option><option>Roblox Studio</option><option selected>Unity</option><option>ИИ в программировании</option><option>Разработка игр с ИИ</option></select></label>
-  <label for="unity-format">Формат занятий
-    <span class="select-wrap"><select id="unity-format" name="format"><option value="help">Помогите выбрать</option><option value="group">В группе</option><option value="individual">Индивидуально</option></select></span>
-  </label>
-  <button class="button form-submit" type="submit" aria-describedby="form-consent form-status" disabled="">Записаться бесплатно</button>
-  <p class="form-consent" id="form-consent">Нажимая «Записаться бесплатно», вы соглашаетесь с <a href="privacy.html" target="_blank" rel="noopener noreferrer">политикой обработки персональных данных</a>.</p>
-  <p class="form-status" id="form-status" role="status">Предпросмотр формы. Отправка отключена.</p>
-</form></section></main>
-<footer class="footer site-footer">
+<a class="button" href="#trial" data-choice="group">Выбрать группу</a></article></div></section>
+
+<section class="scratch-faq wrap scratch-section" aria-labelledby="course-faq-title"><h2 id="course-faq-title">Перед первым уроком</h2><div><details><summary>Нужен ли опыт?</summary><p>Начинаем с понятных небольших задач. Преподаватель подбирает темп и сложность под уровень ребёнка.</p></details><details><summary>Что подготовить?</summary><p>Компьютер с Unity. Перед пробным уроком подскажем подходящую версию и поможем проверить настройку проекта.</p></details><details><summary>Что будет на пробном занятии?</summary><p>Ребёнок познакомится с преподавателем и создаст первый небольшой проект. Пробный урок бесплатный.</p></details><details><summary>Какой результат к концу курса?</summary><p>Несколько учебных работ, самостоятельный проект и умение объяснить, как он устроен.</p></details></div></section>
+
+      <section class="trial wrap scratch-trial" id="trial">
+        <div class="scratch-trial-head"><div class="trial-copy"><h2 id="course-trial-title">Попробуйте Unity <span>бесплатно</span></h2><p>Ребёнок познакомится с программированием и создаст первый проект.</p></div><div class="trial-contact">Напишите в WhatsApp или MAX<br /><a href="https://wa.me/79993992202" target="_blank" rel="noopener noreferrer">+7 (999) 399-22-02</a></div></div>
+        <form method="dialog" data-preview id="trial-form" class="trial-form" aria-labelledby="course-trial-title">
+          <h3>Попробовать Unity</h3><p>Первое занятие — бесплатно</p><input class="ym-disable-keys" type="hidden" name="course" value="Unity" />
+          <label for="parent-name">Ваше имя<input class="ym-disable-keys" id="parent-name" name="name" autocomplete="given-name" placeholder="Имя" maxlength="60" required /></label>
+          <label for="contact-email">Электронная почта<input class="ym-disable-keys" id="contact-email" name="email" type="email" autocomplete="email" placeholder="mail@example.ru" maxlength="160" required /></label>
+          <fieldset class="contact-methods"><legend>Как с вами связаться?</legend><div class="contact-options"><label><input class="ym-disable-keys" type="radio" name="contact-method" value="call" checked /><span>Звонок</span></label><label><input class="ym-disable-keys" type="radio" name="contact-method" value="max" /><span>MAX</span></label><label><input class="ym-disable-keys" type="radio" name="contact-method" value="whatsapp" /><span>WhatsApp</span></label><label><input class="ym-disable-keys" type="radio" name="contact-method" value="telegram" /><span>Telegram</span></label></div></fieldset>
+          <label for="contact-value"><span id="contact-label">Номер телефона</span><input class="ym-disable-keys" id="contact-value" name="contact" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (999) 000-00-00" maxlength="80" required /></label>
+          <label for="course-format">Формат занятий<span class="select-wrap"><select id="course-format" name="format"><option value="help">Помогите выбрать</option><option value="individual">Индивидуально</option><option value="group">В группе</option></select></span></label>
+          <button class="button form-submit" type="submit" aria-describedby="form-consent" disabled>Записаться бесплатно</button>
+          <p class="form-consent" id="form-consent">Нажимая «Записаться бесплатно», вы соглашаетесь с <a href="privacy.html" target="_blank" rel="noopener noreferrer">политикой обработки персональных данных</a>.</p>
+          <p class="form-status" id="form-status" role="status">Предпросмотр формы. Отправка отключена.</p>
+        </form>
+      </section>
+    </main>
+    <footer class="footer site-footer">
   <div class="wrap">
     <div class="footer-top">
       <div>
@@ -154,5 +134,12 @@ ym(115082305,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
     </div>
   </div>
 </footer>
-<nav class="dock" aria-label="Быстрый доступ"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3 21 10V21H14V14H10V21H3Z"/></svg>Главная</a><a href="index.html#courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg>Курсы</a><a href="free-courses.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5Q8 3 12 6Q16 3 21 5V20Q16 18 12 21Q8 18 3 20ZM12 6V21"/></svg>Уроки</a><a href="#trial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20V21H4ZM8 3V8M16 3V8M4 11H20M9 16L11 18 15 14"/></svg>Запись</a></nav>
-</body></html>
+    <nav class="mobile-dock" aria-label="Навигация по курсу">
+      <a href="#course-main" data-course-dock="course-main" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z" /></svg><span>О курсе</span></a>
+      <a href="#program" data-course-dock="program"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Программа</span></a>
+      <a href="#prices" data-course-dock="prices"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-5 5h2"/></svg><span>Стоимость</span></a>
+      <a href="#trial" data-course-dock="trial" class="dock-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 11 8-11 8Z"/><path d="M4 5v14"/></svg><span>Пробный урок</span></a>
+    </nav>
+
+  </body>
+</html>
