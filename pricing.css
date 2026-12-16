@@ -36,17 +36,12 @@
 }
 #prices .price-cards li + li { margin-top: 6px; }
 #prices .package-picker { font-size: 14px; font-weight: 700; }
-#prices .package-picker select {
-  width: 100%;
-  height: 48px;
-  padding: 0 12px;
-  margin-top: 8px;
-  border: 1px solid #cfc0e7;
-  border-radius: 12px;
-  background: white;
-  font: inherit;
-  color: #24183d;
-}
+#prices .package-picker {border:0;padding:0;margin:0}
+#prices .package-picker legend {padding:0;margin-bottom:8px}
+#prices .price-cards .individual-switch {display:flex;flex-wrap:wrap;width:fit-content;padding:5px;gap:4px;background:white;border-radius:15px;margin-bottom:0}
+#prices .individual-switch button {padding:10px 12px;border:0;border-radius:11px;background:transparent;color:#24183d;font:700 14px Manrope,Arial,sans-serif;cursor:pointer}
+#prices .individual-switch button[aria-pressed=true] {background:#6034ee;color:white}
+#prices .individual-switch button:focus-visible {outline:3px solid #ff947b;outline-offset:2px}
 #prices .price-result { margin: 24px 0 0; }
 #prices .price-result > strong {
   display: block;

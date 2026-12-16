@@ -29,6 +29,9 @@ def build_home(pricing, version):
     html = html.replace('<body', '<body class="production-home"', 1)
     html = html.replace('<form method="post" id="trial-form" class="trial-form">', '<form method="dialog" id="trial-form" class="trial-form ym-disable-keys" data-preview>')
     html = html.replace('<input ', '<input class="ym-disable-keys" ')
+    html = re.sub(r'<label for="[^"]+-format">.*?</label>',
+                  lambda _: (ROOT / 'components/format-choice.html').read_text('utf8').strip(),
+                  html, flags=re.S)
     html = html.replace('<p class="form-status" id="form-status" role="status" hidden></p>', '<p class="form-status" id="form-status" role="status">Предпросмотр формы. Отправка отключена.</p>')
     html = html.replace('href="free-scratch.html"', 'href="free-courses.html?game=spider-man-platformer#playground"')
     html = html.replace('href="free-minecraft.html"', 'href="free-courses.html?game=doodle-jump#playground"')

@@ -17,6 +17,15 @@
   scroll-behavior: smooth;
   scroll-padding-top: 110px;
 }
+/* Native radio controls, presented as two format buttons in every trial form. */
+.trial-form .format-choice {padding:0;margin:0 0 20px;border:0;min-width:0}
+.trial-form .format-choice legend {padding:0;margin:0 0 10px;font-size:14px;font-weight:650}
+.trial-form .format-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.trial-form .format-options label {position:relative;margin:0;cursor:pointer}
+.trial-form .format-options input {position:absolute;width:1px;height:1px;padding:0;margin:0;opacity:0}
+.trial-form .format-options span {display:grid;place-items:center;min-height:48px;padding:10px 8px;border:1px solid #dcd1ed;border-radius:12px;background:white;color:#24183d;font-size:14px;font-weight:700}
+.trial-form .format-options input:checked + span {background:#6034ee;color:white;border-color:#6034ee}
+.trial-form .format-options input:focus-visible + span {outline:3px solid #9473ed;outline-offset:3px}
 * {
   box-sizing: border-box;
 }

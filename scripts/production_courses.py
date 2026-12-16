@@ -52,6 +52,9 @@ def build_course(course, pricing, version):
     html = re.sub(r'(href="[^"]+\.css)\?[^"]*', rf'\1?v={version}', html)
     html = html.replace('method="post" id="trial-form"', 'method="dialog" data-preview id="trial-form"')
     html = html.replace('<input ', '<input class="ym-disable-keys" ')
+    html = re.sub(r'<label for="[^"]+-format">.*?</label>',
+                  lambda _: (ROOT / 'components/format-choice.html').read_text('utf8').strip(),
+                  html, flags=re.S)
     html = html.replace('<p class="form-status" id="form-status" role="status" hidden></p>', '<p class="form-status" id="form-status" role="status">Предпросмотр формы. Отправка отключена.</p>')
     html = '\n'.join(line.rstrip() for line in html.splitlines()) + '\n'
     (ROOT / (slug + '.html')).write_text(with_metrics(html), 'utf8')

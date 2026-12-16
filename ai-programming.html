@@ -7,17 +7,17 @@
     <title>ИИ в программировании — курс из 48 уроков | Prestige.code</title>
     <meta name="description" content="ИИ в программировании для детей от 10 лет: промпт-инжиниринг, генерация изображений и видео, сайты и приложения на разных языках. 48 уроков. Первый проект — на бесплатном пробном занятии." />
     <link rel="icon" href="assets/favicon.svg?v=20261207-1" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=20261216-4" />
-    <link rel="stylesheet" href="scratch.css?v=20261216-4" />
-    <link rel="stylesheet" href="course-pages.css?v=20261216-4" />
-    <link rel="stylesheet" href="course-refresh.css?v=20261216-4" />
-    <link rel="stylesheet" href="ai-studio.css?v=20261216-4" />
+    <link rel="stylesheet" href="style.css?v=20261216-5" />
+    <link rel="stylesheet" href="scratch.css?v=20261216-5" />
+    <link rel="stylesheet" href="course-pages.css?v=20261216-5" />
+    <link rel="stylesheet" href="course-refresh.css?v=20261216-5" />
+    <link rel="stylesheet" href="ai-studio.css?v=20261216-5" />
 
 
-    <script src="course-pages.js?v=20261216-4" defer></script>
-    <script src="course-motion.js?v=20261216-4" defer></script>
-    <script src="ai-studio.js?v=20261216-4" defer></script>
-  <link rel="stylesheet" href="pricing.css?v=20261216-4"><script defer src="app.js?v=20261216-4"></script></head>
+    <script src="course-pages.js?v=20261216-5" defer></script>
+    <script src="course-motion.js?v=20261216-5" defer></script>
+    <script src="ai-studio.js?v=20261216-5" defer></script>
+  <link rel="stylesheet" href="pricing.css?v=20261216-5"><script defer src="app.js?v=20261216-5"></script></head>
   <body class="scratch-page suite-page theme-ai-programming has-mobile-dock">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -52,7 +52,7 @@ ym(115082305,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 <h3>В своём темпе</h3>
 <p>Преподаватель подбирает задания под уровень ребёнка и помогает разобраться с каждой темой.</p>
 <ul><li>Задания под уровень ребёнка</li><li>Внимание преподавателя — ребёнку</li><li>Пакеты от 4 до 48 уроков</li></ul>
-<label class="package-picker">Пакет занятий<select data-individual-package><option value="4" data-rate="2000" >4 урока · 2 000 ₽ за урок</option><option value="8" data-rate="1900" >8 уроков · 1 900 ₽ за урок</option><option value="18" data-rate="1800" >18 уроков · 1 800 ₽ за урок</option><option value="32" data-rate="1700" >32 урока · 1 700 ₽ за урок</option><option value="48" data-rate="1600" selected>48 уроков · 1 600 ₽ за урок</option></select></label>
+<fieldset class="package-picker"><legend>Пакет занятий</legend><div class="switch individual-switch" role="group" aria-label="Количество индивидуальных занятий"><button type="button" data-individual-package="4" data-rate="2000" aria-pressed="false">4 урока</button><button type="button" data-individual-package="8" data-rate="1900" aria-pressed="false">8 уроков</button><button type="button" data-individual-package="18" data-rate="1800" aria-pressed="false">18 уроков</button><button type="button" data-individual-package="32" data-rate="1700" aria-pressed="false">32 урока</button><button type="button" data-individual-package="48" data-rate="1600" aria-pressed="true">48 уроков</button></div></fieldset>
 <div class="price-result" aria-live="polite"><strong data-total="individual">76 800 ₽</strong><p>за пакет · <b data-individual-rate>1 600 ₽</b> за занятие</p></div>
 <a class="button" href="#trial" data-choice="individual">Выбрать индивидуально</a></article>
 <article class="price-group"><span class="price-label">В группе</span><h3>Вместе интереснее</h3>
@@ -73,7 +73,13 @@ ym(115082305,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
           <label for="contact-email">Электронная почта<input class="ym-disable-keys" id="contact-email" name="email" type="email" autocomplete="email" placeholder="mail@example.ru" maxlength="160" required /></label>
           <fieldset class="contact-methods"><legend>Как с вами связаться?</legend><div class="contact-options"><label><input class="ym-disable-keys" type="radio" name="contact-method" value="call" checked /><span>Звонок</span></label><label><input class="ym-disable-keys" type="radio" name="contact-method" value="max" /><span>MAX</span></label><label><input class="ym-disable-keys" type="radio" name="contact-method" value="whatsapp" /><span>WhatsApp</span></label><label><input class="ym-disable-keys" type="radio" name="contact-method" value="telegram" /><span>Telegram</span></label></div></fieldset>
           <label for="contact-value"><span id="contact-label">Номер телефона</span><input class="ym-disable-keys" id="contact-value" name="contact" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (999) 000-00-00" maxlength="80" required /></label>
-          <label for="course-format">Формат занятий<span class="select-wrap"><select id="course-format" name="format"><option value="help">Помогите выбрать</option><option value="individual">Индивидуально</option><option value="group">В группе</option></select></span></label>
+          <fieldset class="format-choice">
+  <legend>Формат занятий</legend>
+  <div class="format-options">
+    <label><input type="radio" name="format" value="individual"><span>Индивидуально</span></label>
+    <label><input type="radio" name="format" value="group" checked><span>В группе</span></label>
+  </div>
+</fieldset>
           <button class="button form-submit" type="submit" aria-describedby="form-consent" disabled>Записаться бесплатно</button>
           <p class="form-consent" id="form-consent">Нажимая «Записаться бесплатно», вы соглашаетесь с <a href="privacy.html" target="_blank" rel="noopener noreferrer">политикой обработки персональных данных</a>.</p>
           <p class="form-status" id="form-status" role="status">Предпросмотр формы. Отправка отключена.</p>

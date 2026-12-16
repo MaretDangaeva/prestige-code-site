@@ -62,14 +62,10 @@
       }
     });
   }
-  document.querySelectorAll('[data-individual-package]').forEach(select => {
-    select.addEventListener('change', () => {
-      const rate = Number(select.selectedOptions[0].dataset.rate);
-      const card = select.closest('article');
-      const money = value => new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
-      card.querySelector('[data-total="individual"]').textContent = money(Number(select.value) * rate);
-      card.querySelector('[data-individual-rate]').textContent = money(rate);
-    });
+  select('[data-individual-package]', ({individualPackage, rate}) => {
+    const money = value => new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
+    document.querySelector('[data-total="individual"]').textContent = money(Number(individualPackage) * Number(rate));
+    document.querySelector('[data-individual-rate]').textContent = money(Number(rate));
   });
   const preview = document.querySelector('#trial-form[data-preview]');
   if (preview) {
@@ -86,10 +82,10 @@
     updateContact();
   }
   all('[data-choice]').forEach(link => link.addEventListener('click', () => {
-    const field = document.querySelector('select[name=format]');
+    const field = document.getElementById('trial-form')?.elements.namedItem('format');
     if (!field) return;
     field.value = link.dataset.choice;
-    field.dispatchEvent(new Event('input',{bubbles:true}));
+    document.getElementById('trial-form').dispatchEvent(new Event('input',{bubbles:true}));
   }));
 
   const track = document.querySelector('.reviews');

@@ -104,7 +104,7 @@ async function checkFrontend() {
     const w = dom.window, form = w.document.getElementById('trial-form'), calls = [], goals = [];
     w.ym = (...args) => goals.push(args);
     w.PRESTIGE_VISIT = {source:'vk', utm_source:'vk', utm_campaign:'winter'};
-    assert.equal(form.querySelector('[name=format]').tagName, 'SELECT', 'Every form needs a visible format selector');
+    assert.equal(form.querySelectorAll('[name=format][type=radio]').length, 2, 'Every form needs two format buttons');
     w.PRESTIGE_ENQUIRY = { endpoint: '/api/enquiry.php' };
     let accepted = false;
     w.fetch = async (url, options) => {
@@ -129,7 +129,7 @@ async function checkFrontend() {
     form.querySelector('[name=email]').value = 'test@example.com';
     w.document.getElementById('contact-value').value = '+7 (999) 000-00-00';
     w.document.getElementById('contact-value').dispatchEvent(new w.Event('input', { bubbles: true }));
-    if (form.querySelector('[name=format]')) form.querySelector('[name=format]').value = 'group';
+    form.elements.namedItem('format').value = 'group';
     submit(); submit();
     assert.equal(calls.length, 1, 'Double submit must send once');
     assert.ok(form.querySelector('[type=submit]').disabled);

@@ -125,7 +125,7 @@ def pricing(count=None):
     selected = count or 32
     rate = dict(PACKAGES)[selected]
     package_options = ''.join(
-        f'<option value="{qty}" data-rate="{cost}" {"selected" if qty == selected else ""}>{qty} {"урока" if qty in (4,32) else "уроков"} · {money(cost)} за урок</option>'
+        f'<button type="button" data-individual-package="{qty}" data-rate="{cost}" aria-pressed="{str(qty == selected).lower()}">{qty} {"урока" if qty in (4,32) else "уроков"}</button>'
         for qty, cost in PACKAGES
     )
     return f'''<section id="prices"><div class="heading"><h2>Стоимость занятий</h2></div>
@@ -134,7 +134,7 @@ def pricing(count=None):
 <h3>В своём темпе</h3>
 <p>Преподаватель подбирает задания под уровень ребёнка и помогает разобраться с каждой темой.</p>
 <ul><li>Задания под уровень ребёнка</li><li>Внимание преподавателя — ребёнку</li><li>Пакеты от 4 до 48 уроков</li></ul>
-<label class="package-picker">Пакет занятий<select data-individual-package>{package_options}</select></label>
+<fieldset class="package-picker"><legend>Пакет занятий</legend><div class="switch individual-switch" role="group" aria-label="Количество индивидуальных занятий">{package_options}</div></fieldset>
 <div class="price-result" aria-live="polite"><strong data-total="individual">{money(selected*rate)}</strong><p>за пакет · <b data-individual-rate>{money(rate)}</b> за занятие</p></div>
 <a class="button" href="#trial" data-choice="individual">Выбрать индивидуально</a></article>
 <article class="price-group"><span class="price-label">В группе</span><h3>Вместе интереснее</h3>

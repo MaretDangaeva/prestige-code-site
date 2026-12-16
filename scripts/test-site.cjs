@@ -43,10 +43,10 @@ function pricing(d, lessons) {
   assert.equal(number(group.querySelector('[data-part]')),900*lessons/4);
   assert.equal(group.querySelector('a').href,'https://dolyame.ru/');
   assert.doesNotMatch(d.querySelector('#prices').textContent,/скидк|950 ₽|32 уроков/i);
-  const select = d.querySelector('[data-individual-package]');
   for (const [qty, rate, total] of [[4,2000,8000],[8,1900,15200],[18,1800,32400],[32,1700,54400],[48,1600,76800]]) {
-    select.value = String(qty);
-    select.dispatchEvent(new d.defaultView.Event('change'));
+    const button = d.querySelector('[data-individual-package="'+qty+'"]');
+    button.click();
+    assert.equal(button.getAttribute('aria-pressed'),'true');
     assert.equal(number(d.querySelector('[data-total=individual]')),total);
     assert.equal(number(d.querySelector('[data-individual-rate]')),rate);
   }
@@ -57,9 +57,13 @@ function pricing(d, lessons) {
   assert.ok(!form.dispatchEvent(new d.defaultView.Event('submit',{cancelable:true})));
   form.querySelector('[value=telegram]').click();
   assert.equal(form.querySelector('#contact-value').type,'text');
+  for (const value of ['individual','group']) {
+    form.querySelector('[name=format][value="'+value+'"]').click();
+    assert.equal(new d.defaultView.FormData(form).get('format'),value);
+  }
   d.querySelectorAll('[data-choice]').forEach(a => {
     a.click();
-    assert.equal(d.querySelector('[name=format]').value,a.dataset.choice);
+    assert.equal(form.elements.namedItem('format').value,a.dataset.choice);
   });
 }
 for (const n of [32,48,32]) {
