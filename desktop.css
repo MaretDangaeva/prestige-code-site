@@ -77,3 +77,11 @@ footer svg,footer img{width:26px}
 section,#editor{inset:5px 5px 63px!important;width:auto;height:auto}
 .files{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
 }
+#toast{white-space:pre-line;text-align:center;line-height:1.55}
+#result{width:min(460px,94%);text-align:center;padding:32px 22px 18px;background:linear-gradient(#ede6ff,white 42%)}
+#dismiss{position:absolute;right:8px;top:6px;font-size:23px}
+.award{background:#dfff57;border-radius:20px;display:inline-block;padding:7px 20px;margin-bottom:18px;font-weight:850}
+#result a,#share,#again{display:block;width:100%;padding:13px;border-radius:13px;font-weight:800}
+#result a{margin:20px 0 8px}
+#share{color:var(--purple);background:var(--light)}
+#again{margin-top:5px}

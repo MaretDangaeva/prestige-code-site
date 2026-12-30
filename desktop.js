@@ -18,9 +18,9 @@ const folder=id=>id?by(id):root;
 function under(id,target){
  while(id){if(id===target)return true;id=by(id)?.parent}return false
 }
-function toast(msg){
+function toast(msg,ms=2600){
  clearTimeout(timeout);$("toast").textContent=msg;$("toast").hidden=false;
- timeout=setTimeout(()=>$("toast").hidden=true,2600)
+ timeout=setTimeout(()=>$("toast").hidden=true,ms)
 }
 function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch{toast("Нет места для сохранения в браузере")}}
 const pictures={
@@ -51,16 +51,22 @@ function progress(event,id){
  const space=named(0,"космос"),math=named(named(0,"школа"),"математика"),file=by(3);
  const checks=[space>0,event==="open"&&id===space,space>0&&children(space).some(i=>i.text?.trim()),file.name.toLowerCase()==="старт.txt",space>0&&file.parent===space,file.parent===4,event==="restore"&&id===3,math>0,event==="open"&&id===math&&state.closed];
  if(event==="close"&&math>0)state.closed=true;
- let changed=false;
+ const before=state.done.length;let changed=false;
  checks.forEach((yes,n)=>{if(yes&&!state.done.includes(n)){state.done.push(n);changed=true}});
- if(changed){toast("✓ Задание выполнено!");lesson()}
+ if(changed){
+  lesson();
+  if(state.done.length===lessons.length){$("toast").hidden=true;$("result").showModal()}
+  else if(before<3&&state.done.length>=3)toast("Отличное начало! Уже 3 из 9.\nПродолжай выполнять задания и осваивай компьютер.",5500);
+  else toast("✓ Задание выполнено!")
+ }
  persist()
 }
 function lesson(){
  let n=lessons.findIndex((_,i)=>!state.done.includes(i));
  $("count").textContent=state.done.length+" из "+lessons.length;
  $("meter").innerHTML=lessons.map((_,i)=>state.done.includes(i)?'<i class="done"></i>':'<i></i>').join("");
- $("lesson").innerHTML=n<0?'<h2>Получилось!</h2><p>Все задания выполнены. Теперь можешь потренироваться самостоятельно.</p><a href="index.html#trial">Попробовать урок →</a>':'<h2>'+lessons[n][0]+'</h2><p>'+lessons[n][1]+'</p><button id="hint">Подсказка</button><p id="tip" hidden>'+lessons[n][2]+'</p>';
+ $("lesson").innerHTML=n<0?'<h2>Все задания выполнены!</h2><p>Ты освоил работу с файлами и папками.</p><button class="purple" id="reopen">Показать результат</button>':'<h2>'+lessons[n][0]+'</h2><p>'+lessons[n][1]+'</p><button id="hint">Подсказка</button><p id="tip" hidden>'+lessons[n][2]+'</p>';
+ if(n<0)$("reopen").onclick=()=>$("result").showModal();
  if(n>=0)$("hint").onclick=()=>{$("tip").hidden=!$("tip").hidden}
 }
 function select(id){
@@ -233,17 +239,42 @@ anchor("create",(x,y)=>create(x,y,0));
 anchor("add",(x,y)=>create(x,y,current));
 anchor("actions",(x,y)=>context(x,y,0,by(selected)?.parent===0?selected:null));
 anchor("options",(x,y)=>context(x,y,current,by(selected)?.parent===current?selected:null));
-anchor("start",(x,y)=>popup(x,y,[["Рабочий стол",()=>windows.forEach(w=>w.hidden=true)],["Проводник",()=>openItem(0)],["Задания",showGuide],["Начать заново",()=>{
+anchor("start",(x,y)=>popup(x,y,[["Рабочий стол",()=>windows.forEach(w=>w.hidden=true)],["Проводник",()=>openItem(0)],["Задания",showGuide],["Начать заново",restart]]));
+function restart(){
  if(!confirm("Удалить учебные файлы и начать задания сначала?"))return;
- state=initial();selected=editing=clip=null;dirty=false;current=0;windows.forEach(w=>w.hidden=true);persist();lesson();render();showGuide()
-}]]));
+ $("result").close();state=initial();selected=editing=clip=null;dirty=false;current=0;windows.forEach(w=>w.hidden=true);persist();lesson();render();showGuide()
+}
+$("again").onclick=restart;
+$("dismiss").onclick=()=>$("result").close();
+$("share").onclick=async()=>{
+ const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1350;
+ const ctx=canvas.getContext("2d"),bg=new Image();bg.src="assets/desk.svg";
+ ctx.fillStyle="#5733de";ctx.fillRect(0,0,1080,1350);
+ try{await bg.decode();ctx.drawImage(bg,-510,130,2100,1234)}catch{}
+ const line=(t,y,size,color="#fff")=>{ctx.fillStyle=color;ctx.font="bold "+size+"px Arial";ctx.textAlign="center";ctx.fillText(t,540,y,990)};
+ line("prestige.code",88,52);line("УЧЕБНЫЙ РАБОЧИЙ СТОЛ",252,40);
+ line("9 из 9",485,216,"#dfff57");line("Все задания выполнены!",590,68);
+ ctx.fillStyle="#241849";ctx.beginPath();ctx.roundRect(68,914,944,374,52);ctx.fill();
+ line("Теперь я умею",1002,56,"#dfff57");line("Создавать папки и документы",1080,45);
+ line("Переносить и восстанавливать файлы",1146,45);line("prestige-code.ru",1240,37,"#d2c3ff");
+ canvas.toBlob(async blob=>{
+  if(!blob)return toast("Не удалось создать карточку");
+  const file=new File([blob],"prestige-code.png",{type:"image/png"});
+  if(navigator.canShare?.({files:[file]})){
+   try{await navigator.share({files:[file]});return}catch(e){if(e.name==="AbortError")return}
+  }
+  const link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download=file.name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+ })
+};
+if(navigator.share)$("share").textContent="Поделиться карточкой";
+
 $("folders").onclick=()=>show(explorer);$("notes").onclick=()=>show(editor);
 $("up").onclick=()=>openItem(current===4?0:by(current).parent);
 $("hide").onclick=()=>guide.hidden=true;
 function showGuide(){guide.hidden=false;if(innerWidth<=760||windows.some(w=>!w.hidden&&w.classList.contains("max")))windows.forEach(w=>w.hidden=true);render()}
 $("tasks").onclick=showGuide;
 document.onkeydown=e=>{
- if(dialog.open)return;
+ if(dialog.open||$("result").open)return;
  if(e.key==="Escape"){menu.hidden=true;select(null);return}
  const ctrl=e.ctrlKey||e.metaKey;
  if(e.target===area){

@@ -6,8 +6,8 @@
 <title>Симулятор рабочего стола для детей | Prestige.code</title>
 <meta name="description" content="Учись создавать папки, сохранять документы и работать с окнами на учебном рабочем столе. Бесплатный тренажёр Prestige.code.">
 <link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="desktop.css">
-<script defer src="desktop.js"></script>
+<link rel="stylesheet" href="desktop.css?v=2">
+<script defer src="desktop.js?v=2"></script>
 <link rel="canonical" href="https://prestige-code.ru/desktop.html" /></head>
 <body>
 <header><a href="index.html"><img src="assets/logo-mark.svg" width="38" alt="">prestige<span>.code</span></a><h1>Учебный рабочий стол</h1><a href="free-courses.html">← К урокам</a></header>
@@ -36,5 +36,16 @@
 </footer>
 <div id="menu" hidden></div><div id="toast" role="status" hidden></div>
 <dialog><form><label for="name"></label><input id="name" maxlength="55" required autocomplete="off"><div class="row"><button type="button" id="cancel">Отмена</button><button class="purple">Готово</button></div></form></dialog>
+<dialog id="result" aria-labelledby="winner">
+<button id="dismiss" aria-label="Закрыть результат">×</button>
+<div class="award">★ &nbsp; 9 из 9 &nbsp; ★</div>
+<h2 id="winner">🎉 Все задания выполнены!</h2>
+<p>Ты освоил первые навыки работы с компьютером.</p>
+<p>Теперь можешь попробовать создавать собственные проекты и познакомиться с искусственным интеллектом.</p>
+<strong>Покажи результат родителям!</strong>
+<a class="purple" href="https://prestige-code.ru/?utm_source=desktop&amp;utm_medium=simulator&amp;utm_campaign=finish#trial">Записаться на бесплатный урок</a>
+<button id="share">Скачать карточку результата</button>
+<button id="again">Пройти ещё раз</button>
+</dialog>
 </main>
 </body></html>
