@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Симулятор рабочего стола для детей | Prestige.code</title>
+<meta name="description" content="Учись создавать папки, сохранять документы и работать с окнами на учебном рабочем столе. Бесплатный тренажёр Prestige.code.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="desktop.css">
+<script defer src="desktop.js"></script>
+<link rel="canonical" href="https://prestige-code.ru/desktop.html" /></head>
+<body>
+<header><a href="index.html"><img src="assets/logo-mark.svg" width="38" alt="">prestige<span>.code</span></a><h1>Учебный рабочий стол</h1><a href="free-courses.html">← К урокам</a></header>
+<main>
+<div id="desk" class="files" data-folder="0" aria-label="Рабочий стол"></div>
+<aside id="guide" aria-label="Задания">
+<div class="row"><strong>Задания</strong><small id="count"></small><button aria-label="Скрыть задания" id="hide">−</button></div>
+<div id="meter"></div><div id="lesson" aria-live="polite"></div>
+</aside>
+<section id="explorer" hidden>
+<div class="bar"><b></b></div>
+<div class="tools"><button id="up" title="На уровень выше">↑</button><button id="add">＋ Создать</button><button id="options">Действия ⋯</button></div>
+<div id="inside" class="files"></div>
+</section>
+<section id="editor" hidden>
+<div class="bar"><b></b></div>
+<textarea class="ym-disable-keys" aria-label="Текст документа" placeholder="Напиши здесь свой текст…" maxlength="15000"></textarea>
+<div class="tools"><button class="purple" id="save">Сохранить</button><small id="status"></small></div>
+</section>
+<footer>
+<button id="start" aria-label="Пуск" title="Пуск"><img src="assets/logo-mark.svg" width="32" alt=""></button>
+<button id="create">＋ Создать</button><button id="actions">Действия ⋯</button>
+<button id="folders" title="Проводник" aria-label="Проводник"></button>
+<button id="notes" title="Документ" aria-label="Документ" hidden></button>
+<button id="tasks">Задания</button><time></time>
+</footer>
+<div id="menu" hidden></div><div id="toast" role="status" hidden></div>
+<dialog><form><label for="name"></label><input id="name" maxlength="55" required autocomplete="off"><div class="row"><button type="button" id="cancel">Отмена</button><button class="purple">Готово</button></div></form></dialog>
+</main>
+</body></html>
